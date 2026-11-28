@@ -70,8 +70,12 @@
 
 
 
-\title[The twisted adjoint lifting for $p$-adic $PGL(3)$]{On the twisted adjoint lifting for $p$-adic $PGL(3)$}
+\title[The twisted adjoint lifting for $p$-adic $PGL(3)$]{On the twisted adjoint lifting for $p$-adic $PGL(3)$\\[0.6ex]
+{\normalfont\normalsize Draft 4 --- Corrected and expanded version}\\[0.3ex]
+{\normalfont\normalsize\itshape A geometric perspective}}
 \makeatletter
+% Support older amsart releases that lack the MSC 2020 heading.
+\@ifundefined{subjclassname@2020}{\@namedef{subjclassname@2020}{2020 Mathematics Subject Classification}}{}
 % Reserve distinct horizontal levels for sections and subsections in the TOC.
 % Number the bibliography consistently with every other section.
 \renewcommand{\@bibtitlestyle}{\section{\refname}}
@@ -84,8 +88,8 @@
 \email{wdjoyner@gmail.com}
 \author{ChatGPT (OpenAI)}
 \author{Claude (Anthropic)}
-\thanks{Draft 3 (November 26, 2026). Corrected and expanded version of the published paper \cite{Jo90}, rewritten from a more geometric perspective.}
-\date{Original publication: 1990. Corrected and expanded draft: 2026 (Draft 3, November 26, 2026)}
+\thanks{Draft 4 (November 28, 2026). Corrected and expanded version of the published paper \cite{Jo90}, significantly rewritten from a more geometric perspective.}
+\date{Original draft: 1990 (publication). Corrected and expanded draft: 2026 (Draft 4, November 28, 2026)}
 \subjclass[2020]{11F70, 20G25, 22E50, 05C05}
 \keywords{twisted orbital integral, Bruhat--Tits building, tree,
 Iwahori subgroup, Satake transform, symmetric-square transfer}
@@ -93,8 +97,8 @@ Iwahori subgroup, Satake transform, symmetric-square transfer}
 \begin{abstract}
 This AI-aided working paper, jointly drafted by David Joyner, ChatGPT
 (OpenAI), and Claude (Anthropic), contains mathematical and expository
-contributions from both AI systems;
-the acknowledgments and the separate revision log describe those
+contributions from both AI systems.
+The acknowledgments and the separate revision log describe those
 contributions and their limits. We revisit twisted orbital-integral
 identities for $PGL_3$ over a nonarchimedean local field, retaining the
 historical Jacquet--Shalika norm framework, Langlands' building reduction,
@@ -144,24 +148,32 @@ Sections~\ref{sec:new-geometry}--\ref{sec:new-counts}; unproved links
 to the original endoscopic comparison are stated as conditional
 propositions and collected in the To Do section.
 
-Three useful consequences can be stated at once. First, if
-$T_A[L]=[A L^\vee]$ fixes a vertex of the $PGL_3$ building, its type
-$t\in\mathbb Z/3\mathbb Z$ obeys
-$2t\equiv v_F(\det A)\pmod3$ (Proposition~\ref{prop:new-type}).
+Three useful consequences can be stated at once. First, suppose that
+$T_A[L]=[A L^\vee]$ fixes a vertex of the $PGL_3$ building. Its type
+$t\in\mathbb Z/3\mathbb Z$ then satisfies
+\[
+ 2t\equiv v_F(\det A)\pmod3.
+\]
+See Proposition~\ref{prop:new-type}.
 Second, for a hyperspecial $K$ and its Iwahori subgroup $I$,
 \[
 Q=q^{-3}[K:I]=\sum_{w\in S_3}q^{-\ell(w)}
 \]
 (Propositions~\ref{prop:new-Q} and \ref{prop:new-Weyl}).
 Third, the vertex-ball and edge-midpoint-ball counts in the
-$(q+1)$-regular tree satisfy $B_v(m)-B_e(m)=q^m$
-(Proposition~\ref{prop:new-ball}). The last difference is precisely
+$(q+1)$-regular tree satisfy
+\[
+ B_v(m)-B_e(m)=q^m.
+\]
+See Proposition~\ref{prop:new-ball}. This difference is precisely
 the elementary arithmetic needed for the cancellation in the
 nonsplit reduction, provided its characteristic-leaf correction terms
 agree. That proviso is essential.
 
 \subsection{Notation}
 \label{sec:revisit-notation}
+The following table collects the notation used throughout the paper.
+For instance, when $F=\mathbb Q_3$, one may take $\pi=3$ and $q=3$.
 \begin{center}
 \small
 \begin{tabular}{@{}p{0.23\linewidth}p{0.68\linewidth}@{}}
@@ -2549,6 +2561,10 @@ fundamental-lemma comparison.
 \section{The identities in the split case}
 \label{sec:2}
 
+This section uses the Satake transform to compare orbital integrals in
+the split case. We first state the identities and then recall the
+integration formulas needed for the comparison.
+
 \subsection{Summary}
 
 The object is to briefly sketch, following \cite{LaUn}, a proof of the stable
@@ -3017,6 +3033,10 @@ same power that appears in the elliptic specimen~III.
 
 \section{The reduction in the non--split case to buildings}
 \label{sec:3}
+
+This section explains the reduction of nonsplit orbital integrals to
+finite sums involving the two buildings. The unit Hecke function is
+the principal case of interest.
 
 \subsection{Summary}
 \label{sec:3.1}
@@ -3875,8 +3895,8 @@ verification obligations.
 \section{Vertex types, tree parity, and quadratic characters}
 \label{sec:new-types}
 
-The type map on a $PGL_3$ building is a very cheap invariant: it
-remembers only the determinant valuation modulo three. Yet it gives a
+The type map on a $PGL_3$ building is a simple invariant. It
+records only the determinant valuation modulo three. It gives a
 necessary condition for a twisted fixed vertex, without any use of
 the complicated characteristic-leaf classification. The analogous
 modulo-two invariant on the $PGL_2$ tree explains fixed edge
@@ -4803,6 +4823,9 @@ Propositions~\ref{prop:new-conditional} and \ref{prop:new-pair}
 make explicit the geometric hypotheses still needed.
 
 \section{Glossary}
+The following definitions summarize the terminology used in both the
+historical argument and the new geometric sections. The running example
+over $\mathbb Q_3$ illustrates many of these concepts explicitly.
 \begin{description}
 \item[Adjoint (symmetric-square) lift.] For a two-dimensional complex
 representation $V$, the three-dimensional representation
@@ -4859,6 +4882,45 @@ $PGL_3$ building.
 \item[Specimen.] One of the explicit elements over $\mathbb Q_3$ that
 make up the running example: three with $E$ unramified and one with
 $E$ ramified, each given by a matrix $B\in GL_2(\mathbb Q_3)$.
+\item[Homothety class.] Two lattices represent the same vertex when one
+is obtained from the other by multiplying by a nonzero scalar in $F$.
+For example, $\mathcal O_F^n$ and $\pi\mathcal O_F^n$ represent the
+same vertex.
+
+\item[Apartment.] In the lattice model of the building of $PGL_n$,
+an apartment consists of lattice classes diagonal with respect to a
+fixed basis. Its geometric realization has dimension $n-1$.
+
+\item[Chamber.] A maximal simplex of a building. In the $PGL_3$
+building it is a triangle, whereas in the $PGL_2$ tree it is an edge.
+
+\item[Hyperspecial subgroup.] In the split groups considered here,
+the subgroup $G(\mathcal O_F)$ is the hyperspecial maximal compact
+subgroup associated with the standard lattice vertex. Its characteristic
+function is the spherical Hecke unit when the subgroup has volume one.
+
+\item[Iwahori subgroup.] The inverse image in $G(\mathcal O_F)$ of
+a Borel subgroup under reduction modulo $\pi$. For $PGL_3$, it
+stabilizes a complete flag in the residue space and is associated
+with a chamber through the standard vertex.
+
+\item[Complete flag.] In a three-dimensional residue vector space,
+a complete flag consists of a line contained in a plane.
+Over $\mathbb F_3$ there are $52$ such flags.
+
+\item[Cartan double coset.] A subset of the form $KtK$, with $K$
+the hyperspecial subgroup and $t$ a representative of a Cartan
+parameter. Its characteristic function is a basic spherical Hecke
+function.
+
+\item[Distance operator.] The operator $D_m$ on functions on tree
+vertices sums their values at vertices a graph distance $m$ away.
+In particular, $D_0$ is the identity and $D_1$ is adjacency.
+
+\item[Edge inversion.] A tree automorphism inverts an edge when
+it interchanges its two endpoints. It fixes the geometric midpoint
+but neither endpoint.
+
 \item[Fixed vertex count.] The number of building vertices fixed by a
 group element or twisted element. In the unit Hecke-function case,
 these counts encode the orbital integrals after applying the
@@ -4876,6 +4938,8 @@ None of these items should be read as a new conjecture contradicting
 the historical fundamental lemma.
 
 \subsection{Essential proof obligations}
+These tasks concern the geometric, measure-theoretic, and historical
+steps that still require independent verification.
 \begin{enumerate}
 \item\textbf{Signed transfer-factor normalization.}
 Fix a specific representative of the stable twisted class, Haar
@@ -4933,6 +4997,8 @@ claims about the provenance of individual historical formulas.
 \end{enumerate}
 
 \subsection{Further mathematical developments and examples}
+The following optional extensions develop the geometric and computational
+approach beyond the present unit-element calculation.
 \begin{enumerate}
 \item\textbf{Finite-radius, exact computer enumeration.}
 For $F=\mathbb Q_3,\mathbb Q_5$ enumerate lattice classes modulo
@@ -5013,6 +5079,10 @@ constructed the running example over $\mathbb Q_3$ and the script
 Propositions~\ref{prop:new-Zfix} and \ref{prop:new-parity} with the
 remarks that accompany them. Its work has not been refereed, and the
 same limits apply to it.
+
+ChatGPT prepared the Draft 4 style and readability revision, including
+the title-page corrections, explanatory prose, and glossary additions.
+No new mathematical result is claimed for this editorial revision.
 
 The separate LaTeX revision log describes the contributions,
 mathematical verification status, and inaccessible sources in detail.

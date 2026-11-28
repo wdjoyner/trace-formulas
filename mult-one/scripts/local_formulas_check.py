@@ -1,15 +1,17 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 David Joyner
-"""Exact checks of local formulas in "Direct comparison of SL(2) with its metaplectic cover", Draft 5.
+"""Exact checks of local formulas in "Direct comparison of SL(2) with its metaplectic cover".
+
+Statements are named by their LaTeX labels, which are stable across drafts.
 
 Checked:
-  * Lemma 4.3 (cocycle on the split torus; conjugation by w), over Q_3,
+  * lem:Acocycle (cocycle on the split torus, conjugation by w), over Q_3,
     Q_5, Q_2 and R, on sample rational/real elements.
-  * Lemma 4.4 (genuine characters of the cover of A), over Q_3 and Q_5.
+  * lem:genuine-chars (genuine characters of the cover of A), over Q_3 and Q_5.
   * The examples (3,3)_3 = -1, (5,5)_5 = 1, (-1,-1)_2 = -1, and the
-    Q_3 example after Proposition 4.14.
-  * Lemma 4.17 (real torus matching factor -i) via the character relations.
-  * Lemma 4.31 (real discrete-series matchings): the table of integrands.
+    Q_3 example after prop:hyp-ps.
+  * lem:realA-match (real torus matching factor -i) via the character relations.
+  * lem:realds (real discrete-series matchings): the table of integrands.
   * The fixed-point counts and the Fresnel integral used in two examples.
 Run: python3 local_formulas_check.py   (needs SymPy; exits nonzero on failure)
 """

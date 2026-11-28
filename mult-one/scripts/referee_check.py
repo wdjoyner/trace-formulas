@@ -1,12 +1,14 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 David Joyner
-"""Exact checks for "Direct comparison of SL(2) with its metaplectic cover", Draft 5.
+"""Exact checks for "Direct comparison of SL(2) with its metaplectic cover".
+
+Statements are named by their LaTeX labels, which are stable across drafts.
 
 Checked, with Hilbert symbols over Q_p on random elements of SL(2, Z):
-  * the map k -> (k, s_v(k)) of (2.9) is a homomorphism on SL(2, Z_p), p = 3, 5, 7;
-  * Lemma 2.3(h): conjugating (n, 1), n upper unipotent, gives sign 1;
-  * the formula (w,1)(g,1)(w,1)^{-1} = (w g w^{-1}, (a, -bc)_2) of Remark A.2;
-  * the element h of Remark A.2: the conjugation sign is -1 for q = 3, 7, 11
+  * the map k -> (k, s_v(k)) of eq:sv is a homomorphism on SL(2, Z_p), p = 3, 5, 7;
+  * lem:facts(h): conjugating (n, 1), n upper unipotent, gives sign 1;
+  * the formula (w,1)(g,1)(w,1)^{-1} = (w g w^{-1}, (a, -bc)_2) of lem:w-conj;
+  * the element h of prop:164: the conjugation sign is -1 for q = 3, 7, 11
     and +1 for q = 5, 13.
 Run: python3 referee_check.py   (standard library only; exits nonzero on failure)
 """
@@ -67,7 +69,7 @@ for p in (3,7,11,5,13):
     tr=h[0][0]+h[1][1]; disc=tr*tr-4
     r=conj((w,1),(h,1),p)
     print(p,"disc val",val(disc,p)[0],"s(h)",s(h,p),"s(whw^-1)",s(r[0],p),"conj sign",r[1])
-    if val(disc,p)[0]!=1 or r[1]!=(-1 if p%4==3 else 1): FAIL.append(("Remark A.2 element",p))
+    if val(disc,p)[0]!=1 or r[1]!=(-1 if p%4==3 else 1): FAIL.append(("prop:164 element",p))
 # general formula (w,1)(g,1)(w,1)^-1 = (w g w^-1, (a,-bc)) for abc != 0
 random.seed(2)
 w=((Fr(0),Fr(-1)),(Fr(1),Fr(0)))

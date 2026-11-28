@@ -14,7 +14,247 @@
 
 - **Draft 7** (Claude, November 26, 2026). A new Chapter 6 that reads the comparison through the trace formula of the cover as written out in the companion text `sl2bar-trace` (cited as [JC]), a running example k = ℚ, S = {∞, 2} (Section 1.7), and cross-references to [JC] in the earlier chapters. See the section "Draft 7".
 
-The sections below are in reverse order: Draft 7, Draft 6, Draft 5, Draft 4, Draft 3, Draft 2, Draft 1. Theorem numbers in each section refer to the draft named there.
+- **Draft 8** (Claude, November 28, 2026). Response to Carbon's referee report on Draft 7 (`revised/referee-report_draft7_carbon.md`). The statements carried over from the 1995 manuscript without proof are replaced by proved statements about why they fail, the history of errors moves from the body to this log, and numbering, citation keys and exposition follow the style guide. See the section "Draft 8".
+
+The sections below are in reverse order: Draft 8, Draft 7, Draft 6, Draft 5, Draft 4, Draft 3, Draft 2, Draft 1. Theorem numbers in each section refer to the draft named there.
+
+## Draft 8: response to Carbon's report on Draft 7, and the 1995 statements replaced by proofs of why they fail (November 28, 2026)
+
+Draft 8 (Claude) follows two instructions.
+
+1. **The author's instruction.** References in the body to errors of the 1995 manuscript move to this log. In their place the text now explains, with proofs where possible, why the statements in question are false.
+2. **Carbon's referee report on Draft 7** (`revised/referee-report_draft7_carbon.md`).
+
+### What replaced the 1995 statements
+
+| Draft 7 | Draft 8 |
+|---|---|
+| Remark 2026.n "1995 draft; false as stated": weighted orbital integrals of corresponding functions correspond | **Proposition 4.3.11** (`lem:weighted-small`), with proof: there is a genuine function with vanishing orbital integrals and nonzero weighted orbital integral, so no rule determines the weighted integrals of the genuine function from its partner. Remark 4.3.12 says what a correct statement needs. |
+| Remark 2026.n "1995 draft; false when q = 3 mod 4": the supercuspidal character relation; a second remark claiming a bijection; Remark A.2 with three caveats; the "1995 argument" | **Section A.4**: Lemma A.4.1 (conjugation by w), **Proposition A.4.2** (`prop:164`: the relation fails for q = 3 mod 4, with proof), Lemma A.4.3 (conjugation by A and N does not change the sign), Remark A.4.4 (`rem:sc-caveat`: the sign comes from conjugation by K, and the case q = 1 mod 4 is open), and an example over Q_3. |
+| Two remarks "1995 draft, attributed to Savin": an isomorphism of Iwahori-Hecke algebras with SL(2) and its consequences | Savin's theorem stated for PGL(2) (Remark 2026.5, unchecked against the source); **Remark 2026.6**: the two algebras are abstractly isomorphic, the trace identity is then a tautology, and no isomorphism is compatible with the direct comparison because the reducibility points do not match (three values of t against four of t'). |
+| "The 1995 draft incorrectly set v = 1 at the real place" | The cocycle identity is evaluated on (-I, w, d(1,-1)): with v = 1 the two sides are 1 and -1. |
+| "An earlier draft attempted..." (dyadic places) | Three mathematical obstructions to the generalized Hecke algebra approach, stated without reference to drafts. |
+| "In the 1995 draft it was asserted that every element of the unitary dual occurs..." | The statement is posed as a question and answered: the complementary series with 1/2 <= s < 1 has no unitary partner. |
+| Remarks on the Weil kernel, the Satake isomorphism, the unit elements, the discrete series labels, the p-adic Weil identities | Reworded as mathematical statements or expectations, without reference to the 1995 draft. |
+| Motivation, Section 1.2, abstract | No longer describe what the 1995 draft tried to do. |
+
+The history itself stays here and in the Acknowledgments.
+
+### Response to Carbon's report, item by item
+
+**Section 1 (correctness).**
+- Rule 6.1 (false statements standing): fixed as in the table above.
+- Rule 4.1/6.6 (character formula for principal series of the cover, proof omitted): a proof is now given (Lemma in 3.1.2, equation (3.1.1)). The cover enters only when a torus element is moved past a unipotent one, and the splitting of N is unique because N is 2-divisible.
+- Rule 6.6 (comparison with Adams's labels): the remark at the end of 4.5 is now Remark 2026.4.
+
+**Section 2 (abstract).** Replaced by Carbon's three-paragraph version, with the phrase about the 1995 draft removed (author's instruction).
+
+**Section 3 (style).**
+1. Times package: the preamble uses `newtxtext,newtxmath` when installed and falls back to `mathptmx`. newtx is not installed in the build environment, so the committed PDF uses mathptmx and **the newtx branch is untested**.
+2. Theorems and equations are numbered within sections. Concordance: `revised/concordance_draft7-to-draft8.md`. Subsubsections were already unnumbered.
+3. Displays wrapped in a one-column array are now `gathered` (11 places). `$$` is replaced by `\[ \]`. Piecewise definitions written with an array inside a brace (8 places) are unchanged. The stray blank line in the bibliography is removed.
+4. The three formulas of the Weil representation are labeled, and "formula (iii)" is now a reference.
+5. Citation keys and labels are author initials plus two-digit year. Four undated items have no year: `Ho`, `Ma`, `Mo`, `Sh`.
+6. Operators are declared in the preamble.
+8. Orienting paragraphs added: Chapter 2, 3.2.4, 4.2.2, 4.6, B.1.3.
+9. Examples added: 2.1 (the square of (w,1)), 3.1.1, 4.3.2 (real torus), 4.3.3 (tori over Q_3), 5.2 (Step 2 for Delta), A.4, B.1.3.
+10. Semicolons: all removed from the prose.
+11. F_f is defined where it is first used (3.1.2). The map t and the factor Delta in the even hyperbolic correspondence are written out for SL(2). They are our reading of Flicker's conventions for GL(2) and were not checked against the source.
+12. Title: the change of title in Draft 5 was the author's decision (November 23, 2026). It overrides rule 6.2.
+13. Revision history removed from the body, as above. Statements about who wrote or refereed what moved to the Acknowledgments.
+14. Scripts are cited by commit hash (`4f7f65b` for the two scripts here, `a7ee09d` for `comparison_n2_check.py`). The revision log stays in Markdown, following the repository rule in Section 9 of the style guide.
+
+Also done: commented-out text from the 1995 source (old reference lists and similar) was deleted from the file.
+
+Not done: a full readability pass under Section 3.1 of the style guide (displaying buried formulas, splitting long sentences) was made only in the passages that were rewritten.
+
+### Original results and results new in Draft 8
+
+New in Draft 8, by Claude: Proposition 4.3.11 and its proof. Lemmas A.4.1 and A.4.3, Proposition A.4.2 in its present form, Remark A.4.4. The proof of the character formula (3.1.1). Remark 2026.6. The examples listed above. From the 1995 manuscript: the Frobenius formula of A.3 and the idea of comparing the two Frobenius sums term by term.
+
+### Sources not consulted
+
+- Bonnafe, *Representations of SL_2(F_q)* (cited as [Bo11] for the cuspidal character values in Proposition A.4.2): bibliographic data and the values are from memory.
+- Savin [Sa88], Gan-Savin [GS12], Takeda-Wood [TW18]: the statement of Remark 2026.5 and the reducibility points in Remark 2026.6.
+- Flicker [Fl80]: the map t and the factor Delta.
+- Gelbart [Ge75], Theorem 5.19: the steps of the trace computation that are said to carry over without change.
+
+### Material removed from the body in Draft 8
+
+#### The two supercuspidal remarks and Remark A.2 of Draft 7
+
+```latex
+\begin{remyy}[1995 draft; false when $q\equiv3\pmod4$, see Remark~\ref{rem:sc-caveat}] Fix a strongly cuspidal representation $\sigma$
+of level $m\geq 1$ of $K_i$, $i=0,1$. Let
+$\overline{\sigma}:=\sigma \otimes \varepsilon$ on
+$\overline{K_i}\cong K_i\times \mu_2$, where $\varepsilon$ is the
+identity character of $\mu_2$, and let
+$$
+\begin{array}{c}
+\overline{\pi}
+:=\operatorname{c\text{-}Ind}_{\overline{K_i}}^{\overline{G(F)}}\overline{\sigma},\\
+\pi
+:=\operatorname{c\text{-}Ind}_{K_i}^{G(F)}\sigma.
+\end{array}
+$$
+We have
+\begin{equation}
+\chi_{\overline{\pi}}(x)=\zeta\cdot\chi_{\pi}(pr(x)),\label{eq:sc-relation}
+\end{equation}
+if $x=(pr(x),\zeta )\in \overline{G(F)}$ with $pr(x)$
+elliptic regular.
+\label{prop:164}
+\end{remyy}
+
+\begin{remyy}[1995 draft; depends on Remark~\ref{prop:164}] Suppose that $p>2$. The character relation above
+determines a bijective correspondence
+$\overline{\pi}\longmapsto \pi$
+between the equivalence classes of irreducible genuine supercuspidal
+representations of $\overline{SL(2,F)}$, and the equivalence
+classes of irreducible supercuspidal representations of $SL(2,F)$.
+\end{remyy}
+
+\begin{remark}\label{rem:sc-caveat}
+Three points in Remark~\ref{prop:164} and its proof need attention.
+First, $\overline{\sigma}$ must be genuine, which is why it is defined as
+$\sigma\otimes\varepsilon$, with $\varepsilon$ the identity character of
+$\mu_2$ (the function $\sigma\otimes1$ is not genuine). Second, the isomorphism
+$\overline{K_i}\cong K_i\times\mu_2$ is given by a splitting
+$\kappa_i(k)=(k,s_i(k))$ which, by Lemma~\ref{lem:facts}(b), need not be
+$k\mapsto(k,1)$. With respect to it,
+$\overline{\sigma}((k,\zeta))=\zeta\, s_i(k)\,\sigma(k)$, whereas the proof
+below evaluates $\chi_{\overline{\sigma}}^\circ$ as if $s_i$ were
+trivial. Third, the function $(x,\zeta)\mapsto\zeta\,\chi_\pi(x)$ in
+(\ref{eq:sc-relation}) is not invariant under conjugation in
+$\overline{G(F)}$ when $q\equiv3\pmod4$, so (\ref{eq:sc-relation}) is
+false in that case. Indeed, let
+$w=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$. For
+$g=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in G(F)$ with
+$abc\neq0$, a computation with (\ref{eq:beta}) and (\ref{eq:conj}) gives
+\[
+(w,1)\,(g,1)\,(w,1)^{-1}=\bigl(wgw^{-1},\,(a,-bc)_2\bigr).
+\]
+Let $e\in{\cal O}^\times$ and
+$h=\left(\begin{smallmatrix}-1+\varpi e&-e\\ \varpi&-1\end{smallmatrix}\right)\in K_0$.
+Then $\det h=1$, and $(\tr h)^2-4=-4\varpi e+\varpi^2e^2$ has valuation $1$,
+so $h$ is regular elliptic. Here
+$(a,-bc)_2=(-1+\varpi e,\varpi e)_2=(-1,\varpi)_2=(-1)^{(q-1)/2}$. If
+$q\equiv3\pmod4$, relation (\ref{eq:sc-relation}) and the invariance of
+$\chi_{\overline\pi}$ and $\chi_\pi$ under conjugation would give
+\[
+\chi_\pi(h)=\chi_{\overline\pi}(h,1)=\chi_{\overline\pi}(whw^{-1},-1)
+=-\chi_\pi(whw^{-1})=-\chi_\pi(h),
+\]
+so $\chi_\pi(h)=0$. But the reduction of $h$ modulo $\varpi$ is $-1$ times a
+regular unipotent element, so $h$ fixes exactly one neighbor of $x_0$ in
+the tree, and at that neighbor the same holds. Hence the fixed point set
+of $h$ is a single edge. For $\pi$ induced from a cuspidal representation
+$\sigma$ of $K_0/K_{0,1}$, the Frobenius formula then has a single term,
+$\chi_\pi(h)=\chi_\sigma(\bar h)$, and cuspidal characters of
+$SL(2,{\mathbb F}_q)$ do not vanish at $-1$ times a regular unipotent
+element. (The sign is checked by machine for $q=3,7,11$.) When
+$q\equiv1\pmod4$, the function $s_v$ of \S\ref{sec:global} is trivial on
+the regular elliptic elements of $K_0$, and whether a relation of the form
+(\ref{eq:sc-relation}) holds is open. In general the Frobenius formula for
+the cover carries the sign $s_i(gxg^{-1})$ in each term, and this sign
+varies with $g$. The two statements are not used
+in Chapter~\ref{ch:global}. Note also that over a p-adic field the
+regular elliptic elements lie in several conjugacy classes of anisotropic
+Cartan subgroups (\S\ref{sec:elliptic}). A corrected relation must be
+checked on each of them.
+\end{remark}
+
+The 1995 argument for Remark~\ref{prop:164} is given in the next subsection,
+with the gaps noted in Remark~\ref{rem:sc-caveat}.
+
+
+```
+
+#### The "1995 argument" for the supercuspidal relation
+
+This argument compared the two Frobenius sums term by term. Its computations for conjugation by A and N are correct and are now Lemma A.4.3. It did not treat conjugation by K, where the sign changes (Remark A.4.4), and its use of the cocycle of GL(2) for the element diag(1, varpi) was not checked.
+
+```latex
+\begin{proof}[1995 argument for Remark~\ref{prop:164}]
+The idea is as follows:
+We compare the character of the supercuspidal representations
+$\overline{\pi}\in \Pi_{gen}(\overline{G(F)})$ and
+$\pi\in\Pi(G(F))$ corresponding to a given finite dimensional representation
+$\sigma$ of $K_i$, $i=0,1$, using the Frobenius formula.
+As the number of terms in the sum for $\chi_\pi$ and in
+the sum for $\chi_{\overline{\pi}}$ are the same, by
+Proposition \ref{prop:166} it suffices to compare the
+characters $\chi_\sigma^\circ$
+and $\chi_{\overline{\sigma}}^\circ$ term-by-term.
+For $x$ in $\overline{K_0}$,
+we want to show that two analogous terms are equal by
+conjugating the elliptic element $x$ around by an element in the cover of
+$K_0$ or $A(F)\cup \{t,t^{-1}\}$ or $N(F)$ (in that order), where
+$t=\operatorname{diag}(1,\varpi)$ is a diagonal matrix in $GL(2,F)$.
+Note we may pass between $K_0$ and $K_1$ by conjugating by either
+$t$ or its inverse.
+
+If $T:=$ Cent$(x,\overline{G(F)})$ then $T$ is elliptic and we may embed $T$ into a maximal
+compact subgroup $\overline{K}$ of $\overline{G(F)}$.
+To effect the term-by-term comparison, we recall that $\overline{K}_0$
+splits, so we must first worry about conjugation by
+an element $(r,\zeta)$ with $r$ in $A(F)\cup \{t,t^{-1}\}$.
+We first calculate
+$$
+(r,\zeta)\cdot (k,\zeta')\cdot ( r,\zeta)^{-1}
+=(r,\zeta)\cdot (k,\zeta')\cdot (r^{-1},(r_1,r_2)_2\zeta^{-1} ),
+$$
+for $k\in K_0$ elliptic
+and $r=\left(\begin{array}{cc} r_1&0\\0&r_2\end{array}\right)\in
+GL(2,F)$. The details of this straightforward calculation are
+included for the
+reader's convenience. Writing
+$k=\left(\begin{array}{cc} a&b\\c&d\end{array}\right)$ and
+recalling the definition of $p:GL(2)\rightarrow SL(2)$ from \S\ref{sec:local}, we have
+\begin{equation}
+\begin{array}{c}
+rkr^{-1}=\left(\begin{array}{cc} r_1a&r_1b\\r_2c&r_2d\end{array}\right)\cdot
+\left(\begin{array}{cc} r_1^{-1}&0\\0&r_2^{-1}\end{array}\right)
+=\left(\begin{array}{cc} a&r_1r_2^{-1}b\\r_1^{-1}r_2c&d\end{array}\right)\\
+p(r)k=
+\left(\begin{array}{cc} r_1a&r_1b\\r_1^{-1}c&r_1^{-1}d\end{array}\right)\\
+p(rk)=
+\left(\begin{array}{cc} r_1a&r_1b\\r_1^{-1}c&r_1^{-1}d\end{array}\right)\\
+p(rk)^{d(1,r_1^{-1}r_2^{-1})}=
+\left(\begin{array}{cc} r_1a&r_2^{-1}b\\r_2c&r_1^{-1}d\end{array}\right)
+\end{array}
+\end{equation}
+If $k$ is elliptic then $c\not= 0$. We have, by (\ref{eq:mult}), 
+$$
+(r,\zeta)\cdot (k,\zeta')
+=(rk,\beta_1 (r,k)\zeta\zeta' )=(rk,(r_1,c)_2\zeta\zeta' ),
+$$
+so
+$$
+(r,\zeta)\cdot (k,\zeta')\cdot ( r,\zeta)^{-1}
+=(rkr^{-1}, (r_1,c)_2(r_1,r_2)_2(r_1,r_1)_2^{-2}\beta_1 (rk, r^{-1})\zeta' ).
+$$
+Since
+$\beta_1 (rk, r^{-1})=(r_1^{-1},r_1^{-2}r_2c)_2(r_1^{-1}r_2^{-1},r_1)_2$,
+we find that
+$$
+(r,\zeta)\cdot (k,\zeta')\cdot ( r,\zeta)^{-1}
+=(rkr^{-1}, (r_1,r_1r_2)_2\zeta' ).
+$$
+Since $r\in A(F)\cup \{t,t^{-1}\}$, we obtain the desired comparison
+$$
+\chi_{\overline{\sigma}}^\circ ((r,\zeta)
+\cdot (k,\zeta')\cdot ( r,\zeta)^{-1})
+=\zeta'\cdot \chi_{\sigma}^\circ (rkr^{-1}),
+$$
+in this case.
+\par
+Next we must conjugate our elliptic regular $x=(k,\zeta')$ by
+$(n,\zeta)$, where $n\in N(F)$. We obtain, as the reader may verify,
+$(n,\zeta)\cdot (k,\zeta')\cdot (n,\zeta)^{-1}=(nkn^{-1},\zeta')$.
+\end{proof}
+
+```
 
 ## Draft 7: the comparison seen from the trace formula of the cover (November 26, 2026)
 

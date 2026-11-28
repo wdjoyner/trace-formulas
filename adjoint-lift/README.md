@@ -1,6 +1,6 @@
 # adjoint-lift
 
-*On the twisted adjoint lifting for p-adic PGL(3)*, by David Joyner, ChatGPT (OpenAI), and Claude (Anthropic), Draft 3 (November 26, 2026). A corrected and expanded version of D. Joyner, "On twisted orbital integral identities for PGL(3) over a p-adic field," Canad. J. Math. 42 (1990), 1098–1130.
+*On the twisted adjoint lifting for p-adic PGL(3)*, by David Joyner, ChatGPT (OpenAI), and Claude (Anthropic), Draft 4 (November 28, 2026) — Corrected and expanded version: A geometric perspective. A significantly rewritten version of D. Joyner, "On twisted orbital integral identities for PGL(3) over a p-adic field," Canad. J. Math. 42 (1990), 1098–1130.
 
 ## Summary
 
@@ -26,6 +26,8 @@ The new combinatorial identities do not by themselves prove the signed fundament
 | `scripts/running_example_q3_check.py` | Enumerates the vertices of the building of PGL(3, Q₃) near the standard vertex and lists those fixed by the twisted elements of the paper's running example |
 
 ## Status
+
+Draft 4 is an editorial revision (title-page compliance, readability, and glossary). The LaTeX sources are current; the checked-in PDFs still require recompilation. No mathematical result or proof status was changed in Draft 4.
 
 Working draft, not refereed. The elementary results of Sections 5–9 have complete proofs. The historical building lemmas of Section 2, the transfer-factor sign, and the measure normalizations are not independently verified; the To Do section of the paper lists what remains. The running example confirms the unit-element identities in four cases over Q₃ and records several places where the historical text needs to be restated (see the revision log).
 

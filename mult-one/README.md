@@ -13,14 +13,16 @@ A manuscript by David Joyner and Claude (Anthropic), revised in November 2026 fr
 
 - Read through the trace formula of the cover (Chapter 6, new in Draft 7, based on the companion text [`sl2bar-trace`](../sl2bar-trace/)): the factor in the matching on the torus is the function Δ_ψ that defines stable conjugacy on the cover; the direct comparison is the known lifting to PGL(2) with the tori identified in the wrong way; and on the elliptic set it fails at the elements close to −1, where the unit elements of the Hecke algebras have their stable and κ-orbital integrals interchanged (Proposition 6.7).
 
-**Status.** Current manuscript: **Draft 7 (November 26, 2026)**. Claude added Chapter 6, the running example of Section 1.7 (k = ℚ, S = {∞, 2}, the same as in `sl2bar-trace`), and cross-references to the companion text. Chapter 6 has not been refereed. Draft 6 (November 23, 2026) was revised by ChatGPT (OpenAI) from Draft 5 in response to Carbon's (Gemini's) referee report. The core global noncorrespondence theorem (Theorem 5.16) and Section 5.4 originated in Claude's revision and have not been independently checked by a specialist. Draft 6 repairs local cocycle and Gaussian-phase conventions, clarifies the global splitting and orbital-integral normalization, and explicitly qualifies the remaining formal Weil-character calculation. Unverified statements remain marked "Remark 2026.n" in the text.
+**Status.** Current manuscript: **Draft 8 (November 28, 2026)**. Draft 8 responds to Carbon's referee report on Draft 7: the statements carried over from the 1995 manuscript without proof are replaced by proved statements about why they fail (Propositions 4.3.11 and A.4.2, Remark 2026.6), the history of errors moved to `revision_log.md`, and theorems are now numbered within sections (see `revised/concordance_draft7-to-draft8.md`). Draft 7 (November 26, 2026): Claude added Chapter 6, the running example of Section 1.7 (k = ℚ, S = {∞, 2}, the same as in `sl2bar-trace`), and cross-references to the companion text. Chapter 6 has not been refereed. Draft 6 (November 23, 2026) was revised by ChatGPT (OpenAI) from Draft 5 in response to Carbon's (Gemini's) referee report. The core global noncorrespondence theorem (Theorem 5.16) and Section 5.4 originated in Claude's revision and have not been independently checked by a specialist. Draft 6 repairs local cocycle and Gaussian-phase conventions, clarifies the global splitting and orbital-integral normalization, and explicitly qualifies the remaining formal Weil-character calculation. Unverified statements remain marked "Remark 2026.n" in the text.
 
 ## Layout
 
 ```
 mult-one/
 ├── revised/
-│   ├── direct-comparison-SL2.tex, .pdf    the manuscript (Draft 7)
+│   ├── direct-comparison-SL2.tex, .pdf    the manuscript (Draft 8)
+│   ├── referee-report_draft7_carbon.md     Carbon's report on Draft 7
+│   ├── concordance_draft7-to-draft8.md     old and new numbers of labeled statements
 │   ├── referee-report_draft5_carbon.md     Carbon's report on Draft 5
 │   ├── direct-comparison-SL2_draft6_revision-notes.md
 │   ├── direct-comparison-SL2_draft5-to-draft6.patch
@@ -37,7 +39,7 @@ Earlier drafts are not kept in this directory. The revision log describes them.
 
 ## Building
 
-In `revised/`, run `pdflatex direct-comparison-SL2.tex` three times. The bibliography is inline, so there is no BibTeX run. The document uses 12pt Times (`mathptmx`), letter paper, and has 96 pages. The compiled PDF is committed beside the source.
+In `revised/`, run `pdflatex direct-comparison-SL2.tex` three times. The bibliography is inline, so there is no BibTeX run. The document uses 12pt Times (`newtxtext`/`newtxmath` when installed, otherwise `mathptmx`), letter paper, and has 101 pages. The compiled PDF is committed beside the source.
 
 The checks: `python3 scripts/local_formulas_check.py` (needs SymPy) and `python3 scripts/referee_check.py`, or `python3 run_checks.py` from the repository root.
 

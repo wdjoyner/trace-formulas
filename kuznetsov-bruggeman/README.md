@@ -1,7 +1,9 @@
 # Kuznetsov–Bruggeman formula: corrected revisit
 
-- kuznetsov-bruggeman.tex: Draft 1 (2026-12-04), a condensed, rederived working manuscript.
-- referee-assessment.md: independent assessment and remaining proof obligations.
-- historical/: six supplied historical LaTeX sources and Carbon's report. The original bibliography input trr_new.tex was not provided.
+- `kuznetsov-bruggeman.tex`: Draft 2 (2026-12-04).
+- `referee-assessment.md`: independent assessment of the historical manuscript and Carbon's report (Draft 1 context).
+- `historical/`: six historical LaTeX files and Carbon's report; the original bibliography input trr_new.tex was not supplied.
 
-The revised draft states a fixed-height relative kernel identity and a compact-height Poincaré-series identity. The unrestricted orbital transform and historical asymptotic estimates are explicitly not certified. Compile the standalone source twice using pdflatex kuznetsov-bruggeman.tex (requires newtx and TikZ). Historical sources are preserved for comparison, not presented as corrected or independently compilable.
+Draft 2 proves local orbital convergence and cutoff-uniform decay, summability over all unit associates using the number-field Weil bound, and removal of height cutoffs for nonnegative Selberg tests and their finite linear span. It derives the exact one-dimensional J0 reduction and the spherical product Bessel transform with explicit constants. The full general admissible test class, a convention-by-convention comparison with Bruggeman–Miatello, and the historical asymptotic estimates remain future work. See the revision record in the manuscript.
+
+Compile the standalone source twice with pdflatex (requires newtx and TikZ). Compilation of Draft 2 has not yet been verified in this session. The historical sources remain unchanged.

@@ -14,7 +14,7 @@
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
 \title{On the Kuznetsov--Bruggeman Formula for a Hilbert Modular Surface Having One Cusp\\[6pt]
-\large Corrected revisit: cusp units, Galois twisting, and kernel unfolding (Draft 1)}
+\large Corrected revisit: cusp units, Galois twisting, and kernel unfolding (Draft 2)}
 \author{David Joyner}
 \date{December 4, 2026}
 \begin{document}
@@ -27,9 +27,13 @@ diagonal. Galois twisting interchanges the second height coordinates and
 conjugates the second Fourier frequency. We derive a normalized finite-height
 relative kernel identity, explicit Eisenstein Fourier coefficients, and
 a Poincar\'e-series inner-product identity for compact height seeds.
-The unrestricted orbital transform and the asymptotic estimates in the
-historical version require additional analytic justification. This AI-aided
-revision is a working draft for mathematical review.
+We prove absolute convergence of the geometric orbital series and remove
+height cutoffs for nonnegative spectral transforms and their linear span.
+An explicit reduction of the local orbital integral to a single
+$J_0$ integral leads to the classical spherical Kuznetsov Bessel transform
+with its normalization determined. The asymptotic estimates in the
+historical version remain a separate problem. This AI-aided revision
+is a working draft for mathematical review.
 \end{abstract}
 \tableofcontents
 
@@ -49,9 +53,12 @@ modulo sign, and the diagonal is indexed by unit squares.
 The Galois involution is a unitary operator that interchanges the
 Laplacians, rather than a scalar multiplier on each joint eigenspace.
 The continuous spectrum has two archimedean Bessel orders for each
-integer unit character. These observations lead to a finite-height
-spectral-geometric identity. Its untruncated version is recorded
-conditional on the requisite interchanges.
+integer unit character. These observations lead to a finite-height spectral-geometric identity.
+In Section~\ref{sec:height} we remove the height cutoffs for positive
+spectral tests, use polarization for their linear span, and identify
+Zagier's local transform explicitly with the classical spherical
+Bessel transform. We retain the original asymptotic applications as
+open proof obligations of this reconstruction.
 
 \subsection{Literature review}
 For the original approach see \cite{Joy}; for the classical formula
@@ -61,6 +68,9 @@ the real quadratic estimates of Bruggeman, Miatello and Pacharoni
 \cite{BMP}, provide the appropriate comparison for further analytic
 work. We take the standard Hilbert modular spectral decomposition
 as input rather than repeat the multi-cusp reduction theory.
+For subsequent asymptotic work, the number-field Weil-type bounds
+and Kloosterman estimates in \cite{BMP01,BMP} and the weighted
+spectral density results in \cite{BMdens} are especially relevant.
 
 \subsection{Notation and conventions}
 Let \(K=\mathbb Q(\sqrt D)\), with \(D>1\) squarefree and
@@ -391,7 +401,7 @@ and its diagonal condition is \(\bar\eta=v^2\nu\).
 No independent geometric transform is needed for this
 definition of the twisted kernel.
 
-\section{Height integration}
+\section{Height integration, convergence, and the local Zagier transform}\label{sec:height}
 \subsection{Bessel weights}
 For totally positive \(\nu,\eta\), put
 \[
@@ -432,7 +442,7 @@ The horizontal Jacobian is \(|\Nm(c)|^{-2}\).
 Positive dilation gives the transformed kernel
 \(k(u+it,-1/(v+it))\), with componentwise inversion and
 \(t_i=2|c_i|m_i/\sqrt{\nu_i\eta_i}\).
-In the improper-integral sense, when it exists, define
+For the moment as a truncated integral, define
 \[
  \mathcal Z_p(X_1,X_2)=
  \int_{(0,\infty)^2}\int_{\R^2}\int_{\R^2}
@@ -446,8 +456,8 @@ The contribution of each modulus after height integration is
  S(\nu,\eta;c)\mathcal Z_p(X_1,X_2).
 \]
 Finite height cutoffs correspond to the scaled \(t_i\) endpoints.
-This definition fixes the phase and Jacobian without asserting a
-conversion to a differently normalized Bessel transform.
+The convergence and precise Bessel-transform identification are
+proved below.
 
 If \(\eta=v^2\nu\), then \(v^2y'=y\). Substitute \(t_i=y_i u_i\)
 in \(B_\nu\). Since \(\sqrt{y_1y_2y'_1y'_2}=y_1y_2\), the
@@ -459,28 +469,505 @@ The latter is even in each coordinate. Fourier inversion gives
 \]
 For nonzero \(\nu\) there is at most one unit class in this sum.
 
-\subsection{Integrated identity: analytic status}
-Equations \eqref{eq:geom} and \eqref{eq:spec} yield an exact
-identity with finite height cutoffs. If the limits can be
-interchanged with spectral and geometric summation, the
-untruncated identity is
-\begin{align*}
+\subsection{Geometry and absolute convergence of the local integral}
+\label{sec:local}
+Let \(p\in C_c^\infty([0,\infty))\) denote a one-variable
+profile. For a height interval \(I\subset(0,\infty)\) define
+\[
+ Z_{p,I}(X)=\int_I\int_{\R^2}
+ p\left(u\left(x+it,-\frac1{y+it}\right)\right)
+ e^{-iX(x-y)/2}\,dx\,dy\,\frac{dt}{t}.
+\]
+Write \(Z_p\) for the integral over all positive heights.
+Put \(a=x+y\), \(b=x-y\), and \(A=1+(a^2-b^2)/4\).
+The point-pair invariant and Jacobian give
+\begin{equation}\label{eq:local-ab}
+ Z_{p,I}(X)=\frac12\int_I\int_{\R^2}
+ p\left(a^2+\frac{(A-t^2)^2}{t^2}\right)
+ e^{-iXb/2}\,da\,db\,\frac{dt}{t}.
+\end{equation}
+Indeed, the invariant is \(|(x+it)(y+it)+1|^2/t^2\).
+
+\begin{lemma}[Support and uniform decay]\label{lem:local-decay}
+If \(p\) is smooth and supported in \([0,R]\), the local integral
+is absolutely convergent at each fixed \(X\), and, uniformly
+over all height intervals \(I\),
+\[
+ |Z_{p,I}(X)|\ll_p (1+|X|)^{-1}.
+\]
+\end{lemma}
+\begin{proof}
+On the support, \(|a|\le\sqrt R\) and
+\(|A-t^2|\le\sqrt R\,t\). Since \(A\le1+R/4\),
+the positive variable \(t\) is bounded above by a constant
+depending on \(R\). The relation defining \(A\) also bounds \(b\).
+For sufficiently small \(t\),
+\[
+ b^2=4+a^2+O_R(t).
+\]
+Thus for each \(a\) the allowed \(b\)-set has length \(O_R(t)\):
+it lies near the two roots \(\pm\sqrt{4+a^2}\), uniformly away
+from zero. This proves integrability against \(dt/t\) at zero.
+
+For \(|X|\ge2\), the part with \(t\le |X|^{-1}\) is
+\(O_p(|X|^{-1})\). In the remaining part integrate by parts
+twice in \(b\) (there are no horizontal boundary terms).
+On the support of any derivative of the profile, the first and
+second derivatives of its argument are \(O_R(t^{-1})\) and
+\(O_R(t^{-2})\), respectively, for \(0<t\le1\).
+The second derivative of the composed profile is therefore
+\(O_p(t^{-2})\). Its integral over \(a,b\) is \(O_p(t^{-1})\)
+at small \(t\). We obtain the bound
+\[
+ \frac{C_p}{|X|^2}\left(1+\int_{|X|^{-1}}^1\frac{dt}{t^2}\right)
+ \ll_p |X|^{-1}.
+\]
+The estimates also apply when the height variable is restricted
+to any interval. For bounded \(X\) use the absolute integral.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.9cm,y=0.85cm,>=stealth]
+\draw[->] (-4.5,0)--(4.6,0) node[right] {$b$};
+\draw[->] (0,-2.7)--(0,2.9) node[above] {$a$};
+\foreach \sgn in {-1,1}{
+\path[fill=gray!25] plot[domain=-2.3:2.3,samples=70,variable=\v]
+ ({\sgn*sqrt(4+\v*\v)-0.16},\v) --
+ plot[domain=2.3:-2.3,samples=70,variable=\v]
+ ({\sgn*sqrt(4+\v*\v)+0.16},\v) -- cycle;
+\draw[thick] plot[domain=-2.3:2.3,samples=70,variable=\v]
+ ({\sgn*sqrt(4+\v*\v)},\v);
+}
+\node[below] at (-2,0) {$-2$};
+\node[below] at (2,0) {$2$};
+\draw[<-] (3.06,1.95)--(4.1,2.5) node[above] {$O(t)$};
+\end{tikzpicture}
+\caption{For small height \(t\), the orbital support lies in
+two strips of horizontal width \(O(t)\) near
+\(b^2-a^2=4\). This compensates for the factor \(dt/t\).}
+\label{fig:local-support}
+\end{figure}
+
+For a two-variable smooth compactly supported profile, the
+same argument gives the uniform bound
+\begin{equation}\label{eq:product-decay}
+ |\mathcal Z_{p,I_1,I_2}(X_1,X_2)|
+ \ll_p \prod_{i=1}^2(1+|X_i|)^{-1}.
+\end{equation}
+Here the cutoff intervals need not be the same. To see this
+without assuming separability, use \eqref{eq:local-ab} in each
+coordinate, split independently at \(t_i=|X_i|^{-1}\) for
+large \(|X_i|\), and apply two integrations by parts in each
+large-height coordinate. The mixed derivatives are bounded by
+the corresponding product of \(O(t_i^{-2})\) factors, using
+the finitely many partial derivatives of \(p\) up to order
+four. The horizontal support bound is the product of the two
+one-place bounds. In particular the untruncated orbital
+integral exists absolutely for every fixed pair of arguments.
+
+\subsection{Summation over all associates and removal of cutoffs}
+\begin{lemma}[Unit-orbit bound]\label{lem:unit-sum}
+For \(A,B>0\), and \(\eps>1\),
+\[
+ \sum_{m\in\Z}
+ \frac1{(1+A\eps^{-m})(1+B\eps^m)}
+ \ll_\eps 1+\max(0,\log(1/(AB))).
+\]
+\end{lemma}
+\begin{proof}
+The range on which both \(A\eps^{-m}\le1\) and
+\(B\eps^m\le1\) has length at most
+\(\max(0,\log(1/(AB)))/\log\eps+1\) in integer points.
+If \(AB>1\), this range is empty. For a bound valid in
+both cases, split the integers at
+\(m_0=\lfloor\log A/\log\eps\rfloor\) and
+\(m_1=\lceil-\log B/\log\eps\rceil\).
+Outside the interval between the two thresholds at which
+the respective arguments become \(1\), the terms are
+bounded by geometric series. When \(AB>1\), throughout
+the intervening range both arguments exceed \(1\);
+each term is at most \(1/(AB)\). Its contribution is
+\(O_\eps((1+\log(AB))/(AB))=O_\eps(1)\).
+\end{proof}
+
+For fixed nonzero frequencies, write
+\(c=\eps^m c_0\) modulo sign for one chosen generator
+\(c_0\) of each nonzero ideal \(\mathfrak c\).
+Since \(|\bar\eps|=\eps^{-1}\), the arguments in
+Section~\ref{sec:height} satisfy
+\[
+ X_1=A\eps^{-m},\qquad X_2=B\eps^m,\qquad
+ AB=\frac{4\pi^2\sqrt{\Nm(\nu)\Nm(\eta)}}{\Nm(\mathfrak c)}
+\]
+for totally positive \(\nu,\eta\).
+The cutoffs in \(t_i\) depend on \(c\), which is why
+uniformity in \eqref{eq:product-decay} is essential.
+The standard number-field Weil-type bound (see \cite{BMP01})
+gives, for any \(\theta>0\),
+\[
+ |S(\nu,\eta;c)|\ll_{K,\nu,\eta,\theta}|\Nm(c)|^{1/2+\theta}.
+\]
+Here the additive character is the trace-dual character;
+in the historical frequency convention its integral frequency
+is obtained by multiplying \(\nu/2\) by a generator of
+the different, and likewise for \(\eta/2\). The common-divisor
+factor in the Weil bound is bounded in terms of these fixed
+nonzero frequencies, including as \(c\) varies through associates.
+This uses the usual prime-power estimate and multiplicativity
+of Kloosterman sums, not a claim of unit invariance of
+\(S(\nu,\eta;c)\).
+
+Combining the two lemmas, the absolute sum of geometric
+orbital terms is bounded uniformly in the height cutoffs by
+\[
+ C_{K,p,\nu,\eta,\theta}\sum_{\mathfrak c\ne0}
+ \frac{1+\log(2+\Nm(\mathfrak c))}
+ {\Nm(\mathfrak c)^{3/2-\theta}}<\infty
+ \qquad (0<\theta<1/2).
+\]
+The last inequality follows from the absolute convergence
+of the Dedekind zeta series in \(\Re s>1\).
+Dominated convergence therefore removes the geometric height
+cutoffs. The diagonal term also converges absolutely, since it
+is the integral of the Fourier transform of a smooth compactly
+supported function on \(\R^2\).
+
+\subsection{The integrated relative identity}
+\label{sec:untruncated}
+\begin{theorem}\label{thm:untruncated}
+Let \(p\) be a smooth compactly supported bi-radial profile
+whose Selberg transform \(h\) is nonnegative on the unitary
+joint spectrum. Let \(\nu,\eta\in L\) be totally positive.
+Then the untruncated identity is
+\begin{align}
  &\sum_j h(r_{1j},r_{2j})\rho_j(\nu)\overline{\rho_j(\eta)}
- W(r_{1j})W(r_{2j})\\
+ W(r_{1j})W(r_{2j})\notag\\
  &+\sum_k\int_\R h(R_+,R_-)
  b_\nu(1/2+ir,k)\overline{b_\eta(1/2+ir,k)}
- W(R_+)W(R_-)\,d\mu(r,k)\\
- &=\frac{p(0,0)}{4V}\mathbf1_{\eta\in\OO^{\times2}\nu}\\
+ W(R_+)W(R_-)\,d\mu(r,k)\notag\\
+ &=\frac{p(0,0)}{4V}\mathbf1_{\eta\in\OO^{\times2}\nu}\notag\\
  &\quad+\frac{\sqrt{\Nm(\nu)\Nm(\eta)}}{4V^2}
  \sum_{c\in(\OO\setminus\{0\})/\{\pm1\}}
  \frac{S(\nu,\eta;c)}{|\Nm(c)|^2}\mathcal Z_p(X_1,X_2).
-\end{align*}
-For the twisted identity replace \(\eta\) by \(\bar\eta\).
-A proof of the unrestricted exchanges and reduction of
-\(\mathcal Z_p\) to the conventional product Bessel transform,
-with all constants matched to \cite{BM,BMbook}, remains
-a task for the next draft. The finite-height identity,
-not the formal limit, is the theorem of this draft.
+ \label{eq:untruncated}
+\end{align}
+The spectral and geometric series are absolutely convergent.
+The same conclusion holds for finite complex linear combinations
+of profiles with nonnegative Selberg transforms.
+For the twisted identity replace \(\eta\) by \(\bar\eta\)
+and use the cross-height restriction of
+Proposition~\ref{prop:twist}.
+\end{theorem}
+\begin{proof}
+First use the finite-height relative identity with
+\(\eta=\nu\) and intervals \([1/M,M]\), \(M>1\), in
+both \(m_i\). The Bessel functions are real for real or
+purely imaginary spectral parameters, and the diagonal
+spectral integrands are nonnegative. The truncated weights
+\[
+ W_M(r)=\int_{1/M}^M K_{ir}(2\pi m)^2\,dm
+\]
+increase to \(W(r)\). The preceding uniform geometric
+bound and the bounded diagonal term imply that the diagonal
+spectral integrals have a finite limit by monotone convergence.
+No independent estimate of individual Fourier coefficients is
+needed. Parameters with a zero archimedean eigenvalue do not
+occur in the cuspidal spectrum: a zero eigenvalue forces
+independence of that coordinate by the nonnegative Laplace
+quadratic form, and then invariance under the dense projection
+of \(\Gamma\) to the other factor forces constancy.
+The density follows from the density of the real embedding
+of \(\Z+\sqrt D\Z\) and the upper and lower unipotents.
+The residual constant has already disappeared at nonzero
+frequencies. Thus the finite formula for \(W\) applies.
+
+Next use Cauchy--Schwarz for the combined discrete and
+continuous spectral measure, with nonnegative weight
+\(hW(r_1)W(r_2)\), and the diagonal estimates at \(\nu\)
+and \(\eta\). This proves absolute convergence off the
+diagonal. The same majorant dominates all truncated integrands,
+since \(0\le W_M\le W\). Dominated convergence and the
+geometric limit prove \eqref{eq:untruncated}. Linearity
+proves the assertion for finite linear combinations.
+Conjugation gives the twisted statement.
+\end{proof}
+
+\begin{remark}[Positive test class]
+A useful class is given by convolution squares \(q*q^*\)
+of smooth compactly supported bi-invariant kernels on the
+product of the two real groups, with Haar measure normalized
+to give the stated invariant integral operator on \(\HH^2\).
+The involution \(q^*(g)=\overline{q(g^{-1})}\) makes the
+Selberg multiplier \(|h_q|^2\) on the unitary spectrum.
+Polarization treats convolution products. We do not here
+assert that every admissible noncompact test is a finite
+linear combination of such squares. Extension to the full
+test class used in later sum formulas is a distinct analytic
+question.
+\end{remark}
+
+\subsection{Exact reduction to a single Bessel integral}
+\label{sec:jzero}
+The local geometric calculation admits a further simplification.
+Define
+\[
+ G_p(b)=\frac12\int_{\R}\int_0^\infty
+ p\left(a^2+\frac{(A-t^2)^2}{t^2}\right)\frac{dt}{t}\,da.
+\]
+By Lemma~\ref{lem:local-decay}, this defines an integrable
+function of compact support, up to its values on null sets,
+and \(Z_p(X)=\int_\R G_p(b)e^{-iXb/2}\,db\).
+
+\begin{lemma}[Local Zagier transform]\label{lem:local-exact}
+For \(p\in C_c^\infty([0,\infty))\),
+\begin{align}
+ G_p(b)&=\frac{\pi}{2}
+ \int_{\max(0,b^2-4)}^\infty
+ \frac{p(u)}{\sqrt{u+4-b^2}}\,du,\label{eq:G-Abel}\\
+ Z_p(X)&=\frac{\pi^2}{2}\int_0^\infty
+ p(u)J_0\left(\frac X2\sqrt{u+4}\right)\,du.
+ \label{eq:Jzero}
+\end{align}
+The first identity holds almost everywhere, and the second
+holds for every real \(X\).
+\end{lemma}
+\begin{proof}
+Set \(s=A/t-t\). If \(A>0\), this is a bijection from
+positive heights to \(\R\), with
+\[
+ \left|\frac{dt}{t}\right|=\frac{|ds|}{\sqrt{s^2+4A}}.
+\]
+If \(A<0\), there are two branches on
+\(s\le-2\sqrt{-A}\); summing them doubles the measure.
+Since the integrand is even in \(s\), the doubled negative
+branch is equivalent to integrating over both signs satisfying
+\(s^2+4A>0\). The set \(A=0\) may be discarded in the
+\(a,b\)-integration. In both cases the denominator is
+\(\sqrt{a^2+s^2+4-b^2}\). Polar coordinates
+in \((a,s)\), followed by \(u=a^2+s^2\), give
+\eqref{eq:G-Abel}. For \(X\in\R\), exchange the \(b,u\)
+integrals, justified since the integral of the absolute
+arcsine kernel over \(|b|<\sqrt{u+4}\) is \(\pi\).
+The elementary identity
+\[
+ \int_{-L}^{L}\frac{e^{-iXb/2}}{\sqrt{L^2-b^2}}\,db
+ =\pi J_0(XL/2)
+\]
+gives \eqref{eq:Jzero}.
+\end{proof}
+
+For the two-variable profile the identical argument gives
+\[
+ \mathcal Z_p(X_1,X_2)=\frac{\pi^4}{4}
+ \int_0^\infty\int_0^\infty p(u_1,u_2)
+ \prod_{i=1}^2 J_0\left(\frac{X_i}{2}\sqrt{u_i+4}\right)
+ \,du_1du_2.
+\]
+In particular, if \(p=p_1\otimes p_2\), then
+\(\mathcal Z_p=Z_{p_1}\otimes Z_{p_2}\).
+This identity avoids the original oscillatory height
+integral altogether. At \(X=0\) it gives the useful
+normalization check
+\(Z_p(0)=\frac{\pi^2}{2}\int_0^\infty p(u)\,du\).
+
+\subsection{Identification with the spherical Kuznetsov transform}
+\label{sec:classical-bessel}
+We now derive the spectral description of the same local
+transform, including its constant. In one variable use the
+Abel transform \(Q(w)\) and Selberg transform \(h_p\) from
+Section 2. Define
+\[
+ g(v)=Q(2\cosh v-2)=\frac1{2\pi}\int_\R h_p(r)e^{-irv}\,dr.
+\]
+For a smooth compactly supported \(p\), \(g\) is even,
+smooth, compactly supported and \(h_p\) is rapidly
+decreasing on the real axis.
+
+\begin{lemma}[Two regions]\label{lem:G-spectral}
+With \(b\ge0\) (the transform is even in \(b\)),
+\[
+ G_p(b)=\frac14\int_\R h_p(r)
+ \begin{cases}
+ \cosh(\alpha r)/\cosh(\pi r),&
+ b=2\sin(\alpha/2),\ 0\le\alpha\le\pi,\\
+ \cos(\alpha r),&
+ b=2\cosh(\alpha/2),\ \alpha\ge0
+ \end{cases}
+ \,dr .
+\]
+\end{lemma}
+\begin{proof}
+For \(b\ge2\), \eqref{eq:G-Abel} is
+\(\frac\pi2 Q(b^2-4)=\frac\pi2 g(\alpha)\), giving the
+second branch. For \(b<2\), put \(d=4-b^2>0\).
+Abel inversion and Fubini give
+\[
+ \int_0^\infty\frac{p(u)}{\sqrt{u+d}}\,du
+ =-\frac1\pi\int_0^\infty Q'(w)
+ \left(\int_0^w\frac{du}{\sqrt{w-u}\sqrt{u+d}}\right)dw.
+\]
+The inner integral is \(2\arctan\sqrt{w/d}\).
+Integrate by parts; the endpoint terms vanish. We get
+\[
+ G_p(b)=\frac12\int_0^\infty
+ Q(w)\frac{\sqrt d}{\sqrt w(w+d)}\,dw .
+\]
+Set \(w=4\sinh^2(v/2)\), and
+\(d=4\cos^2(\alpha/2)\). The weight in the last integral
+becomes
+\[
+ P_\alpha(v)=
+ \frac{\cos(\alpha/2)\cosh(v/2)}
+ {\sinh^2(v/2)+\cos^2(\alpha/2)}
+ =\frac12\left(\operatorname{sech}\frac{v+i\alpha}{2}
+ +\operatorname{sech}\frac{v-i\alpha}{2}\right).
+\]
+The elementary Fourier transform of \(\operatorname{sech}(v/2)\),
+with contour shifts of magnitude \(\alpha<\pi\), gives
+\[
+ \int_0^\infty P_\alpha(v)\cos(rv)\,dv
+ =\pi\frac{\cosh(\alpha r)}{\cosh(\pi r)}.
+\]
+Insert the Fourier inversion for \(g\). This gives the first
+branch. At \(b=2\) the two expressions agree by continuity,
+or by dominated convergence in the \(r\)-integral.
+\end{proof}
+
+\begin{theorem}[Local Bessel identity]\label{thm:local-Bessel}
+In the above normalization, for \(X>0\),
+\begin{align}
+ \mathscr H h_p(X)
+ &:=\frac{2i}{\pi}\int_\R
+ J_{2ir}(X)\frac{r h_p(r)}{\cosh(\pi r)}\,dr
+ \notag\\
+ &=\frac{2X}{\pi^2}Z_p(X)
+ =X\int_0^\infty p(u)J_0\left(\frac X2\sqrt{u+4}\right)du .
+ \label{eq:local-Bessel}
+\end{align}
+\end{theorem}
+\begin{proof}
+We give a regularized Fourier proof to avoid a formal exchange
+at \(X=0\). For \(0<\lambda<1\), \(\omega>0\), put
+\[
+ H_\lambda(X)=\frac{2i}{\pi}\int_\R
+ J_{\lambda+2ir}(X)\frac{r h_p(r)}{\cosh(\pi r)}\,dr,\qquad
+ G_{\lambda,\omega}(b)=\frac{\pi}{4}\int_0^\infty
+ e^{-\omega X}\frac{H_\lambda(X)}X\cos(bX/2)\,dX .
+\]
+Use the standard Laplace integral (for \(\Re z>0,\Re\nu>0\))
+\[
+ \int_0^\infty e^{-zX}J_\nu(X)\,\frac{dX}{X}
+ =\frac{\exp(-\nu\operatorname{arsinh}z)}{\nu}.
+\]
+It follows by integrating the Laplace transform of \(J_\nu\)
+from \(z\) to positive infinity (see the Bessel integral
+formulas in \cite{DLMF}). The branches are chosen positive
+on the positive real axis. The interchange for fixed
+\(\lambda,\omega>0\) follows from the Poisson integral for
+\(J_{\lambda+2ir}\) and Stirling's formula: for \(X>0\),
+\[
+ |J_{\lambda+2ir}(X)|
+ \le C_\lambda X^\lambda (1+|r|)^{-\lambda}e^{\pi|r|}.
+\]
+The exponential \(e^{-\omega X}\) controls infinity,
+\(\lambda>0\) controls zero, and \(h_p\) is rapidly decreasing.
+
+Set \(z_\pm=\omega\pm ib/2\) and
+\(L_\nu(z)=\exp(-\nu\operatorname{arsinh}z)/\nu\).
+The resulting expression is
+\[
+ G_{\lambda,\omega}(b)=\frac i2\int_\R
+ \frac{r h_p(r)}{\cosh(\pi r)}
+ \frac{L_{\lambda+2ir}(z_+)+L_{\lambda+2ir}(z_-)}2\,dr.
+\]
+For \(\Re z>0\),
+\(\Re\operatorname{arsinh}z\ge0\) and
+\(|\Im\operatorname{arsinh}z|\le\pi/2\).
+Since \(|r/(\lambda+2ir)|\le1/2\), the integrand
+is bounded by a constant times \(|h_p(r)|\), uniformly
+in \(b,\omega,\lambda\). Let \(\omega\downarrow0\) and
+then \(\lambda\downarrow0\). If \(0\le b<2\), the
+boundary values of \(\operatorname{arsinh}z_\pm\) are
+\(\pm i\alpha/2\), where \(b=2\sin(\alpha/2)\).
+If \(b>2\), they are
+\(\alpha/2\pm i\pi/2\), where \(b=2\cosh(\alpha/2)\).
+Consequently, the limiting expression is
+\(\frac14\int h_p(r)\cosh(\alpha r)/\cosh(\pi r)\,dr\)
+in the first region, and
+\(\frac14\int h_p(r)e^{-ir\alpha}\,dr\) in the second.
+Evenness of \(h_p\) and Lemma~\ref{lem:G-spectral} identify
+the limit with \(G_p(b)\).
+
+For clarity, the last Fourier inversion can be made in
+tempered distributions. The above uniform bound implies
+convergence of \(G_{\lambda,\omega}\) against every
+Schwartz test as the cutoffs are removed in the stated order.
+Use the transform convention
+\(\widehat G(X)=\int_\R G(b)e^{-iXb/2}db\), with inverse
+\(G(b)=\frac1{4\pi}\int_\R \widehat G(X)e^{iXb/2}dX\).
+For fixed \(\lambda,\omega\) the even Fourier transform of
+\(G_{\lambda,\omega}\) is
+\[
+ \frac{\pi^2}{2}e^{-\omega|X|}
+ \frac{H_\lambda(|X|)}{|X|}.
+\]
+Testing away from \(X=0\), the Poisson-integral estimate,
+uniform for \(0\le\lambda\le1/2\) and \(X\) in compact
+subintervals of \((0,\infty)\), gives convergence to the
+same expression with \(\omega=\lambda=0\).
+Thus \(Z_p(X)=\pi^2 H_0(X)/(2X)\) on \(X>0\);
+both functions there are continuous. This proves the
+first equality in \eqref{eq:local-Bessel}; the last follows
+from Lemma~\ref{lem:local-exact}.
+\end{proof}
+
+\subsection{Product transform and normalization}
+Define the local normalized geometric factor
+\[
+ \mathcal B_p(X)=\frac{X}{4\pi}Z_p(X)
+ =\frac{\pi}{8}\mathscr H h_p(X).
+\]
+For a product kernel \(p=p_1\otimes p_2\), the nonzero
+geometric part of \eqref{eq:untruncated} is precisely
+\[
+ \frac1{V^2}\sum_{c\bmod\{\pm1\},\,c\ne0}
+ \frac{S(\nu,\eta;c)}{|\Nm(c)|}
+ \mathcal B_{p_1}(X_1)\mathcal B_{p_2}(X_2),
+\]
+because \(X_1X_2=4\pi^2\sqrt{\Nm(\nu)\Nm(\eta)}/|\Nm(c)|\).
+For general smooth compactly supported profiles, applying
+Theorem~\ref{thm:local-Bessel} successively in the two coordinates
+gives the same product transform acting on the joint Selberg
+transform:
+\begin{equation}\label{eq:joint-bessel}
+ \frac{X_1X_2}{16\pi^2}\mathcal Z_p(X_1,X_2)
+ =-\frac1{16}\int_{\R^2}h(r_1,r_2)
+ \prod_{i=1}^2\frac{r_i J_{2ir_i}(X_i)}{\cosh(\pi r_i)}
+ \,dr_1dr_2.
+\end{equation}
+The iterated integrals are justified by rapid decay of the
+joint transform and the real-axis Poisson-integral bound
+for fixed \(X_i>0\). Equivalently, this identity follows
+by applying the continuous one-place integral transforms
+to finite sums of separated smooth profiles approximating
+\(p\) with all derivatives on a fixed compact rectangle.
+The factor \((\pi/8)^2\) in this normalization matches the
+spectral weight \(W(r_1)W(r_2)\).
+
+For example, multiplying \eqref{eq:untruncated} by
+\(64/\pi^2\) removes this common factor. With \(h\) as the
+spectral test, the arithmetic term then has weight
+\(V^{-2}S(\nu,\eta;c)/|\Nm(c)|\) times the two-place
+operator \(\mathscr H\otimes\mathscr H\).
+This establishes the classical spherical product Bessel
+transform directly in the manuscript's conventions.
+The detailed concordance with the Fourier-coefficient,
+Haar-measure, and test-function conventions of the more
+general Bruggeman--Miatello sum formula \cite{BM,BMbook}
+is reserved for subsequent work; in particular we do not
+claim its larger nonspherical or opposite-sign test classes
+from this proof.
 
 \section{Poincar\'e series and Parseval}
 \subsection{Translation-invariant seeds}
@@ -590,8 +1077,10 @@ Maass Fourier coefficients and a Kloosterman cancellation estimate
 for comparable \(T_1,T_2\), with exponent \(1/6+\delta\) in
 \(T_1T_2\) plus exceptional-spectrum terms. These are motivations,
 not results re-established in this draft. The historical condition
-excluding mixed exceptional eigenvalues is retained. Further
-issues require separate treatment:
+excluding mixed exceptional eigenvalues is retained. Although
+Theorem~\ref{thm:untruncated} removes the height cutoffs for the
+stated test class, these estimates require different uniformity
+as the test function varies. Further issues require separate treatment:
 \begin{enumerate}
 \item The range \(0<c\le T_1,\ 0<\bar c\le T_2\) consists
 of elements, not ideals. A transform with absolute values
@@ -608,9 +1097,10 @@ eigenvalues do not occur.
 \item Exceptional spectral parameters are imaginary. Cutoffs
 and positivity of weights must be specified, with constants
 and continuous terms tracked throughout.
-\item The passage from compact seeds to power seeds and from
-truncated orbital integrals to an unrestricted sum needs
-uniform estimates. Compare \cite{BM,BMP}.
+\item The passage from compact seeds to power seeds and from the
+compact-profile positive test class to sharply localized arithmetic
+or growing spectral tests needs estimates uniform in the test
+parameters. Compare \cite{BM,BMP01,BMP,BMdens}.
 \end{enumerate}
 Neither the mean-square asymptotic nor the cancellation exponent
 should be promoted to a proved result of this revision.
@@ -652,6 +1142,69 @@ identifies their Fourier coefficients in our convention.
 
 \section*{Revision record}
 \addcontentsline{toc}{section}{Revision record}
+\subsection*{Draft 2 (December 4, 2026)}
+\begin{itemize}
+\item Proved the local support and uniform Fourier decay estimates,
+the associate summability lemma, and geometric dominated convergence.
+\item Proved the unrestricted integrated relative identity for
+nonnegative Selberg transforms and their finite linear span, using
+monotone convergence and Cauchy--Schwarz on the spectral side.
+\item Reduced the local orbital integral to an explicit \(J_0\)
+integral, derived the two-region Zagier formula, and identified
+the spectral \(J_{2ir}\) transform by regularized Fourier inversion.
+The product normalization is explicit.
+\item Corrected the date of the real quadratic Kloosterman reference
+and added the 2001 estimate and the later spectral density reference.
+\end{itemize}
+These are mathematical arguments supplied for further referee review;
+the historical asymptotic estimates are not proved in this draft.
+
+\subsection*{Future work and open proof obligations}
+\begin{enumerate}
+\item Match the conventions in \cite{BM,BMbook} line by line,
+including Haar measures, cusp coefficients, signs of both
+archimedean frequencies, and admissible test functions.
+Extend the current positive compact-profile test class if needed
+to handle Gaussian and sharp spectral tests. Check
+\eqref{eq:Jzero} and \eqref{eq:local-Bessel} by independent
+quadrature, e.g., for smooth bump profiles and a range of \(X\).
+\item Establish or import a weighted cuspidal Weyl law:
+for tempered parameters in \(0\le r_i\le T_i\), count
+\(|\rho_j(\nu)|^2/\prod_i\cosh(\pi r_i)\).
+For growing boxes the expected order is \(T_1^2T_2^2\).
+Gaussian tests and the spherical Plancherel density
+\(r\tanh(\pi r)\) suggest a smoothed diagonal main term;
+the continuous and Kloosterman contributions and a
+two-variable Tauberian step require uniform control.
+Compare \cite{BMdens} before claiming novelty.
+\item For the arithmetic estimates, organize moduli by
+\(n=|c_1c_2|\) and \(t=\log|c_1/c_2|\). Unit multiplication
+shifts \(t\) by \(2m\log\eps\). Use dyadic norm-aspect-ratio
+regions and the work in \cite{BMP01,BMP}.
+In comparable-norm rectangles with \(C=T_1T_2\), balance
+by a totally positive square unit before counting boundary
+strips. A relative smoothing width \(\delta\) gives the
+target lattice bound \(O_K(\delta C+C^{1/2}+1)\) and, by
+Weil, a weighted error
+\(O_{K,\nu,\eta,\theta}(\delta C^{1/2+\theta}+C^\theta)\).
+A proof of the corresponding spectral estimate for
+\(\delta=C^{-1/3}\) is needed before claiming the historical
+\(1/6+\theta\) exponent. Control all four tempered spectral
+rectangles (low--low, low--high, high--low, high--high) and
+all exceptional types separately. The mixed-exceptional
+restriction cannot simply be dropped.
+\item For symmetric \(h(r_1,r_2)=h(r_2,r_1)\), the projections
+\(P_\pm=(1\pm U)/2\) commute with \(A\). Their relative
+kernel identities are the half-sum and half-difference
+of the untwisted and twisted identities. For rational
+frequency and equal heights the Fourier functional is
+Galois invariant and vanishes on anti-invariant vectors.
+Study this and possible Hecke insertions in a later draft.
+Galois-invariant vectors alone do not characterize
+quadratic base change.
+\end{enumerate}
+
+\subsection*{Draft 1}
 Draft 1 replaces the defective unfolding and twisted spectral
 identities rather than patching their final constants.
 It retains the historical frequency scaling, derives the continuous
@@ -683,9 +1236,16 @@ estimate for exceptional eigenvalues,
 Memoirs of the American Mathematical Society (2009).
 \bibitem{BMP} R. W. Bruggeman, R. J. Miatello and I. Pacharoni,
 Sums of Kloosterman sums for real quadratic number fields,
-\emph{J. Number Theory} (2002).
+\emph{J. Number Theory} \textbf{99} (2003).
+\bibitem{BMP01} R. W. Bruggeman, R. J. Miatello and I. Pacharoni,
+Estimates for Kloosterman sums for totally real number fields,
+\emph{J. Reine Angew. Math.} \textbf{535} (2001), 103--164.
+\bibitem{BMdens} R. W. Bruggeman and R. J. Miatello,
+Density results for automorphic forms on Hilbert modular groups II,
+\emph{Trans. Amer. Math. Soc.} (2010),
+\url{https://arxiv.org/abs/0905.3247}.
 \bibitem{DLMF} NIST Digital Library of Mathematical Functions,
-Chapter 10, especially Section 10.32,
+Chapter 10, especially Sections 10.9, 10.22, 10.32, and 10.43,
 \url{https://dlmf.nist.gov/10.32}.
 \end{thebibliography}
 \end{document}

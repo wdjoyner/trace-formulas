@@ -28,3 +28,7 @@ The condensed revised manuscript consistently restricts to degree two, defines t
 ## Scope and limitations
 
 The new manuscript is a substantive condensed working revision, not a line-by-line replacement of all six files. The fixed-height geometric identity, conjugation identity, and compact-height Poincare and Parseval formulas are rederived. The untruncated integrated formula is conditional on the interchange of limits; comparison with the conventional Bessel transform and the original estimates remains open in this draft. The original published paper and its addendum have not been collated. The original master calls trr_new.tex, which was not supplied; the historical source set is incomplete. Compilation of the new repository source has not yet been verified in this session.
+
+## Draft 2 follow-up (2026-12-04)
+
+The cutoff-removal and local-transform obligations are now addressed in the revised manuscript for the stated positive compact-profile test class and its finite linear span. The new local geometric reduction gives an explicit J0 integral, and the regularized Fourier argument identifies its classical spherical Bessel transform. Full comparison with the general Bruggeman–Miatello normalization, broader test classes, and the historical asymptotic estimates remain open. See the manuscript's future-work section. No PDF compilation or independent numerical comparison is claimed yet.

@@ -1,6 +1,6 @@
 # On the Kuznetsov–Bruggeman formula for a Hilbert modular surface, revisited
 
-- [Manuscript (Draft 5)](kuznetsov-bruggeman.tex)
+- [Manuscript (Draft 6)](kuznetsov-bruggeman.tex)
 - [Detailed revision log](revision_log.tex)
 - [Revision workflow and status](revision_log.md)
 - [Independent referee assessments](referee-assessment.md)
@@ -12,3 +12,5 @@ Draft 3 preserves Draft 2's mathematics, fixes the undefined math-script command
 Draft 4 expands the glossary into an educational reference and improves the exposition without altering the mathematical results.
 
 Draft 5 responds to Claude's referee report on Draft 4. It states the normalized Kuznetsov–Bruggeman formula as Theorem 1.1 and proves it, writes out several convergence steps that Draft 4 only asserted, adds a Background section and worked examples in every section, renames overloaded symbols, and moves the discussion of 1990 errors to the revision log. Three items remain marked as Remark 2026.n: the cited spectral expansion, the Weil-type bound, and the extension to D ≡ 1 (mod 4).
+
+Draft 6 adds ChatGPT (OpenAI) and Claude (Anthropic) as co-authors of the working revision and explicitly identifies equation (1.2) in Theorem 1.1 as the spherical Kuznetsov–Bruggeman formula.

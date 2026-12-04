@@ -17,8 +17,8 @@
 \newcommand{\eps}{\varepsilon}
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
-\title{On the Kuznetsov--Bruggeman Formula for a Hilbert Modular Surface Having One Cusp\thanks{Originally published in \emph{Mathematische Zeitschrift} \textbf{203} (1990), 59--104, with an addendum in \textbf{205} (1990), 163. The present revision is based on the 1997 corrected LaTeX transcription and is dated December 4, 2026.}\\[6pt]
-\large Corrected and expanded version (Draft 3)}
+\title{On the Kuznetsov--Bruggeman formula for a Hilbert modular surface, revisited\thanks{The original article, entitled \emph{On the Kuznetsov--Bruggeman formula for a Hilbert modular surface having one cusp}, appeared in \emph{Mathematische Zeitschrift} \textbf{203} (1990), 59--104, with an addendum in \textbf{205} (1990), 163. The present revision is based on the 1997 corrected LaTeX transcription and is dated December 4, 2026.}\\[6pt]
+\large Corrected and expanded version (Draft 4)}
 \author{David Joyner\\ \small\texttt{wdjoyner@gmail.com}}
 \date{Original draft: 1990. Corrected and expanded draft: 2026}
 \begin{document}
@@ -36,20 +36,32 @@ We prove absolute convergence of the geometric orbital series and remove
 height cutoffs for nonnegative spectral transforms and their linear span.
 An explicit reduction of the local orbital integral to a single
 $J_0$ integral leads to the classical spherical Kuznetsov Bessel transform
-with its normalization determined. The asymptotic estimates in the
-historical version remain a separate problem. The new arguments are
-submitted for further mathematical review.
+with its normalization determined. The resulting sum formula provides a starting point for studying
+Fourier-coefficient averages and cancellation in Kloosterman sums.
+Those asymptotic problems are not resolved here.
 \end{abstract}
 \tableofcontents
 
 \section{Introduction}
-The original paper \cite{Jo90} develops an unpublished method of Don
-Zagier for deriving a relative trace formula from an automorphic kernel.
-The 1997 transcription contains a correction to the final estimates
-credited to Bruggeman and Miatello. The present revisit rederives the
-central identities with consistent conventions. The supplied transcription
-is retained separately; we do not assert that every defect found there
-also occurs in the published article.
+The Kuznetsov--Bruggeman formula connects the Fourier coefficients
+of automorphic forms with exponential sums over arithmetic moduli.
+It provides a way to study spectral questions by arithmetic methods,
+and arithmetic questions by spectral methods.
+
+This paper revisits the geometric approach of \cite{Jo90},
+which is based on a method of Don Zagier. We work with Hilbert
+modular surfaces over real quadratic fields of class number one.
+Even with only one cusp, the infinite group of units creates a
+complication absent from the classical modular surface.
+We explain how to account for these units, justify the relevant
+integral exchanges, and identify the local Bessel transform.
+A second theme is the effect of the nontrivial field automorphism
+on the formula.
+
+The addendum \cite{Jo90a} records a gap in an estimate in the
+original article. The present treatment distinguishes the sum
+formula itself from the stronger analytic estimates needed for
+its applications.
 
 \subsection{Main results and motivation}
 Fourier integration at fixed heights unfolds the translation subgroup,
@@ -62,8 +74,9 @@ integer unit character. These observations lead to a finite-height spectral-geom
 In Section~\ref{sec:height} we remove the height cutoffs for positive
 spectral tests, use polarization for their linear span, and identify
 Zagier's local transform explicitly with the classical spherical
-Bessel transform. We retain the original asymptotic applications as
-open proof obligations of this reconstruction.
+Bessel transform. These identities provide a starting point for
+estimating Fourier coefficients and sums of Kloosterman sums.
+Section~\ref{sec:applications} explains the estimates still needed.
 
 \subsection{Literature review}
 The following review separates the sources available at the time of
@@ -1177,17 +1190,21 @@ rather than by assigning \(s=(s_1,s_2)\) to the first spectral
 coordinate and \(s'=(s'_1,s'_2)\) to the second.
 
 \section{Applications and outstanding analytic work}\label{sec:applications}
-We distinguish the established identities from the historical asymptotic applications. The latter require uniform estimates beyond the fixed-test convergence proved here.
+The relative trace formula suggests two natural applications:
+estimating mean squares of Maass Fourier coefficients and
+detecting cancellation in sums of Kloosterman sums. Both problems
+require estimates uniform in a family of test functions.
 
-The historical transcription asserts a mean-square estimate for
-Maass Fourier coefficients and a Kloosterman cancellation estimate
-for comparable \(T_1,T_2\), with exponent \(1/6+\delta\) in
-\(T_1T_2\) plus exceptional-spectrum terms. These are motivations,
-not results re-established in this draft. The historical condition
-excluding mixed exceptional eigenvalues is retained. Although
-Theorem~\ref{thm:untruncated} removes the height cutoffs for the
-stated test class, these estimates require different uniformity
-as the test function varies. Further issues require separate treatment:
+For example, consider moduli whose two real embeddings lie in
+the intervals \((0,T_1]\) and \((0,T_2]\), with \(T_1,T_2\)
+comparable. An estimate with a main power \((T_1T_2)^{1/6+\delta}\),
+together with exceptional-spectrum terms, is a target suggested by
+the earlier work \cite{Jo90,Jo90a}. We do not establish that estimate
+here, even under the earlier assumption excluding mixed exceptional
+eigenvalues. Theorem~\ref{thm:untruncated} removes the height cutoffs
+for a fixed test function. The applications require additional
+uniform bounds as the test function varies. There are five issues
+to address:
 \begin{enumerate}
 \item The range \(0<c\le T_1,\ 0<\bar c\le T_2\) consists
 of elements, not ideals. A transform with absolute values
@@ -1195,9 +1212,8 @@ also includes mixed-sign moduli. These must be isolated or
 controlled before identifying the sum with a positive box.
 \item Product smoothing produces boundary strips, not just
 the corner where both upper bounds change. A corner estimate
-alone does not bound the smoothing error. The inconsistent
-first and second powers of the smoothing width in the
-historical equations must be rederived.
+alone does not bound the smoothing error. The dependence of the error bound on the smoothing width must
+be tracked explicitly.
 \item Splitting into low-low and high-high rectangles omits
 low-high and high-low regions, even when mixed exceptional
 eigenvalues do not occur.
@@ -1209,8 +1225,7 @@ compact-profile positive test class to sharply localized arithmetic
 or growing spectral tests needs estimates uniform in the test
 parameters. Compare \cite{BM98,BMP01,BMP03,BM10}.
 \end{enumerate}
-Neither the mean-square asymptotic nor the cancellation exponent
-should be promoted to a proved result of this revision.
+These problems remain open within the approach developed here.
 
 \section{Summary of results}\label{sec:summary}
 The main results are the translation-double-coset identity
@@ -1229,59 +1244,697 @@ distinction between a relative Fourier identity and an
 ideal-indexed expression without an associate sum.
 
 \paragraph{Remark 2026.1.}
-The full admissible-test-function comparison and the historical
-asymptotic estimates remain open proof obligations of this
-reconstruction. The proposed weighted Weyl law, norm-aspect-ratio
-estimates, and Galois-projected identities are described in the
-separate revision log. The new arguments in this paper have
-not yet been independently refereed.
+Further applications include weighted Weyl laws, cancellation
+estimates in norm and aspect-ratio coordinates, and a study of
+the parts of the relative identity invariant or anti-invariant
+under Galois conjugation. The main analytic obstacle is obtaining
+bounds uniform in families of test functions. The comparison
+with more general admissible test functions and the asymptotic
+estimates remain incomplete.
 
 \section*{Glossary}
 \addcontentsline{toc}{section}{Glossary}
-The following terms summarize the conventions and concepts used in the proofs.
+The following glossary is intended for readers familiar with
+linear algebra, analysis, and elementary number theory, but new to
+automorphic forms. Entries are arranged alphabetically. Cross-references
+point to the definitions and calculations used in this paper. In the
+examples, \(K=\mathbb Q(\sqrt2)\) unless indicated otherwise.
+
 \begin{description}
-\item[Abel transform.] An integral transform of a radial
-kernel converting the hyperbolic convolution calculation
-to a Euclidean Fourier transform.
-\item[Cusp stabilizer.] The subgroup preserving infinity.
-It contains translations and diagonal units; only the
-translation subgroup preserves the individual heights.
-\item[Different and inverse different.] The inverse different
-is the trace-dual lattice. Its inverse fractional ideal, the
-different, measures ramification.
-\item[Double coset.] An equivalence class under left and
-right multiplication by specified subgroups. Here it indexes
-the arithmetic moduli and zero-modulus unit orbits.
-\item[Eisenstein series.] An automorphic average of a cusp-invariant
-seed. On its spectral line it parametrizes the continuous spectrum.
-\item[Exceptional eigenvalue.] A Laplace eigenvalue below
-\(1/4\) in our normalization, with imaginary spectral parameter.
-\item[Hecke character.] A multiplicative character with
-archimedean data; here its generator formula is unit invariant.
-\item[Kloosterman sum.] A finite exponential sum over
-invertible residue classes with a class and its inverse in the phase.
-\item[Relative trace formula.] A spectral-geometric identity
-obtained by integrating a kernel against periods or characters.
-Unlike the ordinary trace, the integrations need not be over the
-diagonal of the quotient.
-\item[Selberg transform.] The multiplier of an invariant
-integral operator on Laplace eigenfunctions, expressed here
-in spectral parameters rather than eigenvalues.
-\item[Unit-square orbit.] Frequencies obtained from one
-frequency by multiplying by squares of units. Automorphy
-identifies their Fourier coefficients in our convention.
-\item[Orbital integral.] An integral of the kernel over variables associated with an arithmetic double coset. The local Zagier integral is a particular example.
-\item[Convolution square.] A product \(q*q^*\) of a kernel and its adjoint under convolution. Its spectral multiplier is nonnegative, allowing the monotone convergence argument.
-\item[Ramanujan sum.] A finite additive-character sum over the units of a residue ring. Here it converts the Eisenstein coefficient into a divisor sum.
-\item[Weil-type bound.] A square-root cancellation estimate for a finite Kloosterman sum, with a common-divisor factor and a small power loss in the modulus norm.
-\item[Weighted Weyl law.] An asymptotic count of spectral parameters with weights built from Fourier coefficients. Such a law is a goal of the applications, not a new result here.
+\item[Abel transform.]
+For a radial profile \(p(u)\), the one-place Abel transform is
+\[
+ Q(w)=\int_w^\infty \frac{p(t)}{\sqrt{t-w}}\,dt.
+\]
+It replaces a hyperbolic radial integration by an integral on the
+half-line. After substituting \(w=2\cosh v-2\), an ordinary Fourier
+transform gives the Selberg transform. The inverse Abel formula
+recovers \(p\) from \(Q\) (Section~\ref{sec:classical}).
+For instance, for the illustrative integrable profile \(p(t)=e^{-t}\),
+one obtains \(Q(w)=\sqrt{\pi}e^{-w}\).
+
+\item[Absolute convergence.]
+A series \(\sum a_j\) converges absolutely if \(\sum |a_j|<\infty\).
+Absolute convergence of an integral is defined in the same way,
+with \(|f|\) in place of \(f\). It permits rearrangement of the terms
+of a series. In this paper a majorant uniform in the height cutoffs
+is needed to pass from a finite-height identity to its unrestricted
+version. Mere convergence for each fixed cutoff would not suffice.
+
+\item[Admissible test function.]
+A spectral test function satisfying the hypotheses of a specified
+sum formula, such as evenness, analyticity, decay, or positivity.
+The exact conditions depend on the theorem. Here the unrestricted
+relative formula is established for smooth compactly supported
+profiles whose Selberg transforms are nonnegative on the unitary
+spectrum, and for their finite complex linear span.
+Theorem~\ref{thm:untruncated} does not assert the formula for every
+test class used in the literature.
+
+\item[Archimedean place.]
+A real or complex embedding of a number field, taken up to complex
+conjugation. A real quadratic field has two real places.
+For \(\mathbb Q(\sqrt2)\), they send \(\sqrt2\) to \(\sqrt2\) and
+\(-\sqrt2\). Each place contributes one upper half-plane,
+one Laplacian, and one local Bessel transform.
+
+\item[Associate.]
+Two nonzero elements \(c,c'\) of \(\mathcal O_K\) are associates
+if \(c'=vc\) for a unit \(v\). They generate the same principal
+ideal and have the same absolute norm. In our running field,
+\(2\) and \(2(1+\sqrt2)\) are associates. They are distinct moduli
+modulo sign, however. The geometric sum runs over elements
+modulo sign, so all such associates must be counted.
+
+\item[Automorphic form.]
+In the spherical setting of this paper, a smooth function on
+\(\mathbb H^2\) invariant under \(\Gamma\), which is a joint
+eigenfunction of the two invariant Laplacians and satisfies
+suitable growth conditions. The two real embeddings make the
+action of a single matrix simultaneous on the two coordinates.
+Cuspidal Maass forms and Eisenstein series are the main examples.
+
+\item[Automorphic kernel.]
+A function of two points constructed by summing an invariant
+point-pair kernel over the arithmetic group:
+\[
+ K_\Gamma(z,z')=\sum_{\gamma\in\Gamma} k(z,\gamma z').
+\]
+It descends to the product of two copies of the quotient.
+Expanding it spectrally and unfolding it geometrically give the
+two sides of the relative trace identity. A compactly supported
+profile makes the sum locally finite.
+
+\item[Bessel functions.]
+The ordinary Bessel function \(J_\alpha(x)\) satisfies
+\[
+ x^2f''+xf'+(x^2-\alpha^2)f=0.
+\]
+The modified Bessel functions satisfy the equation with
+\(-(x^2+\alpha^2)f\) in place of \((x^2-\alpha^2)f\).
+The solution \(K_\alpha(x)\) decays exponentially as \(x\)
+tends to positive infinity and occurs in the Fourier expansion
+of a Maass cusp form. The functions \(J_{2ir}(X)\) and \(J_0(X)\)
+occur instead in two descriptions of the local geometric transform.
+Theorem~\ref{thm:local-Bessel} explains why these descriptions agree.
+
+\item[Bi-radial profile.]
+A function \(p(u_1,u_2)\) depending only on the two invariant
+distances between pairs of points. It is separable if it is a product
+\(p_1(u_1)p_2(u_2)\), but bi-radiality does not require separability.
+The product formulas in Section~\ref{sec:height} apply the
+one-place transforms in the two coordinates.
+
+\item[Class number.]
+The number of ideal classes in the ring of integers of a number field.
+Two nonzero fractional ideals belong to the same class if they differ
+by multiplication by a nonzero field element. Class number one
+means that every nonzero ideal is principal. For example,
+\(\mathbb Z[\sqrt2]\) has class number one.
+This hypothesis gives a single cusp and permits the use of a
+generator for each ideal in the associate summation.
+
+\item[Continuous spectrum.]
+The part of the spectral decomposition of the Laplace operators
+described by integrals rather than a countable orthonormal basis
+of square-integrable eigenfunctions. On the finite-volume
+noncompact quotient considered here, Eisenstein series provide
+the continuous contribution. Its parameters are a real number
+\(r\) and an integer \(k\) indexing unit characters
+(Section~\ref{sec:continuous}).
+
+\item[Convolution and convolution square.]
+Convolution combines two invariant kernels by integrating their
+product over an intermediate point. The convolution square
+\(q*q^*\), with \(q^*(g)=\overline{q(g^{-1})}\), has spectral
+multiplier \(|h_q|^2\). This gives positive tests for the
+monotone-convergence argument in Theorem~\ref{thm:untruncated}.
+It is not the pointwise square of a radial function.
+
+\item[Covolume.]
+The volume of a fundamental domain of a lattice in a Euclidean
+space. Under the embedding
+\(a\mapsto(a,\bar a)\), the ring \(\mathcal O_K\) is a lattice in
+\(\mathbb R^2\) with covolume \(V=2\sqrt D\).
+For example, the basis vectors \((1,1)\) and
+\((\sqrt2,-\sqrt2)\) give \(V=2\sqrt2\).
+Dividing a horizontal Fourier integral by \(V\) normalizes
+its constant character to have average one.
+
+\item[Cusp.]
+A noncompact end of an arithmetic quotient associated with a
+rational boundary point. The cusp at infinity in the upper
+half-plane model is approached by increasing height, with
+translations identifying horizontal coordinates. On the Hilbert
+modular surface, units also identify pairs of heights.
+This paper assumes there is one cusp; it is not a compact surface.
+
+\item[Cusp form.]
+An automorphic form whose constant Fourier coefficient vanishes
+at every cusp. In the present one-cusp setting, this means that
+the horizontal average over \(\mathbb R^2/\mathcal O_K\) is zero
+for every pair of heights. The nonconstant Fourier expansion
+uses decaying \(K\)-Bessel functions, and the square-integrable
+cusp forms give the discrete cuspidal contribution to the formula.
+
+\item[Cusp stabilizer.]
+The subgroup \(\Gamma_\infty\) fixing the cusp at infinity.
+Its elements consist of translations and diagonal unit actions,
+modulo the central signs. Translations preserve each height,
+whereas a diagonal unit \(v\) changes the heights to
+\((v_1^2y_1,v_2^2y_2)\). Thus the full cusp stabilizer is larger
+than the translation subgroup \(\Gamma_0\). The distinction is
+essential in Section~\ref{sec:cosets}.
+
+\item[Dedekind zeta function.]
+The number-field analogue of the Riemann zeta function:
+\[
+ \zeta_K(s)=\sum_{\mathfrak a\ne0}
+ (\operatorname{N}\mathfrak a)^{-s},\qquad \Re s>1,
+\]
+where the sum runs over nonzero integral ideals.
+The convergence of this series for real part greater than one
+is used in summing the orbital terms after the unit-orbit estimate.
+Unlike a sum over generators, each ideal is counted once.
+
+\item[Diagonal term.]
+The geometric contribution in which the lower-left matrix entry
+is zero. Unfolding the horizontal characters makes it vanish
+unless \(\eta=v^2\nu\) for a unit \(v\).
+After height integration it equals
+\[
+ \frac{p(0,0)}{4V}\mathbf 1_{\eta\in\mathcal O_K^{\times2}\nu}.
+\]
+The word diagonal therefore refers to equality of unit-square
+orbits, not necessarily equality of two field elements.
+
+\item[Different and inverse different.]
+The inverse different of a number field is the trace-dual lattice
+\[
+ \mathfrak d^{-1}=
+ \{a\in K:\operatorname{Tr}(a\mathcal O_K)\subseteq\mathbb Z\}.
+\]
+Its inverse fractional ideal is called the different.
+In the running field, the different is generated by \(2\sqrt2\).
+These ideals encode the dual lattice for additive characters.
+Because our exponent uses \(\pi i\) rather than \(2\pi i\), the
+frequency lattice in this paper is \(2\mathfrak d^{-1}\).
+
+\item[Discrete spectrum.]
+The part of the spectral decomposition spanned by
+square-integrable joint eigenfunctions. It includes the
+cuspidal spectrum and can also include a residual part.
+For nonzero Fourier frequencies the residual constant
+function contributes zero here. Discrete spectral sums are
+distinct from Eisenstein integrals.
+
+\item[Dominated and monotone convergence.]
+Dominated convergence permits a limit inside an integral or
+series if the integrands converge pointwise and are bounded
+in absolute value by a fixed integrable function.
+Monotone convergence permits the same passage for an increasing
+sequence of nonnegative integrands. The first theorem controls
+the geometric limit and off-diagonal spectral limit in this paper;
+the second controls the positive diagonal spectral limit.
+
+\item[Double coset.]
+For subgroups \(H_1,H_2\subseteq G\), the double coset of
+\(g\in G\) is \(H_1gH_2\).
+It identifies elements related by multiplication on the left
+by \(H_1\) and on the right by \(H_2\). Here the double cosets
+\(\Gamma_0\backslash\Gamma/\Gamma_0\) organize the two horizontal
+integrations. Their nonzero lower-left entries label Kloosterman
+moduli; their zero entries give the unit diagonal.
+
+\item[Eisenstein series.]
+An automorphic series constructed from a function invariant
+under the full cusp stabilizer by summing over its left cosets
+in \(\Gamma\). In this paper the seed is
+\(y_1^{s+i\kappa_k}y_2^{s-i\kappa_k}\), with
+\(\kappa_k=\pi k/(2\log\epsilon)\).
+The sum initially converges in a right half-plane and extends
+meromorphically. On \(s=1/2+ir\) it describes the continuous
+spectrum. Unlike a cusp form, it generally has a nonzero
+constant term.
+
+\item[Exceptional eigenvalue.]
+An eigenvalue of the nonnegative hyperbolic Laplacian strictly
+between zero and \(1/4\). Writing \(\lambda=1/4+r^2\),
+it corresponds to a purely imaginary \(r\) with
+\(0<|\Im r|<1/2\).
+For example, \(\lambda=3/16\) corresponds to \(r=i/4\).
+The endpoint \(\lambda=0\) is separately treated.
+With two Laplacians, one parameter can be exceptional even
+when the other is real.
+
+\item[Fourier character and frequency lattice.]
+A Fourier character is a continuous homomorphism from the
+additive torus to the complex unit circle.
+Here it is
+\[
+ e_\nu(x)=\exp(\pi i(\nu x_1+\bar\nu x_2)).
+\]
+The lattice \(L=2\mathfrak d^{-1}\) consists exactly of the
+frequencies making this character invariant under translations
+by \(\mathcal O_K\). For \(\nu=1\), its value at the embedded
+element \(m+n\sqrt2\) is \(\exp(2\pi im)=1\).
+The coefficient of this character is extracted by integration
+against its complex conjugate.
+
+\item[Fourier coefficient of a Maass form.]
+The horizontal Fourier integral of a Maass form, at fixed
+heights, against the conjugate of \(e_\nu\).
+For nonzero \(\nu\) it is the constant \(\rho_j(\nu)\)
+times \(\sqrt{y_1y_2}\) and the two \(K\)-Bessel functions
+with arguments \(\pi|\nu_i|y_i\).
+The trace formula relates products
+\(\rho_j(\nu)\overline{\rho_j(\eta)}\) to the arithmetic sums.
+These constants should not be confused with the entire
+height-dependent Fourier coefficient.
+
+\item[Fundamental unit.]
+A generator \(\epsilon>1\) of
+\(\mathcal O_K^\times/\{\pm1\}\).
+Every unit in a real quadratic field is
+\(\pm\epsilon^m\), \(m\in\mathbb Z\).
+In the running field \(\epsilon=1+\sqrt2\) and
+\(|\bar\epsilon|=\epsilon^{-1}\).
+The two embeddings therefore grow and shrink in opposite
+directions along a unit orbit.
+
+\item[Galois conjugation and Galois twist.]
+Galois conjugation is the field automorphism sending
+\(a+b\sqrt D\) to \(a-b\sqrt D\). On the product of upper
+half-planes it exchanges the two coordinates.
+Pullback by this exchange defines a unitary involution \(U\)
+on automorphic functions. Composing the kernel operator with
+\(U\) produces the twisted kernel. It exchanges the two
+Laplacians and sends a Fourier frequency \(\eta\) to
+\(\bar\eta\), rather than acting as an arbitrary scalar on each
+joint eigenspace (Section~\ref{sec:twist}).
+
+\item[Geometric and spectral sides.]
+The geometric side of a relative trace formula comes from
+unfolding a kernel sum over arithmetic double cosets. The
+spectral side comes from expanding the same kernel in
+eigenfunctions and Eisenstein series.
+Equality of these two computations explains why arithmetic
+cancellation and spectral information can be studied together.
+
+\item[Hecke character.]
+A multiplicative character of the ideles modulo the embedded
+multiplicative group of a number field. In an unramified setting
+it may be described on ideals by a unit-invariant formula on
+generators. The characters used here have the form
+\[
+ \chi_k((c))=|c/\bar c|^{2i\kappa_k}.
+\]
+Replacing \(c\) by a unit multiple leaves this expression
+unchanged because \(4\kappa_k\log\epsilon=2\pi k\).
+These characters occur in the Dirichlet series for
+Eisenstein Fourier coefficients.
+
+\item[Height and height cutoff.]
+The height of \(z=x+iy\in\mathbb H\) is \(y>0\).
+A point of \(\mathbb H^2\) has two heights. To justify
+integration over all positive heights one first restricts each
+integration variable \(m_i\) to \([\delta,M]\) and then lets
+\(\delta\downarrow0\), \(M\uparrow\infty\).
+After scaling by a modulus these cutoffs depend on the modulus.
+This is why a cutoff-uniform bound for the local orbital
+integral is required.
+
+\item[Hilbert modular group and surface.]
+For this paper the group is
+\(\Gamma=\operatorname{PSL}_2(\mathcal O_K)\).
+It acts on \(\mathbb H\times\mathbb H\) by fractional linear
+transformations, using one embedding in each coordinate.
+The quotient is a Hilbert modular surface. It has complex
+dimension two and real dimension four, unlike the classical
+modular curve. The qualifier surface refers to complex dimension.
+
+\item[Hyperbolic distance and invariant measure.]
+For \(z=x+iy,w\in\mathbb H\), the hyperbolic metric is
+\(ds^2=(dx^2+dy^2)/y^2\) and the invariant area measure is
+\(dx\,dy/y^2\). The distance \(d(z,w)\) satisfies
+\[
+ 2\cosh d(z,w)-2=\frac{|z-w|^2}{\Im z\,\Im w}.
+\]
+Both distance and area are preserved by
+\(\operatorname{PSL}_2(\mathbb R)\).
+On \(\mathbb H^2\) the paper uses the product measure.
+
+\item[Joint eigenfunction and spectral parameters.]
+A function that is an eigenfunction of both commuting
+Laplacians \(\Delta_1,\Delta_2\).
+The corresponding eigenvalues are written
+\(\lambda_i=1/4+r_i^2\). These parameters determine the Bessel
+orders in its Fourier expansion.
+For Eisenstein series the parameters are \(r+\kappa_k\)
+and \(r-\kappa_k\), not two independent copies of \(r\).
+
+\item[Kloosterman sum.]
+A finite exponential sum over the invertible residue classes
+modulo a nonzero element \(c\). Our convention is
+\[
+ S(\nu,\eta;c)=
+ \sum_{d\in(\mathcal O_K/(c))^\times}
+ \exp\left(-\pi i\operatorname{Tr}
+ \left(\frac{\nu d^{-1}+\eta d}{c}\right)\right).
+\]
+The expression is independent of the chosen residue
+representatives. Both a residue class and its multiplicative
+inverse occur in the phase. The sum can exhibit cancellation
+because its summands have different complex arguments.
+Although \((vc)=(c)\) for a unit \(v\), the phase changes
+unless the frequencies are rescaled appropriately.
+
+\item[Kuznetsov--Bruggeman formula.]
+A relative trace identity linking weighted products of
+automorphic Fourier coefficients to Kloosterman sums.
+The spectral test function determines a Bessel transform on
+the geometric side. The version derived here is spherical,
+uses totally positive frequencies in the integrated theorem,
+and incorporates the unit orbits particular to a Hilbert
+modular surface. See Theorem~\ref{thm:untruncated}.
+
+\item[Laplacian.]
+The nonnegative invariant differential operator on
+\(\mathbb H\) given by
+\(-y^2(\partial_x^2+\partial_y^2)\).
+The product \(\mathbb H^2\) has one such operator for
+each coordinate. The eigenvalue convention is
+\(1/4+r^2\), which distinguishes real tempered spectral
+parameters from imaginary exceptional ones.
+
+\item[Maass form.]
+A smooth automorphic eigenfunction of the hyperbolic
+Laplacian, with appropriate growth conditions at the cusp.
+For Hilbert modular forms in this paper there are two
+Laplacians and the eigenfunction is simultaneous.
+Unlike a classical holomorphic modular form, a Maass form
+need not be holomorphic. Its Fourier expansion in the
+horizontal variables leads to \(K\)-Bessel differential equations.
+
+\item[Mellin transform.]
+The integral transform
+\[
+ \mathcal M f(s)=\int_0^\infty f(x)x^{s-1}\,dx,
+\]
+defined where the integral converges.
+It converts dilations into multiplicative powers, much as
+the Fourier transform converts translations into characters.
+For example, \(\mathcal M(e^{-x})(s)=\Gamma(s)\) for
+\(\Re s>0\). Mellin integrals of Bessel functions arise
+when calculating inner products with Poincar\'e series.
+
+\item[Modulus, norm, and aspect ratio.]
+A modulus \(c\) is the nonzero lower-left entry used to index
+a Kloosterman term. Its absolute norm is
+\(|\operatorname{N}(c)|=|c_1c_2|\), whereas its aspect ratio
+is \(|c_1/c_2|\).
+Multiplication by \(\epsilon^m\) preserves the first quantity
+and multiplies the second by \(\epsilon^{2m}\).
+For an integral ideal \(\mathfrak a\), its norm is the
+number of elements of \(\mathcal O_K/\mathfrak a\).
+In particular, \(\operatorname{N}((c))=|\operatorname{N}(c)|\).
+
+\item[Orbital integral.]
+An integral formed from the contribution of a single orbit
+or double coset to the geometric side of a trace formula.
+In this paper the nonzero double-coset integral
+\(I_{\nu,\eta;c}\) integrates the kernel at fixed heights
+against two horizontal Fourier characters. Integrating the
+heights and applying a dilation reduces it to a local transform
+at each real place. These local transforms are the Zagier
+integrals defined below.
+
+\item[Parseval identity.]
+An identity expressing an inner product in terms of spectral
+coefficients. For an orthonormal basis \(f_j\) of a Hilbert space,
+\(\langle f,g\rangle=\sum_j\langle f,f_j\rangle
+\overline{\langle g,f_j\rangle}\) with inner products linear
+in the first variable.
+On the Hilbert modular quotient one must add the continuous
+Eisenstein integral. Applying Parseval to compact-height
+Poincar\'e series gives the second relative identity in
+Section~\ref{sec:poincare}.
+
+\item[Plancherel measure.]
+The measure appearing in a spectral inversion or norm formula.
+For spherical functions on the hyperbolic plane in our
+normalization the positive-real spectral density is
+\(r\tanh(\pi r)/(2\pi)\).
+The two-place density is a product. The measure determines
+the diagonal contribution in the Selberg inversion formula.
+This local density is not the same as the global Eisenstein
+spectral measure on the arithmetic quotient.
+
+\item[Point-pair invariant and radial profile.]
+For two upper half-plane points \(z,w\), put
+\(u(z,w)=|z-w|^2/(\Im z\Im w)\).
+It is invariant under a simultaneous hyperbolic isometry.
+A radial kernel has the form \(p(u(z,w))\), so the function
+\(p\) prescribes the kernel in terms of distance.
+For example, if \(p\) vanishes for \(u>R\), the kernel vanishes
+whenever the hyperbolic distance exceeds
+\(\operatorname{arcosh}(1+R/2)\).
+
+\item[Poincar\'e series.]
+An automorphic function obtained by averaging a seed invariant
+under a subgroup over the left cosets of that subgroup.
+For the compact-height seeds in this paper, the seed is
+\(q(y)e_\nu(z)\), and the subgroup is \(\Gamma_0\),
+not the full cusp stabilizer.
+Summation produces a \(\Gamma\)-invariant function.
+Unfolding its inner product against an eigenfunction isolates
+a Fourier coefficient. This complements the kernel method.
+
+\item[Positive spectral test.]
+A profile whose Selberg multiplier \(h(r_1,r_2)\) is real
+and nonnegative on the unitary joint spectrum.
+Positivity refers to the spectrum, not to the values of
+\(p\) on its domain. A convolution square produces such a test.
+It makes the diagonal discrete and continuous integrands
+nonnegative, permitting monotone convergence.
+
+\item[Ramanujan sum.]
+A finite additive-character sum over the invertible residue
+classes modulo \(c\), rather than over all residue classes.
+In the classical case the sum modulo \(5\) at a primitive
+frequency equals \(-1\), because the sum over all five classes
+is zero and the zero class contributes \(1\).
+The number-field analogue in the Eisenstein calculation
+allows the Fourier coefficient to be rewritten as a
+divisor sum (Section~\ref{sec:continuous}).
+
+\item[Relative trace formula.]
+An equality obtained by integrating the two-variable kernel
+against characters or periods in its two arguments.
+An ordinary trace instead evaluates the kernel on the
+diagonal and integrates over the quotient.
+Here the two Fourier characters select the coefficients
+at \(\nu,\eta\), and the geometric unfolding yields
+Kloosterman sums. The adjective relative describes the use
+of these two period functionals.
+
+\item[Residual spectrum.]
+Square-integrable eigenfunctions arising from residues of
+Eisenstein series at their poles.
+It belongs to the discrete, not the continuous, spectrum.
+In the setting of this paper the constant residual function
+has zero nonconstant Fourier coefficients, so it disappears
+from the relative identity at nonzero frequencies.
+
+\item[Ring of integers.]
+The subring of a number field formed by all elements
+satisfying monic polynomials with integer coefficients.
+For squarefree \(D\equiv2,3\pmod4\),
+\(\mathcal O_K=\mathbb Z+\sqrt D\,\mathbb Z\).
+It supplies the matrix entries of the Hilbert modular group,
+the lattice of horizontal translations, and the arithmetic moduli.
+
+\item[Selberg transform.]
+The spectral multiplier of the invariant integral operator
+defined by a radial kernel. For one real place it can be
+computed by taking the Fourier transform of
+\(g(v)=Q(2\cosh v-2)\):
+\[
+ h_p(r)=\int_{\mathbb R}g(v)e^{irv}\,dv .
+\]
+The Abel transform \(Q\) is defined above.
+Thus one starts with the geometric profile \(p\), obtains \(Q\)
+and then \(h_p\). At two real places the transforms are applied
+in both coordinates. This gives the factor multiplying
+the joint eigenfunction on the spectral side.
+
+\item[Selberg inversion.]
+The inverse of the Selberg transform, which recovers the radial
+profile from its spectral multiplier. At the origin, in the
+one-place convention,
+\[
+ p(0)=\frac{1}{2\pi}
+ \int_0^\infty h_p(r)r\tanh(\pi r)\,dr .
+\]
+This is why spectral test functions can determine a geometric
+diagonal term. At two places one applies the inversion in
+both coordinates.
+
+\item[Spherical.]
+Invariant under the maximal compact rotation subgroup at
+each real place. In representation-theoretic language a
+spherical vector is fixed by that subgroup.
+Scalar functions on the upper half-plane model correspond
+to this setting, and have weight zero.
+The paper concerns the spherical formula, not all possible
+archimedean weights.
+
+\item[Tauberian argument.]
+A method for recovering an unsmoothed counting asymptotic
+from information about smoothed sums or transforms.
+For example, a positive spectral counting measure may first
+be tested against Gaussians rather than the indicator of a box.
+Additional hypotheses are needed to pass to sharp boxes.
+A two-variable Tauberian step is one possible route toward
+the weighted Weyl laws discussed in Section~\ref{sec:applications}.
+
+\item[Tempered spectrum.]
+In the spherical archimedean setting, parameters belonging
+to the unitary principal series with real \(r\), hence
+\(\lambda=1/4+r^2\ge1/4\).
+For the product group, both coordinates must be tempered
+to call the joint parameter tempered. A mixed exceptional
+parameter has one real coordinate and one strictly imaginary
+coordinate. Spectral estimates may need to treat these
+cases separately.
+
+\item[Totally positive element.]
+An element \(\nu\in K\) is totally positive if both real
+embeddings satisfy \(\nu_1>0,\nu_2>0\).
+For example, \(2+\sqrt2\) is totally positive, but \(\sqrt2\)
+is not. This condition makes the height substitutions
+\(y_i=2m_i/\nu_i\) positive and selects the same-sign local
+Bessel transform in Theorem~\ref{thm:untruncated}.
+
+\item[Translation subgroup.]
+The subgroup \(\Gamma_0\) consisting of matrices
+\(\begin{pmatrix}1&b\\0&1\end{pmatrix}\), \(b\in\mathcal O_K\),
+in the projective group. It acts by adding the embedded
+lattice to the two horizontal coordinates and leaves the
+heights unchanged. Its quotient of the horizontal plane
+is a torus of covolume \(V\). This, rather than the full
+cusp stabilizer, is the group used in the fixed-height
+Fourier unfolding.
+
+\item[Unfolding.]
+Replacing an integral of a coset sum over a fundamental
+domain by an integral of the unsummed function over a larger
+domain. For example, summing over lattice translations
+extends a horizontal fundamental parallelogram to
+\(\mathbb R^2\). One must first justify exchanging the sum
+and the integral. Compact support or appropriate absolute
+convergence estimates make this possible.
+
+\item[Unit-square orbit.]
+The set of elements \(v^2\nu\) as \(v\) ranges over
+\(\mathcal O_K^\times\). A square of a unit is positive in both
+real embeddings. Automorphy identifies the Fourier constants
+in this orbit in the normalization used here.
+For example, \(1\) and \(3+2\sqrt2=(1+\sqrt2)^2\)
+are in the same unit-square orbit. The diagonal term
+recognizes this equivalence.
+
+\item[Weil-type bound.]
+A square-root cancellation estimate for a Kloosterman sum,
+with a divisor factor and possible factors measuring common
+divisors of its frequencies and modulus.
+For fixed nonzero frequencies in this paper, its consequence is
+\[
+ |S(\nu,\eta;c)|\ll_{K,\nu,\eta,\theta}
+ |\operatorname{N}(c)|^{1/2+\theta},
+ \qquad \theta>0.
+\]
+This improves on simply bounding the sum by its number of
+summands, which can be of order \(|\operatorname{N}(c)|\).
+The estimate and the unit-orbit bound together make the
+geometric orbital series absolutely summable.
+
+\item[Weighted Weyl law.]
+An asymptotic formula for the number of spectral parameters
+in an expanding region, each counted with a specified weight.
+The weight of interest here is
+\(|\rho_j(\nu)|^2/\prod_i\cosh(\pi r_{ij})\).
+For growing tempered boxes a natural order to investigate
+is \(T_1^2T_2^2\), reflecting the product of two hyperbolic
+Plancherel densities. The paper proposes this as an application
+rather than proving the asymptotic.
+
+\item[Zagier integral (local orbital transform).]
+For a one-place profile \(p\), the local Zagier integral
+used here is
+\[
+ \begin{aligned}
+ Z_p(X)=\int_0^\infty\int_{\mathbb R^2}
+ &p\left(u\left(x+it,-\frac1{y+it}\right)\right)\\
+ &{}\times e^{-iX(x-y)/2}\,dx\,dy\,\frac{dt}{t}.
+ \end{aligned}
+\]
+The variable \(t\) is a common rescaled height, and \(X\)
+is an arithmetic frequency such as
+\(2\pi\sqrt{\nu_i\eta_i}/|c_i|\).
+It combines an integration over a hyperbolic inversion
+orbit with a horizontal Fourier transform.
+The change of variables \(a=x+y,\ b=x-y\) exposes its
+support and proves convergence. Lemma~\ref{lem:local-exact}
+then reduces it to
+\[
+ Z_p(X)=\frac{\pi^2}{2}\int_0^\infty
+ p(u)J_0\left(\frac X2\sqrt{u+4}\right)\,du.
+\]
+As a simple normalization check, at \(X=0\) this is
+\(\frac{\pi^2}{2}\int_0^\infty p(u)\,du\).
+Theorem~\ref{thm:local-Bessel} identifies its rescaled form
+with the spherical Kuznetsov Bessel transform of \(h_p\).
+This is the local analytic link between the geometric
+unfolding and the spectral Bessel formula.
+
+\item[Zagier transform and Kuznetsov Bessel transform.]
+The local Zagier integral \(Z_p\) is defined in the
+preceding entry. Its normalized transform
+\(\mathcal B_p(X)=XZ_p(X)/(4\pi)\) appears in the arithmetic
+sum with weight \(S(\nu,\eta;c)/|\operatorname{N}(c)|\).
+The spectral version, in the convention of this paper, is
+\[
+ \mathcal H h_p(X)=\frac{2i}{\pi}\int_{\mathbb R}
+ J_{2ir}(X)\frac{r h_p(r)}{\cosh(\pi r)}\,dr.
+\]
+They are related by
+\(\mathcal B_p(X)=(\pi/8)\mathcal H h_p(X)\).
+This precise normalization matters when comparing different
+versions of the Kuznetsov formula. At the two real places
+the local operators act in their respective coordinates,
+giving the product transform.
 \end{description}
 
 \section*{Acknowledgments}
 \addcontentsline{toc}{section}{Acknowledgments}
-The historical acknowledgments to Don Zagier, Roelof Bruggeman,
-Ram Murty, Roberto Miatello, and the original referee remain in
-force. Carbon supplied a referee report on the historical transcription. ChatGPT assessed that report, rederived identities, developed the new convergence and Bessel-transform arguments, and revised the exposition and typesetting. AI review is not an independent certification of the results. Further details on AI usage and open verification tasks are given in the separate revision log.
+I am grateful to Don Zagier for introducing me to his method
+and guiding me in the study of modular forms. I thank Roelof
+Bruggeman for his encouragement, careful criticism, and many
+suggestions, and Ram Murty and Roberto Miatello for their
+help with the work. I also thank the referee of the original
+article for calculating the diagonal term and suggesting
+numerous improvements. The original research was carried out
+at the Institute for Advanced Study with support from a
+National Science Foundation fellowship.
+
+In preparing this revisit, Carbon reviewed the corrected
+transcription of the original paper. ChatGPT assessed that
+report, rederived several identities, developed the convergence
+and Bessel-transform arguments, and helped revise the exposition.
+AI review does not constitute independent certification of
+the mathematics. The accompanying revision log describes these
+contributions and the outstanding verification tasks in more detail.
 
 \begin{thebibliography}{99}
 \bibitem[Jo90]{Jo90} D. Joyner, On the Kuznetsov--Bruggeman formula

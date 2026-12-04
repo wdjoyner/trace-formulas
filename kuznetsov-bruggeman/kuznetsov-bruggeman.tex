@@ -9,36 +9,45 @@
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
 \theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newenvironment{remarkyear}[1]
+ {\par\medskip\noindent\textbf{Remark 2026.#1.}\ }{\par\medskip}
 \newcommand{\OO}{\mathcal O_K}
 \newcommand{\HH}{\mathbb H}
+\newcommand{\Xq}{\mathcal X}
 \DeclareMathOperator{\Tr}{Tr}
 \DeclareMathOperator{\Nm}{N}
 \newcommand{\eps}{\varepsilon}
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
 \title{On the Kuznetsov--Bruggeman formula for a Hilbert modular surface, revisited\thanks{The original article, entitled \emph{On the Kuznetsov--Bruggeman formula for a Hilbert modular surface having one cusp}, appeared in \emph{Mathematische Zeitschrift} \textbf{203} (1990), 59--104, with an addendum in \textbf{205} (1990), 163. The present revision is based on the 1997 corrected LaTeX transcription and is dated December 4, 2026.}\\[6pt]
-\large Corrected and expanded version (Draft 4)}
+\large Corrected and expanded version (Draft 5)}
 \author{David Joyner\\ \small\texttt{wdjoyner@gmail.com}}
 \date{Original draft: 1990. Corrected and expanded draft: 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-This AI-aided revision was prepared with assistance from ChatGPT and Carbon. See the Acknowledgments for details.
-We revisit Zagier's kernel-integration approach to the Kuznetsov--Bruggeman
-formula for a real quadratic field of class number one. The translation
-double cosets yield an element-indexed Kloosterman sum and a unit-square
-diagonal. Galois twisting interchanges the second height coordinates and
-conjugates the second Fourier frequency. We derive a normalized finite-height
-relative kernel identity, explicit Eisenstein Fourier coefficients, and
-a Poincar\'e-series inner-product identity for compact height seeds.
-We prove absolute convergence of the geometric orbital series and remove
-height cutoffs for nonnegative spectral transforms and their linear span.
-An explicit reduction of the local orbital integral to a single
-$J_0$ integral leads to the classical spherical Kuznetsov Bessel transform
-with its normalization determined. The resulting sum formula provides a starting point for studying
-Fourier-coefficient averages and cancellation in Kloosterman sums.
-Those asymptotic problems are not resolved here.
+This AI-aided revision was prepared with assistance from ChatGPT,
+Carbon, and Claude. See the Acknowledgments for details.
+We revisit Zagier's kernel-integration approach to the
+Kuznetsov--Bruggeman formula for a real quadratic field of class
+number one. The main result, Theorem~\ref{thm:main}, is a spherical
+sum formula for totally positive Fourier frequencies. It holds for
+spectral test functions in an explicit positive class and its linear
+span. Fourier integration at fixed heights unfolds only the translation
+subgroup of the cusp stabilizer. Consequently the Kloosterman moduli
+are elements modulo sign rather than ideals, and the diagonal is indexed
+by unit squares. We derive the Eisenstein Fourier coefficients and the
+continuous spectral measure explicitly. We prove absolute convergence
+of the geometric orbital series and remove the height cutoffs. An exact
+reduction of the local orbital integral to a single $J_0$ integral
+identifies Zagier's local transform with the classical spherical
+Kuznetsov Bessel transform, with all constants determined. The
+Galois-twisted relative identity turns out to be the untwisted identity
+at the conjugate frequency. A compact-height Poincar\'e-series identity
+gives a complementary formula. The asymptotic applications of the
+original article are not re-established here.
 \end{abstract}
 \tableofcontents
 
@@ -55,28 +64,104 @@ Even with only one cusp, the infinite group of units creates a
 complication absent from the classical modular surface.
 We explain how to account for these units, justify the relevant
 integral exchanges, and identify the local Bessel transform.
-A second theme is the effect of the nontrivial field automorphism
-on the formula.
 
 The addendum \cite{Jo90a} records a gap in an estimate in the
-original article. The present treatment distinguishes the sum
+original article. The present treatment separates the sum
 formula itself from the stronger analytic estimates needed for
 its applications.
 
-\subsection{Main results and motivation}
-Fourier integration at fixed heights unfolds the translation subgroup,
-not the full cusp stabilizer. The nonzero moduli are therefore elements
-modulo sign, and the diagonal is indexed by unit squares.
-The Galois involution is a unitary operator that interchanges the
-Laplacians, rather than a scalar multiplier on each joint eigenspace.
-The continuous spectrum has two archimedean Bessel orders for each
-integer unit character. These observations lead to a finite-height spectral-geometric identity.
-In Section~\ref{sec:height} we remove the height cutoffs for positive
-spectral tests, use polarization for their linear span, and identify
-Zagier's local transform explicitly with the classical spherical
-Bessel transform. These identities provide a starting point for
-estimating Fourier coefficients and sums of Kloosterman sums.
-Section~\ref{sec:applications} explains the estimates still needed.
+\subsection{Main result}
+We state the main theorem first and then explain its ingredients.
+Let \(K=\mathbb Q(\sqrt D)\) be a real quadratic field of class number
+one, with \(D>1\) squarefree and \(D\equiv2,3\pmod4\) (see
+Remark 2026.1 in Section~\ref{sec:notation}). Let \(\Gamma=\operatorname{PSL}_2(\OO)\)
+act on \(\HH^2\) through the two real embeddings, and let \(V=2\sqrt D\)
+be the covolume of \(\OO\) in \(\R^2\). The lattice \(L\) of Fourier
+frequencies, the Kloosterman sum \(S(\nu,\eta;c)\), the cusp-form
+coefficients \(\rho_j(\nu)\), and the Eisenstein data
+\(b_\nu\), \(R_\pm\), \(d\mu\) are defined in Sections~\ref{sec:notation}--\ref{sec:continuous}.
+
+For a spectral test function \(h(r_1,r_2)\) define the two-place
+Kuznetsov Bessel transform
+\begin{equation}\label{eq:HH}
+ (\mathcal H\otimes\mathcal H)h(X_1,X_2)
+ =-\frac4{\pi^2}\int_{\R^2}h(r_1,r_2)
+ \prod_{i=1}^2\frac{r_iJ_{2ir_i}(X_i)}{\cosh(\pi r_i)}\,dr_1\,dr_2 ,
+ \qquad X_1,X_2>0.
+\end{equation}
+The admissible test functions are as follows. Call \(h\)
+\emph{positive admissible} if it is the Selberg transform of a smooth
+compactly supported bi-radial profile (Section~\ref{sec:selberg}) and is
+nonnegative on the unitary joint spectrum.
+
+\begin{theorem}\label{thm:main}
+Let \(\nu,\eta\in L\) be totally positive, and let \(h\) be a finite
+complex linear combination of positive admissible test functions.
+For a nonzero modulus \(c\) put \(X_i=2\pi\sqrt{\nu_i\eta_i}/|c_i|\).
+Then
+\begin{equation}\label{eq:main}
+\begin{aligned}
+&\sum_j \frac{h(r_{1j},r_{2j})\,\rho_j(\nu)\overline{\rho_j(\eta)}}
+ {\cosh(\pi r_{1j})\cosh(\pi r_{2j})}
+ +\sum_{k\in\Z}\int_\R
+ \frac{h(R_+,R_-)\,b_\nu(\tfrac12+ir,k)\overline{b_\eta(\tfrac12+ir,k)}}
+ {\cosh(\pi R_+)\cosh(\pi R_-)}\,d\mu(r,k)\\
+&\quad=\frac{4\,\mathbf 1_{\eta\in\OO^{\times2}\nu}}{\pi^4V}
+ \int_0^\infty\!\!\int_0^\infty h(r_1,r_2)
+ \prod_{i=1}^2 r_i\tanh(\pi r_i)\,dr_1\,dr_2\\
+&\qquad+\frac1{V^2}\sum_{c\in(\OO\setminus\{0\})/\{\pm1\}}
+ \frac{S(\nu,\eta;c)}{|\Nm(c)|}\,(\mathcal H\otimes\mathcal H)h(X_1,X_2).
+\end{aligned}
+\end{equation}
+Every series and integral in \eqref{eq:main} converges absolutely.
+\end{theorem}
+
+Theorem~\ref{thm:main} is proved in Section~\ref{sec:product}. It is
+derived from Theorem~\ref{thm:untruncated}, which states the same
+identity in terms of the geometric profile rather than the spectral
+test function.
+
+Three features distinguish \eqref{eq:main} from the classical
+formula. First, the moduli \(c\) are elements of \(\OO\) modulo sign.
+Associates \(c\) and \(\eps c\) give different Kloosterman sums and
+different Bessel arguments, so the sum cannot be taken over ideals.
+Second, the diagonal term is present whenever \(\eta\) lies in the
+unit-square orbit of \(\nu\), not only when \(\eta=\nu\). Third, each
+Eisenstein series contributes two distinct archimedean parameters
+\(R_\pm=r\pm\kappa_k\), one for each real place.
+
+The hypotheses have the following roles. Class number one gives a
+single cusp and lets us choose a generator for each ideal.
+Total positivity of \(\nu\) and \(\eta\) makes the height substitutions
+of Section~\ref{sec:height} positive and selects the same-sign Bessel
+transform \eqref{eq:HH}. Frequencies of mixed sign would bring in the
+opposite-sign (\(K\)-Bessel) transform, which we do not treat. The
+positivity of \(h\) is used to remove the height cutoffs by monotone
+convergence.
+
+\begin{remark}[Comparison with the classical formula]\label{rem:classical}
+The same computation with one real place, \(V=1\), and frequencies
+\(\nu=2m\), \(\eta=2n\) (so that \(e_\nu(x)=e^{2\pi imx}\)) gives
+\(X=4\pi\sqrt{mn}/c\), the diagonal term
+\(\delta_{m,n}\pi^{-2}\int_\R h(r)r\tanh(\pi r)\,dr\), and the
+Kloosterman term \(\sum_{c\ge1}c^{-1}S(m,n;c)\mathcal Hh(4\pi\sqrt{mn}/c)\).
+This is Kuznetsov's formula for \(\operatorname{PSL}_2(\Z)\) in the
+normalization \(u_j(z)=\sqrt y\sum_n\rho_j(n)K_{ir_j}(2\pi|n|y)e^{2\pi inx}\).
+The revision log records how this comparison was checked.
+\end{remark}
+
+The nontrivial automorphism of \(K\) exchanges the two coordinates
+of \(\HH^2\). Proposition~\ref{prop:twist} shows that the twisted
+relative coefficient equals the untwisted one at the conjugate
+frequency \(\bar\eta\), with the second pair of heights interchanged.
+Hence the Galois-twisted formula is \eqref{eq:main} with \(\eta\)
+replaced by \(\bar\eta\). It contains no further information. New
+information could come only from combining the two identities, for
+example through projections onto Galois-even and Galois-odd forms.
+We do not pursue this here.
+
+Section~\ref{sec:applications} explains the uniform estimates still
+needed for the asymptotic applications of the original article.
 
 \subsection{Literature review}
 The following review separates the sources available at the time of
@@ -90,6 +175,8 @@ geometric route to a spherical version of this relation.
 The original paper adapts that method to a real quadratic Hilbert
 modular surface. Its distinctive feature is the direct manipulation
 of the point-pair kernel, which is also the approach taken here.
+The spectral theory of \(\operatorname{PSL}_2(\R)^n\) and its
+trace formula were developed by Efrat \cite{Ef87}.
 
 \paragraph{Work in 1990 and afterward.}
 The original article \cite{Jo90} and its addendum \cite{Jo90a}
@@ -109,112 +196,297 @@ provides a general representation-theoretic framework, while
 weighted cuspidal density results. The present paper does not
 attempt to replace these general treatments. It supplies a direct
 geometric derivation in the spherical real quadratic case.
-We use the standard Hilbert modular spectral decomposition as input.
 
-\subsection{Background and a running example}
-A Hilbert modular surface is obtained by quotienting a product
-of two upper half-planes by the simultaneous action of a group
-of matrices over a real quadratic ring. Each embedding of the
-field into the real numbers determines one action. An automorphic
-kernel is formed by summing an invariant point-pair function
-over this group. Integration against horizontal characters extracts
-the relative Fourier coefficients. The resulting relative trace
-identity compares a spectral expansion with a sum over arithmetic
-orbits. The underlying one-place calculation is explained in
-Section~\ref{sec:classical}.
-
-For example, take the class-number-one field
-\(\mathbb Q(\sqrt2)\), with fundamental unit
-\(\epsilon=1+\sqrt2\). The matrix
-\(\operatorname{diag}(\epsilon,\epsilon^{-1})\) multiplies the
-first height by \(\epsilon^2\) and the second by
-\(\epsilon^{-2}\). Their product stays fixed. This example
-illustrates why the full cusp stabilizer cannot be unfolded
-by a horizontal translation integral at fixed heights.
-
-\subsection{Notation and conventions}
-We fix the field, measure, and character conventions used throughout. These choices matter when comparing normalizations.
+\subsection{Notation and conventions}\label{sec:notation}
+We fix the field, measure, and character conventions used throughout.
+These choices matter when comparing normalizations.
 
 Let \(K=\mathbb Q(\sqrt D)\), with \(D>1\) squarefree and
 \(D\equiv2,3\pmod4\), and assume class number one.
+Then \(\OO=\Z+\sqrt D\,\Z\).
 Write \(\bar a\) for conjugation, \(a_1=a,\ a_2=\bar a\),
 and \(\Nm(a)=a\bar a\). The absolute norm is \(|\Nm(a)|\).
-Put \(\Gamma=\operatorname{PSL}_2(\OO)\), \(X=\Gamma\backslash\HH^2\),
-and
+Logarithms are natural.
+Put \(\Gamma=\operatorname{PSL}_2(\OO)\) and \(\Xq=\Gamma\backslash\HH^2\).
+The invariant measure and the covolume of \(\OO\) are
 \[
  dz=\prod_{i=1}^2\frac{dx_i\,dy_i}{y_i^2},\qquad
  V=\operatorname{vol}(\R^2/\OO)=2\sqrt D.
 \]
-The ring \(\OO\) is embedded by its two real embeddings.
+Here \(\OO\) is embedded in \(\R^2\) by \(a\mapsto(a_1,a_2)\).
 Let \(\eps>1\) generate \(\OO^\times/\{\pm1\}\).
 The inverse different is
 \[
  \mathfrak d^{-1}=\tfrac12\Z+\tfrac1{2\sqrt D}\Z.
 \]
-We retain the historical frequency convention
-\[
- L=2\mathfrak d^{-1}=\Z+\tfrac1{\sqrt D}\Z,\qquad
- e_\nu(x)=\exp\!\big(\pi i(\nu x_1+\bar\nu x_2)\big).
-\]
-Thus \(L\), not the inverse different, indexes characters in this
-convention. For complex \(z\) the same exponential defines \(e_\nu(z)\).
+We retain the frequency convention of the original paper.
+The characters and their frequency lattice are
+\begin{equation}\label{eq:characters}
+ e_\nu(x)=\exp\!\big(\pi i(\nu x_1+\bar\nu x_2)\big),\qquad
+ \nu\in L=2\mathfrak d^{-1}=\Z+\tfrac1{\sqrt D}\Z.
+\end{equation}
+The exponent carries \(\pi i\) rather than \(2\pi i\). For this reason
+\(L\), and not the inverse different, is exactly the set of frequencies
+for which \(e_\nu\) is invariant under translation by \(\OO\).
+For complex \(z\) the same exponential defines \(e_\nu(z)\).
 For \(a\in K\), expressions such as \(e_\nu(a)\) use both embeddings.
-For \(D=2\), the covolume is \(2\sqrt2\).
-The value of \(e_1(x)=\exp(\pi i(x_1+x_2))\) on
-\(m+n\sqrt2\in\mathcal O_K\) is \(\exp(2\pi i m)=1\).
-The two factors of two in the lattice and character are consistent.
 
-\section{The classical kernel method}\label{sec:classical}
-We recall the one-place point-pair and Abel transforms before applying them at both real embeddings. These are the analytic background for the orbital integrals.
+\begin{example}
+For \(D=2\) the covolume is \(V=2\sqrt2\), the fundamental unit is
+\(\eps=1+\sqrt2\), and \(1\in L\). The value of
+\(e_1(x)=\exp(\pi i(x_1+x_2))\) at the embedded element
+\(m+n\sqrt2\) is \(\exp(2\pi im)=1\), as invariance requires.
+\end{example}
 
-Put \(u(w,w')=|w-w'|^2/(\Im w\Im w')\). There is no factor of
-two in this invariant. For a smooth compactly supported radial
-profile \(p\), the classical Abel and Fourier transforms are
+\begin{remarkyear}{1}
+The congruence \(D\equiv2,3\pmod4\) is used only to write \(\OO\), \(V\),
+and \(\mathfrak d^{-1}\) explicitly. For a real quadratic field of class
+number one with discriminant \(d_K\), one has \(V=\sqrt{d_K}\),
+\(\mathfrak d=(\sqrt{d_K})\), and \(L=(2/\sqrt{d_K})\OO\). We expect
+every argument of Sections~\ref{sec:cosets}--\ref{sec:poincare} to apply
+without change, which would include \(\mathbb Q(\sqrt5)\). We have not
+checked every step in that generality.
+\end{remarkyear}
+
+\section{Background}\label{sec:classical}
+This section collects the facts the later sections use: the
+Hilbert modular group and its cusp, the point-pair kernel and its
+Selberg transform, Fourier expansions of automorphic forms, and
+Kloosterman sums. Each subsection ends with an example in the
+running field \(\mathbb Q(\sqrt2)\).
+
+\subsection{Hilbert modular surfaces}\label{sec:bg-hilbert}
+A Hilbert modular surface is the quotient of a product of upper
+half-planes by a group of matrices over the ring of integers of a
+totally real field. We need only the real quadratic case.
+
+A matrix \(\gamma=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\Gamma\) acts
+on \(z=(z_1,z_2)\in\HH^2\) by
+\[
+ \gamma z=\left(\frac{a_1z_1+b_1}{c_1z_1+d_1},\,
+ \frac{a_2z_2+b_2}{c_2z_2+d_2}\right).
+\]
+The first coordinate uses the identity embedding and the second
+uses the conjugate one. The quotient \(\Xq\) has finite volume but is
+not compact. Its cusps correspond to the ideal classes of \(\OO\), so
+class number one gives exactly one cusp, at \(\infty\).
+
+The stabilizer of \(\infty\) contains the translations
+\(z\mapsto z+b\), \(b\in\OO\), which preserve both heights
+\(y_1,y_2\). It also contains the unit matrices
+\(\operatorname{diag}(v,v^{-1})\), \(v\in\OO^\times\), which multiply
+\(z_i\) by \(v_i^2\). Every unit is \(\pm\eps^m\) for some \(m\in\Z\), and
+\(|\bar\eps|=\eps^{-1}\). Thus a unit enlarges one height and shrinks
+the other, and only the product \(y_1y_2\) is preserved.
+
+\begin{example}
+Take \(K=\mathbb Q(\sqrt2)\). The matrix
+\(\begin{pmatrix}\sqrt2&1\\1&\sqrt2\end{pmatrix}\) has determinant
+one and acts by
+\[
+ z_1\mapsto\frac{\sqrt2z_1+1}{z_1+\sqrt2},\qquad
+ z_2\mapsto\frac{-\sqrt2z_2+1}{z_2-\sqrt2}.
+\]
+The fundamental unit \(\eps=1+\sqrt2\) has norm \(-1\) and conjugate
+\(\bar\eps=1-\sqrt2=-\eps^{-1}\). The matrix
+\(\operatorname{diag}(\eps,\eps^{-1})\) multiplies the first height by
+\(\eps^2=3+2\sqrt2\) and the second by \(\eps^{-2}=3-2\sqrt2\). Their
+product stays fixed. For this reason a horizontal Fourier integral at
+fixed heights can unfold the translations but not the units.
+\end{example}
+
+\subsection{Point-pair invariants and the Selberg transform}\label{sec:selberg}
+An invariant integral operator on \(\HH\) is described by a radial
+profile. Its eigenvalue on Laplace eigenfunctions is the Selberg
+transform. We recall the one-place formulas and then apply them at
+both real places.
+
+Put \(u(w,w')=|w-w'|^2/(\Im w\Im w')\), so that
+\(u=2\cosh d(w,w')-2\) for the hyperbolic distance \(d\).
+For a smooth compactly supported radial profile \(p\) on \([0,\infty)\),
+the Abel transform and its inverse are
 \[
  Q(w)=\int_w^\infty\frac{p(t)}{\sqrt{t-w}}\,dt,\qquad
- p(t)=-\frac1\pi\int_t^\infty\frac{Q'(w)}{\sqrt{w-t}}\,dw,
+ p(t)=-\frac1\pi\int_t^\infty\frac{Q'(w)}{\sqrt{w-t}}\,dw .
 \]
-\[
- h(r)=\int_\R Q(e^v+e^{-v}-2)e^{irv}\,dv.
-\]
-The inverse Fourier transform uses the negative exponent and
-\(1/(2\pi)\). For example, \(p(u)=\exp(-1/(1-u))\) for \(0\le u<1\),
-extended by zero for \(u\ge1\), is a smooth compactly
-supported profile. Its Abel transform vanishes for \(w\ge1\).
-The two-variable transform is obtained by applying
-these operations separately. In the classical modular case, Fourier
-integration of the kernel separates the translation orbit from
-nonzero moduli \(c=1,2,\ldots\); the latter give the usual
-Kloosterman sums. This is the organizing idea of Zagier's method.
+The Selberg transform and its Fourier inverse are
+\begin{equation}\label{eq:selberg}
+ h(r)=\int_\R Q(e^v+e^{-v}-2)e^{irv}\,dv,\qquad
+ Q(2\cosh v-2)=\frac1{2\pi}\int_\R h(r)e^{-irv}\,dr .
+\end{equation}
+The value of the profile at the origin is recovered by Selberg inversion,
+\begin{equation}\label{eq:selberg-inv}
+ p(0)=\frac1{2\pi}\int_0^\infty h(r)\,r\tanh(\pi r)\,dr .
+\end{equation}
 
-In the real quadratic case fix a smooth compactly supported profile
-\(p(u_1,u_2)\), and write
+\begin{example}
+The profile \(p(u)=\exp(-1/(1-u))\) for \(0\le u<1\), extended by zero
+for \(u\ge1\), is smooth and compactly supported. Its Abel transform
+vanishes for \(w\ge1\). For the integrable (but not compactly supported)
+profile \(p(t)=e^{-t}\) one finds \(Q(w)=\sqrt\pi e^{-w}\), by the
+substitution \(t=w+s\) and \(\int_0^\infty e^{-s}s^{-1/2}ds=\sqrt\pi\).
+\end{example}
+
+In the real quadratic case fix a smooth compactly supported bi-radial
+profile \(p(u_1,u_2)\), and write
 \[
  k(z,z')=p(u(z_1,z_1'),u(z_2,z_2')),\qquad
  K_\Gamma(z,z')=\sum_{\gamma\in\Gamma}k(z,\gamma z').
 \]
-Let \(A\) be the integral operator with kernel \(K_\Gamma\).
-For the commuting nonnegative Laplacians
-\(\Delta_i=-y_i^2(\partial_{x_i}^2+\partial_{y_i}^2)\),
-use the convention
+The two-variable transforms apply the one-variable ones in each
+coordinate:
+\begin{align}
+ Q(w_1,w_2)&=\int_{w_2}^\infty\int_{w_1}^\infty
+ \frac{p(t_1,t_2)}{\sqrt{(t_1-w_1)(t_2-w_2)}}\,dt_1\,dt_2,\notag\\
+ h(r_1,r_2)&=\int_{\R^2}Q(2\cosh v_1-2,2\cosh v_2-2)
+ e^{i(r_1v_1+r_2v_2)}\,dv_1\,dv_2,\label{eq:selberg2}\\
+ p(0,0)&=\frac1{4\pi^2}\int_0^\infty\!\!\int_0^\infty
+ h(r_1,r_2)\prod_{i=1}^2r_i\tanh(\pi r_i)\,dr_1\,dr_2 .\label{eq:selberg-inv2}
+\end{align}
+The last identity follows by applying \eqref{eq:selberg-inv} in each
+variable. For smooth compactly supported \(p\) the transform \(h\) is
+even in each variable and rapidly decreasing on \(\R^2\).
+
+Let \(A\) be the integral operator on \(L^2(\Xq)\) with kernel
+\(K_\Gamma\). The Laplacians
+\(\Delta_i=-y_i^2(\partial_{x_i}^2+\partial_{y_i}^2)\) commute and are
+nonnegative. We use the convention
 \[
- \Delta_i f=(1/4+r_i^2)f,\qquad Af=h(r_1,r_2)f .
+ \Delta_i f=(1/4+r_i^2)f\quad\Longrightarrow\quad Af=h(r_1,r_2)f .
 \]
-The Selberg transform \(h\) is even in each variable.
-For nonzero Fourier modes the separated cusp eigenfunctions have
-coefficients
-\[
- a_{j,\nu}(y)=\rho_j(\nu)\sqrt{y_1y_2}
+In the classical modular case, Fourier integration of the kernel
+separates the translation orbit from the nonzero moduli
+\(c=1,2,\ldots\), and the latter give the usual Kloosterman sums.
+This is the organizing idea of Zagier's method.
+
+\subsection{Fourier expansions of cusp forms}\label{sec:bg-fourier}
+Let \(f_j\) be an orthonormal basis of the cuspidal subspace of
+\(L^2(\Xq)\) consisting of joint eigenfunctions of \(\Delta_1,\Delta_2\),
+with parameters \((r_{1j},r_{2j})\). Each \(f_j\) is invariant under
+translations by \(\OO\), so it has a Fourier expansion in the
+characters \eqref{eq:characters}. The constant term vanishes, and
+separation of variables gives
+\begin{equation}\label{eq:cusp-coeff}
+ f_j(z)=\sum_{\nu\in L\setminus\{0\}}a_{j,\nu}(y)e_\nu(x),\qquad
+ a_{j,\nu}(y)=\rho_j(\nu)\sqrt{y_1y_2}\,
  K_{ir_{1j}}(\pi|\nu|y_1)K_{ir_{2j}}(\pi|\bar\nu|y_2).
+\end{equation}
+Here \(K_{ir}\) is the modified Bessel function, which is real on
+\((0,\infty)\) when \(r\) is real or purely imaginary.
+
+\begin{lemma}\label{lem:unit-square}
+For every unit \(v\) and every nonzero \(\nu\in L\),
+\(\rho_j(v^2\nu)=\rho_j(\nu)\).
+\end{lemma}
+\begin{proof}
+The unit matrix \(a(v)=\operatorname{diag}(v,v^{-1})\) gives
+\(f_j(v^2z)=f_j(z)\), where \(v^2z=(v_1^2z_1,v_2^2z_2)\).
+Since \(e_\nu(v^2x)=e_{v^2\nu}(x)\), comparing the coefficients of
+\(e_{v^2\nu}\) gives \(a_{j,v^2\nu}(y)=a_{j,\nu}(v^2y)\).
+Insert \eqref{eq:cusp-coeff} on both sides. The Bessel arguments
+agree, and \(\sqrt{v_1^2y_1v_2^2y_2}=\sqrt{y_1y_2}\) because
+\(|\Nm(v)|=1\).
+\end{proof}
+
+\begin{lemma}\label{lem:no-zero}
+No cusp form \(f_j\) has a zero eigenvalue for \(\Delta_1\) or
+\(\Delta_2\). Consequently each \(r_{ij}\) is real or satisfies
+\(0<|\Im r_{ij}|<1/2\).
+\end{lemma}
+\begin{proof}
+Suppose \(\Delta_1f=0\) for a cusp form \(f\). Cusp forms decay
+rapidly in the cusp, so integration by parts gives
+\[
+ 0=\langle\Delta_1f,f\rangle
+ =\int_{\Xq}y_1^2\big(|\partial_{x_1}f|^2+|\partial_{y_1}f|^2\big)\,dz .
 \]
-Here the \(r_{ij}\) are real or purely imaginary, and \(K_{ir}\)
-denotes the modified Bessel function, not the kernel operator.
+Hence \(f\) does not depend on \(z_1\), and \(f(z)=g(z_2)\).
+Invariance under \(\Gamma\) gives \(g(\gamma_2z_2)=g(z_2)\), where
+\(\gamma_2\) is the conjugate matrix. The conjugate embedding of
+\(\OO\) is dense in \(\R\), so the upper and lower unipotent matrices of
+\(\Gamma\) have dense images in the corresponding subgroups of
+\(\operatorname{PSL}_2(\R)\). These subgroups generate
+\(\operatorname{PSL}_2(\R)\), so the image of \(\Gamma\) is dense.
+Since \(g\) is continuous, it is constant. A nonzero constant has a
+nonzero constant term, which contradicts cuspidality. The case of
+\(\Delta_2\) is the same. The second statement follows because the
+eigenvalues \(1/4+r_{ij}^2\) are positive.
+\end{proof}
+
+\begin{example}
+In \(\mathbb Q(\sqrt2)\), Lemma~\ref{lem:unit-square} gives
+\(\rho_j(3+2\sqrt2)=\rho_j(1)\), since \(3+2\sqrt2=\eps^2\).
+This is why the diagonal term of the sum formula is indexed by
+unit-square orbits of frequencies.
+\end{example}
+
+\subsection{Kloosterman sums}\label{sec:bg-kloosterman}
+The arithmetic side of the formula consists of Kloosterman sums.
+For nonzero \(\nu,\eta\in L\) and nonzero \(c\in\OO\), put
+\begin{equation}\label{eq:S}
+ S(\nu,\eta;c)=
+ \sum_{d\in(\OO/(c))^\times}
+ \exp\!\left(-\pi i\Tr\frac{\nu d^{-1}+\eta d}{c}\right),
+\end{equation}
+where \(d^{-1}\) denotes an inverse of \(d\) modulo \(c\). When \(c\)
+is a unit, \(\OO/(c)\) is the zero ring and the sum has one term.
+The sum does not depend on the choice of residue representatives,
+because \(\Tr(\nu\beta)\in2\Z\) for \(\nu\in L\) and \(\beta\in\OO\).
+The substitution \(d\mapsto-d\) shows that \(S(\nu,\eta;-c)=S(\nu,\eta;c)\).
+For a unit \(v\), the residue rings modulo \(c\) and \(vc\) coincide, so
+\begin{equation}\label{eq:S-unit}
+ S(\nu,\eta;vc)=S(v^{-1}\nu,v^{-1}\eta;c).
+\end{equation}
+With the frequencies held fixed, associates therefore give
+different sums in general.
+
+We use the following Weil-type bound. For nonzero \(\nu,\eta\in L\)
+let \(\mathfrak g\) be the greatest common divisor of \((c)\),
+\(\mathfrak a_\nu=(\nu/2)\mathfrak d\), and \(\mathfrak a_\eta=(\eta/2)\mathfrak d\).
+Then, for every \(\theta>0\),
+\begin{equation}\label{eq:weil}
+ |S(\nu,\eta;c)|\ll_{K,\theta}\Nm(\mathfrak g)^{1/2}|\Nm(c)|^{1/2+\theta}
+ \ll_{K,\nu,\theta}|\Nm(c)|^{1/2+\theta}.
+\end{equation}
+The ideal \(\mathfrak g\) divides \(\mathfrak a_\nu\), and it does not
+change when \(c\) is replaced by an associate. Hence the bound is
+uniform over associates, even though \eqref{eq:S-unit} shows that the
+sum itself is not. The proof follows the classical one. A twisted
+multiplicativity, from the Chinese remainder theorem, reduces the
+bound to prime-power moduli. For a prime \(\mathfrak p\) not dividing
+\(\mathfrak g\), Weil's bound gives \(|S|\le2\Nm(\mathfrak p)^{1/2}\).
+If \(\mathfrak p\) divides \(\mathfrak g\), the trivial bound
+\(|S|\le\Nm(\mathfrak p)\) suffices.
+For higher prime powers an elementary stationary-phase evaluation
+gives \(|S|\le2\Nm(\mathfrak p^k)^{1/2}\Nm(\mathfrak g_{\mathfrak p})^{1/2}\).
+The factors \(2\) contribute at most the divisor function of \((c)\),
+which is \(\ll_\theta|\Nm(c)|^\theta\).
+
+\begin{remarkyear}{2}
+The bound \eqref{eq:weil} is standard. For estimates of Kloosterman
+sums over totally real fields see \cite{BMP01}. The sketch above was
+not checked against a published proof for number fields.
+\end{remarkyear}
+
+\begin{example}\label{ex:kloosterman}
+In \(\mathbb Q(\sqrt2)\) the prime \(3\) is inert, with \(\Nm(3)=9\).
+Take \(\nu=\eta=1\). A direct computation over the eight units of
+\(\OO/(3)\cong\mathbb F_9\) gives
+\[
+ S(1,1;3)=5,\qquad S(1,1;3\eps)=-1,\qquad S(1,1;3\eps^2)=2 .
+\]
+The three moduli generate the same ideal but give different sums.
+All three lie within Weil's bound \(2\sqrt9=6\). As \eqref{eq:S-unit}
+predicts, \(S(\eps^{-1},\eps^{-1};3)=S(1,1;3\eps)=-1\).
+\end{example}
 
 \section{Translation double cosets}\label{sec:cosets}
-This section separates translations from units and determines the arithmetic indexing of the relative kernel.
+This section separates translations from units and determines the
+arithmetic indexing of the relative kernel.
 
 \subsection{The cusp stabilizer}
-The stabilizer acts in two ways, only one of which preserves the individual heights.
+The stabilizer acts in two ways, only one of which preserves the
+individual heights.
 
 Put
 \[
@@ -228,8 +500,10 @@ Put
 The diagonal element \(a(v)\) scales \(z_i\) by \(v_i^2\).
 Fourier integration over a translation parallelogram
 \(\mathcal D\) at fixed heights cannot remove this scaling.
+Figure~\ref{fig:subgroups} shows the two subgroups.
 
-\begin{center}
+\begin{figure}[htbp]
+\centering
 \begin{tikzpicture}[>=stealth, every node/.style={font=\small}]
 \node[draw,rounded corners] (g) at (0,1.5) {\(\Gamma\)};
 \node[draw,rounded corners] (b) at (0,0)
@@ -237,67 +511,66 @@ Fourier integration over a translation parallelogram
 \node[draw,rounded corners] (n) at (0,-1.5) {\(\Gamma_0=n(\OO)\)};
 \draw[->] (n)--(b);
 \draw[->] (b)--(g);
-\node[anchor=west] at (2.9,0) {units: \(x,y\)};
-\node[anchor=west] at (2.9,-1.5) {translations: \(x\)};
+\node[anchor=west] at (2.9,0) {acts on \(x\) and \(y\)};
+\node[anchor=west] at (2.9,-1.5) {acts on \(x\) only};
 \end{tikzpicture}
-\end{center}
+\caption{The translation subgroup \(\Gamma_0\) preserves both heights.
+The units in \(\Gamma_\infty\) rescale them.}
+\label{fig:subgroups}
+\end{figure}
 
 \begin{lemma}\label{lem:cosets}
 The double cosets in \(\Gamma_0\backslash\Gamma/\Gamma_0\)
 with lower-left entry zero are represented by \(a(v)\),
 \(v\in\OO^\times/\{\pm1\}\). The remaining double cosets are
-indexed by
+indexed by pairs
 \[
  c\in(\OO\setminus\{0\})/\{\pm1\},\qquad
- d\in(\OO/(c))^\times.
+ d\in(\OO/(c))^\times .
 \]
-For the unit ideal the residue-ring condition means the single
-admissible class. Take any \(a,b\) with \(ad-bc=1\).
+Each such pair is represented by a matrix
+\(\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\Gamma\). For \(c\ne0\) the map
+\((n_1,n_2)\mapsto n_1\gamma n_2\) from \(\Gamma_0\times\Gamma_0\) to the
+double coset of \(\gamma\) is a bijection.
 \end{lemma}
 \begin{proof}
-Left translation changes \(a,b\) by multiples of \(c,d\), and
-right translation changes \(d\) by a multiple of \(c\), without
-changing \(c\). Two unimodular matrices with identical bottom
-row differ by a left translation. Every primitive bottom row
-extends to a unimodular matrix. Passing from \(\mathrm{SL}_2\)
-to \(\mathrm{PSL}_2\) identifies simultaneous signs.
+Left multiplication by \(n(\beta)\) adds \(\beta\) times the bottom row
+to the top row. Right multiplication by \(n(\beta')\) adds \(\beta'\)
+times the first column to the second column, so it changes \(d\) by a
+multiple of \(c\). Neither changes \(c\). Two unimodular matrices with
+the same bottom row differ by a left translation, and every primitive
+bottom row extends to a unimodular matrix. Passing from
+\(\mathrm{SL}_2\) to \(\mathrm{PSL}_2\) identifies simultaneous signs.
+
 If \(c=0\), the determinant condition forces \(d=a^{-1}\)
-with \(a\) a unit, and translations remove \(b\). For \(c\ne0\)
-the two conjugate translation groups have trivial intersection:
-their fixed boundary points differ. This permits independent
-unfolding in both horizontal variables.
+with \(a\) a unit, and translations remove \(b\). Now let \(c\ne0\).
+If \(n(\beta)\gamma n(\beta')=\pm\gamma\), the lower-left entry forces
+the sign \(+\). The top-left entry then gives \(a+\beta c=a\), so
+\(\beta=0\), and similarly \(\beta'=0\). This proves injectivity.
+Equivalently, \(\Gamma_0\cap\gamma\Gamma_0\gamma^{-1}\) is trivial,
+because the two groups fix different boundary points. This permits
+independent unfolding in both horizontal variables.
 \end{proof}
 
-Define
-\[
- S(\nu,\eta;c)=
- \sum_{d\in(\OO/(c))^\times}
- \exp\!\left(-\pi i\Tr\frac{\nu d^{-1}+\eta d}{c}\right).
-\]
-This is independent of the choice of lifts, and invariant
-under \(c\mapsto-c\), by \(d\mapsto-d\). For any unit \(v\),
-\[
- S(\nu,\eta;vc)=S(v^{-1}\nu,v^{-1}\eta;c).
-\]
-In particular, changing the generator with the frequencies held
-fixed need not preserve the arithmetic sum itself. The Bessel
-arguments also change.
+The phases attached to these double cosets will be summed by the
+Kloosterman sum \eqref{eq:S}.
 
 \subsection{The normalized geometric coefficient}
-We project the kernel onto two nonzero Fourier characters to isolate the unit-square diagonal and the nonzero translation double cosets.
+We project the kernel onto two nonzero Fourier characters to isolate
+the unit-square diagonal and the nonzero translation double cosets.
 
-For nonzero \(\nu,\eta\in L\), define
-\[
+For nonzero \(\nu,\eta\in L\), define the relative coefficient
+\begin{equation}\label{eq:F}
  F_{\nu,\eta}(y,y')=\frac1{V^2}
  \int_{\mathcal D^2} K_\Gamma(z,z')
  \overline{e_\nu(x)}e_\eta(x')\,dx\,dx'.
-\]
+\end{equation}
 Write \(v^2y'=(v_1^2y'_1,v_2^2y'_2)\), and put
 \[
  B_\nu(y,Y)=\int_{\R^2}
- p\left(\frac{t_1^2+(y_1-Y_1)^2}{y_1Y_1},
-         \frac{t_2^2+(y_2-Y_2)^2}{y_2Y_2}\right)
- \overline{e_\nu(t)}\,dt.
+ p\left(\frac{\xi_1^2+(y_1-Y_1)^2}{y_1Y_1},
+         \frac{\xi_2^2+(y_2-Y_2)^2}{y_2Y_2}\right)
+ \overline{e_\nu(\xi)}\,d\xi .
 \]
 For \(c\ne0\), put \(w_c=\begin{pmatrix}0&-1/c\\c&0\end{pmatrix}\)
 and
@@ -316,35 +589,59 @@ For fixed positive heights,
  \sum_{c\in(\OO\setminus\{0\})/\{\pm1\}}
  S(\nu,\eta;c)I_{\nu,\eta;c}(y,y').\label{eq:geom}
 \end{align}
+For fixed heights the sum over \(c\) is finite.
 \end{theorem}
 \begin{proof}
-Each nonzero double coset unfolds both parallelogram integrals
-to \(\R^2\) by Lemma~\ref{lem:cosets}. The identity
+Group the terms of \(K_\Gamma\) by double cosets. By
+Lemma~\ref{lem:cosets}, each double coset with \(c\ne0\) is a copy
+of \(\Gamma_0\times\Gamma_0\). Its two translation sums unfold both
+parallelogram integrals to \(\R^2\). The identity
 \[
  n(-a/c)\begin{pmatrix}a&b\\c&d\end{pmatrix}n(-d/c)=w_c
 \]
-gives the phase
-\(\overline{e_\nu(a/c)}\overline{e_\eta(d/c)}\).
-The sum of these phases is \(S\). For a zero double coset
-only one translation integral unfolds. Changing the first
-horizontal variable to \(t=x-v^2x'\) leaves an integral
-over \(x'\) equal to \(V\) if \(\eta=v^2\nu\) and zero
-otherwise. The kernel becomes the integrand defining \(B_\nu\).
-Compact support and proper discontinuity justify the unfolding
-at fixed heights and on compact sets of heights.
+and the shifts \(x\mapsto x+a/c\), \(x'\mapsto x'-d/c\) produce the
+phase \(\overline{e_\nu(a/c)}\,\overline{e_\eta(d/c)}\). Since
+\(a\equiv d^{-1}\) modulo \(c\), the sum of these phases over \(d\) is
+\(S(\nu,\eta;c)\).
+
+Now consider the double coset of \(a(v)\). The identity
+\[
+ n(\beta)a(v)=a(v)n(v^{-2}\beta)
+\]
+shows that it equals \(\{n(\beta)a(v):\beta\in\OO\}\), a single copy
+of \(\Gamma_0\).
+Write its terms as \(k(n(-\beta)z,a(v)z')\). The translation sum
+then unfolds the \(x\)-integral to \(\R^2\). Then change variables
+from \(x\) to \(\xi=x-v^2x'\). The remaining integral over
+\(x'\in\mathcal D\) is \(V\) if \(\eta=v^2\nu\) and zero otherwise,
+since both frequencies lie in \(L\). The \(\xi\)-integral is
+\(B_\nu(y,v^2y')\).
+
+For heights in a compact set, \(k(z,w_cz')\ne0\) forces both
+\(|c_1|\) and \(|c_2|\) to be bounded, since the heights of \(w_cz'\)
+are at most \(1/(c_i^2y_i')\). Only finitely many \(c\) remain.
+Compact support and proper discontinuity justify the unfolding.
 \end{proof}
-The diagonal is thus \(\eta\in\OO^{\times2}\nu\), not merely
-\(\eta=\nu\), unless representatives of unit-square orbits
-are fixed. For example, the frequencies \(1\) and
-\((1+\sqrt2)^2\) in the running field are different elements of
-the same unit-square orbit. Equivalently the nonzero moduli may be written as
-one generator of each ideal together with all unit multiples
-modulo sign, but not simply as ideals.
+
+The diagonal condition is \(\eta\in\OO^{\times2}\nu\), and at most one
+unit class \(v\) satisfies it. By Lemma~\ref{lem:unit-square} the
+spectral side sees the same orbit, since \(\rho_j(v^2\nu)=\rho_j(\nu)\).
+The nonzero moduli are elements modulo sign, which is the same as one
+generator of each ideal together with all of its unit multiples.
+
+\begin{example}
+In \(\mathbb Q(\sqrt2)\), take \(\nu=1\). The frequencies \(\eta=1\) and
+\(\eta=(1+\sqrt2)^2=3+2\sqrt2\) both produce a diagonal term, with
+\(v=1\) and \(v=\eps\) respectively. The moduli \(3\), \(3\eps\), and
+\(3\eps^2\) all appear separately in the sum over \(c\), with the
+different Kloosterman sums of Example~\ref{ex:kloosterman}.
+\end{example}
 
 \section{The continuous spectrum}\label{sec:continuous}
-We fix the Eisenstein normalization and the two archimedean spectral parameters. Keeping these parameters separate is crucial for the twisted formula.
+We fix the Eisenstein normalization and the two archimedean spectral
+parameters. Keeping these parameters separate is crucial for the
+twisted formula.
 
-Let \(f_j\) be an orthonormal basis of simultaneous cusp eigenfunctions.
 Normalize the one-cusp Eisenstein series by
 \[
  E(z,s,k)=\sum_{\gamma\in\Gamma_\infty\backslash\Gamma}
@@ -352,26 +649,31 @@ Normalize the one-cusp Eisenstein series by
  (\Im\bar\gamma z_2)^{s-i\kappa_k},
  \qquad \kappa_k=\frac{\pi k}{2\log\eps}.
 \]
-Here \(k\in\Z\) is a unit-character index, distinct from the kernel.
-The seed is invariant under the full cusp stabilizer: its unit
-factor is \(\exp(4i\kappa_k\log\eps)=1\).
+Here \(k\in\Z\) indexes a unit character; it is unrelated to the
+point-pair kernel \(k(z,z')\). The seed is invariant under the full
+cusp stabilizer, because its unit factor is
+\(\exp(4i\kappa_k\log\eps)=1\).
 At \(s=1/2+ir\), the two spectral parameters are
-\[
+\begin{equation}\label{eq:Rpm}
  R_+=r+\kappa_k,\qquad R_-=r-\kappa_k.
-\]
+\end{equation}
 They are not equal up to sign for generic \(r,k\).
-For example, taking \(k=1\) and \(r=\kappa_1\) gives
-\(R_+=2\kappa_1\) and \(R_-=0\).
+
+\begin{example}
+Take \(k=1\) and \(r=\kappa_1\). Then \(R_+=2\kappa_1\) and \(R_-=0\).
+For \(\mathbb Q(\sqrt2)\), \(\kappa_1=\pi/(2\log(1+\sqrt2))\approx1.782\).
+\end{example}
 
 \subsection{Explicit Eisenstein coefficients}
-A trace-dual Ramanujan sum gives the nonconstant Fourier coefficients and determines their scalar factors.
+A trace-dual Ramanujan sum gives the nonconstant Fourier coefficients
+and determines their scalar factors.
 
-For \(\Re s>1\), put \(\alpha=s+i\kappa_k,\ \beta=s-i\kappa_k\).
+For \(\Re s>1\), put \(\alpha=s+i\kappa_k\) and \(\beta=s-i\kappa_k\).
 Define a character on nonzero ideals by
 \[
  \chi_k((c))=|c/\bar c|^{2i\kappa_k}.
 \]
-It is well-defined because \(|v/\bar v|=\eps^{2n}\) for any
+It is well defined because \(|v/\bar v|=\eps^{2n}\) for any
 unit \(v=\pm\eps^n\).
 For \(\nu\ne0\) put
 \[
@@ -390,14 +692,17 @@ the Ramanujan sum identity gives
  {L(2s,\chi_{-k})}.
 \]
 Indeed, inclusion-exclusion and character orthogonality give
-\(G_\nu(c)=\sum_{\mathfrak b\mid(c),\ \mathfrak b\mid\mathfrak a_\nu}
-\Nm(\mathfrak b)\mu((c)/\mathfrak b)\), where \(\mu\) is the
-ideal M\"obius function. Summation yields the stated quotient.
+\[
+ G_\nu(c)=\sum_{\mathfrak b\mid(c),\ \mathfrak b\mid\mathfrak a_\nu}
+ \Nm(\mathfrak b)\,\mu((c)/\mathfrak b),
+\]
+where \(\mu\) is the ideal M\"obius function. Summation over
+\((c)\) yields the stated quotient.
 
 The nonconstant Fourier coefficient of \(E\) is
 \[
- a_\nu(y,s,k)=b_\nu(s,k)\sqrt{y_1y_2}
- K_{\alpha-1/2}(\pi|\nu|y_1)
+ a_\nu(y,s,k)=b_\nu(s,k)\sqrt{y_1y_2}\,
+ K_{\alpha-1/2}(\pi|\nu|y_1)\,
  K_{\beta-1/2}(\pi|\bar\nu|y_2),
 \]
 where
@@ -407,36 +712,54 @@ where
  \left(\frac{|\nu|}{2}\right)^{\alpha-1/2}
  \left(\frac{|\bar\nu|}{2}\right)^{\beta-1/2}D_\nu(s,k).
 \end{equation}
-For the normalization, unfold the nonzero lower rows modulo the
-full cusp stabilizer (permitted for this invariant seed), and use
+To derive the prefactor, unfold the nonzero lower rows modulo the
+full cusp stabilizer, which is permitted for this invariant seed.
+Then use
 \[
  \int_\R\frac{e^{-i\xi x}}{(x^2+y^2)^a}\,dx
  =\frac{2\sqrt\pi}{\Gamma(a)}
  \left(\frac{|\xi|}{2y}\right)^{a-1/2}K_{a-1/2}(|\xi|y).
 \]
 Substitute \(\xi=\pi\nu_i\), multiply the two integrals and the
-seed heights, and include \(1/V\) from Fourier normalization.
-Continue meromorphically to the spectral line. This derives the
-prefactor rather than inheriting the historical factor-of-two
-discrepancy.
+seed heights, and include \(1/V\) from the Fourier normalization.
+Continue meromorphically to the spectral line.
 
-\subsection{Spectral expansion}
-The cusp and Eisenstein coefficients combine to give the relative Fourier expansion, with the continuous measure in the same convention.
+\begin{example}
+With one real place, \(V=1\), and \(\nu=2n\), the same computation gives
+the classical coefficient
+\(2\pi^sn^{s-1/2}\sigma_{1-2s}(n)/(\Gamma(s)\zeta(2s))\) of
+\(\sqrt y\,K_{s-1/2}(2\pi ny)\) in the Eisenstein series for
+\(\operatorname{PSL}_2(\Z)\). This is a check on the constants in
+\eqref{eq:b}.
+\end{example}
 
-Use the standard one-cusp spectral decomposition with incoming
-constant term normalized to \(1\). In this convention the
-continuous measure over the entire real line is
+\subsection{Spectral expansion}\label{sec:spectral-expansion}
+The cusp and Eisenstein coefficients combine to give the relative
+Fourier expansion. We first derive the continuous measure.
+
+We use the standard one-cusp spectral decomposition with incoming
+constant term normalized to \(1\). Put \(\ell=\log(y_1y_2)\) and
+\(\tau=\log(y_1/y_2)\). In these coordinates the invariant measure is
 \[
- d\mu(r,k)=\frac{dr}{16\pi\sqrt D\log\eps}.
+ \frac{dx\,dy_1\,dy_2}{(y_1y_2)^2}=\tfrac12e^{-\ell}\,dx\,d\ell\,d\tau .
 \]
-To track the normalization, put \(q=\log(y_1y_2)\) and
-\(t=\log(y_1/y_2)\). The unit period in \(t\) is \(4\log\eps\);
-the cusp measure is \(\frac12 e^{-q}dx\,dq\,dt\).
-The transverse volume is \(2V\log\eps\); the full-line scattering
-normalization is \(1/(4\pi)\) times its inverse.
-The residual constant contributes zero for nonzero Fourier
-frequencies. Write \(a_\nu(y,r,k)=a_\nu(y,1/2+ir,k)\) in the
-following identity:
+The seed of \(E(z,s,k)\) equals \(e^{s\ell}e^{i\kappa_k\tau}\).
+The unit \(a(\eps)\) shifts \(\tau\) by \(4\log\eps\) and preserves
+\(dx\), so the characters \(e^{i\kappa_k\tau}\) are exactly those of
+period \(4\log\eps\). The cross-section of the cusp therefore has
+volume \(\frac12\cdot V\cdot4\log\eps=2V\log\eps\).
+For one cusp with cross-section volume \(c_0\), Mellin inversion of
+incomplete Eisenstein series and the functional equation give the
+continuous measure \(dr/(4\pi c_0)\) over the whole line, for each
+unit character. (For \(\operatorname{PSL}_2(\Z)\), \(c_0=1\) gives the
+familiar \(dr/4\pi\).) With \(c_0=2V\log\eps\) we obtain
+\begin{equation}\label{eq:dmu}
+ d\mu(r,k)=\frac{dr}{16\pi\sqrt D\log\eps}.
+\end{equation}
+
+The residual constant function contributes zero at nonzero
+frequencies. Write \(a_\nu(y,r,k)=a_\nu(y,1/2+ir,k)\).
+Then
 \begin{align}
  F_{\nu,\eta}(y,y')={}&
  \sum_j h(r_{1j},r_{2j})a_{j,\nu}(y)\overline{a_{j,\eta}(y')}
@@ -445,34 +768,53 @@ following identity:
  a_\nu(y,r,k)\overline{a_\eta(y',r,k)}\,d\mu(r,k).
  \label{eq:spec}
 \end{align}
-This uses the usual smooth-kernel spectral expansion, or compact
-height testing and spectral limits. The full automorphic kernel
-need not be Hilbert--Schmidt on the noncompact quotient. The
-historical kernel-square integral is a Hilbert--Schmidt norm,
-not a general operator norm or convergence argument.
+This follows from the spectral expansion of the automorphic kernel
+\(K_\Gamma\) by Fourier integration in \(x\) and \(x'\). For smooth
+compactly supported \(p\), the transform \(h\) is rapidly decreasing,
+and the spectral expansion of \(K_\Gamma(z,z')\) converges absolutely
+and uniformly for \(z,z'\) in compact sets. The full kernel need not
+be Hilbert--Schmidt on the noncompact quotient. Only its spectral
+expansion is used.
+
+\begin{remarkyear}{3}
+The pointwise spectral expansion of \(K_\Gamma\) for
+\(\operatorname{PSL}_2(\OO)\) is taken from the spectral theory of
+\(\operatorname{PSL}_2(\R)^n\) \cite{Ef87}. It was not rederived here,
+and the cited source was not consulted for this draft. It is the one
+analytic input to Theorem~\ref{thm:untruncated} that is not proved in
+this paper.
+\end{remarkyear}
 
 \section{The Galois-twisted kernel}\label{sec:twist}
-The nontrivial field automorphism exchanges the two coordinates. We express its effect on the relative kernel without assuming the involution acts diagonally.
+The nontrivial field automorphism exchanges the two coordinates.
+We express its effect on the relative kernel and show that it reduces
+to a change of frequency.
 
-Let \(T(z_1,z_2)=(z_2,z_1)\), and \(Uf=f\circ T\).
-Then \(U^2=1\), \(U\) is unitary, and
+Let \(T(z_1,z_2)=(z_2,z_1)\), and \(Uf=f\circ T\). If \(f\) is
+\(\Gamma\)-invariant, so is \(Uf\), because \(T\gamma=\bar\gamma T\) and
+\(\bar\gamma\in\Gamma\). Moreover \(U^2=1\), \(U\) is unitary, and
+\(U\Delta_1=\Delta_2U\). The twisted operator and its kernel are
 \[
- U\Delta_1=\Delta_2U,\qquad
  A^\tau=AU,\qquad K_\Gamma^\tau(z,z')=K_\Gamma(z,Tz').
 \]
-On a joint eigenfunction of parameters \((r_1,r_2)\),
+On a joint eigenfunction with parameters \((r_1,r_2)\),
 \[
- A^\tau f=h(r_2,r_1)Uf.
+ A^\tau f=h(r_2,r_1)\,Uf.
 \]
-In general \(Uf\ne f\); even on a diagonal eigenspace both
-signs may occur. The discrete twisted expansion is therefore
+In general \(Uf\ne f\), and even on an eigenspace with \(r_1=r_2\) both
+signs \(Uf=\pm f\) may occur. Substituting \(Tz'\) in the spectral
+expansion gives the discrete part
 \[
  \sum_j h(r_{1j},r_{2j})f_j(z)\overline{f_j(Tz')}.
 \]
-The continuous expansion uses \(E(Tz',s,k)=E(z',s,-k)\)
-in the second factor, with \(h(R_+,R_-)\) in the first-factor
-convention. Reindexing can interchange the parameters, but
-cannot remove the involution.
+The continuous part uses \(E(Tz',s,k)=E(z',s,-k)\) in the second factor.
+
+Define the twisted relative coefficient by
+\begin{equation}\label{eq:Ftau}
+ F^\tau_{\nu,\eta}(y,y')=\frac1{V^2}
+ \int_{\mathcal D^2} K^\tau_\Gamma(z,z')
+ \overline{e_\nu(x)}e_\eta(x')\,dx\,dx'.
+\end{equation}
 
 \begin{proposition}\label{prop:twist}
 With the Fourier conventions above,
@@ -481,149 +823,177 @@ With the Fourier conventions above,
 \]
 \end{proposition}
 \begin{proof}
-Change \(x'\) to \(Tx'\) in the defining integral.
-Conjugation preserves the lattice and its torus measure, and
+Change \(x'\) to \(Tx'\) in \eqref{eq:Ftau}.
+Conjugation preserves the lattice \(\OO\) and its torus measure, and
 \(e_\eta(Tx')=e_{\bar\eta}(x')\).
 \end{proof}
-Hence the twisted Kloosterman sum is \(S(\nu,\bar\eta;c)\),
-and its diagonal condition is \(\bar\eta=v^2\nu\).
-For example, if \(\eta=1\) and \(y'_1=y'_2\), then
-the twisted coefficient equals the untwisted coefficient at
-these same heights and frequencies.
-No independent geometric transform is needed for this
-definition of the twisted kernel.
 
-\section{Height integration, convergence, and the local Zagier transform}\label{sec:height}
-We now integrate the fixed-height identity. The main analytic tasks are control of the infinitely many unit associates and identification of the local orbital transform.
+Hence the twisted Kloosterman sum is \(S(\nu,\bar\eta;c)\), and the
+twisted diagonal condition is \(\bar\eta\in\OO^{\times2}\nu\). Every
+identity proved below for \(F_{\nu,\eta}\) gives the corresponding
+twisted identity by replacing \(\eta\) with \(\bar\eta\) and \(y'\) with
+\(Ty'\).
+
+\begin{example}
+In \(\mathbb Q(\sqrt2)\), take \(\nu=\eta=3+\sqrt2\), which is totally
+positive. The untwisted identity has a diagonal term. The twisted one
+does not, because \((3-\sqrt2)/(3+\sqrt2)=(11-6\sqrt2)/7\) is not a unit.
+By contrast, for \(\nu=\eta=2+\sqrt2\) the conjugate
+\(2-\sqrt2=\eps^{-2}(2+\sqrt2)\) lies in the same unit-square orbit, and
+both identities have a diagonal term.
+\end{example}
+
+\section{Height integration and removal of cutoffs}\label{sec:height}
+We now integrate the fixed-height identity over a two-parameter family
+of heights. The main analytic task is to control the infinitely many
+unit associates of each modulus.
 
 \subsection{Bessel weights}
-Matching heights makes each spectral Bessel product a square. Its integral provides the spectral weight.
+Matching the heights to the frequencies makes each spectral Bessel
+product a square. Its integral provides the spectral weight.
 
 For totally positive \(\nu,\eta\), put
-\[
+\begin{equation}\label{eq:heights}
  y_i=2m_i/\nu_i,\qquad y'_i=2m_i/\eta_i,\qquad m_i>0.
-\]
+\end{equation}
 Divide the relative identity by \(\sqrt{y_1y_2y'_1y'_2}\)
 and integrate in \(dm_1\,dm_2\), initially over
-\(m_i\in[\delta,M]\), \(0<\delta<M<\infty\).
-For real \(r\), or imaginary \(r\) with \(|\Im r|<1/2\),
-\[
+\(m_i\in[\delta,M]\) with \(0<\delta<M<\infty\).
+Each cusp-form term then contains \(K_{ir_i}(2\pi m_i)^2\) in each
+coordinate. For real \(r\), or imaginary \(r\) with \(|\Im r|<1/2\),
+\begin{equation}\label{eq:W}
  W(r)=\int_0^\infty K_{ir}(2\pi m)^2\,dm
      =\frac{\pi}{8\cosh(\pi r)}.
-\]
-More generally the Mellin product identity (see \cite{NIST26}) gives
-\[
- \int_0^\infty K_a(x)K_b(x)\,dx
- =\frac14\prod_{\sigma,\tau\in\{1,-1\}}
- \Gamma\left(\frac{1+\sigma a+\tau b}{2}\right),
- \qquad |\Re a|+|\Re b|<1 .
-\]
-Scaling the argument by \(2\pi\) introduces \(1/(2\pi)\).
-The mixed-order integral is not the weight for the twisted
-kernel when the height coordinates are correctly paired.
-Proposition~\ref{prop:twist} requires
-\(y'_2=2m_1/\bar\eta,\ y'_1=2m_2/\eta\).
-The two Bessel factors in each coordinate then have the
-same order. The continuous weight in both cases is
-\(W(R_+)W(R_-)\), not a square of one of them.
+\end{equation}
+This follows from \(\int_0^\infty K_{ir}(x)^2\,dx=\pi^2/(4\cosh\pi r)\)
+\cite{NIST26} and the scaling \(x=2\pi m\). The Eisenstein terms give
+\(W(R_+)W(R_-)\).
+
+For the twisted coefficient, Proposition~\ref{prop:twist} replaces
+\(y'\) by \(Ty'\) and \(\eta\) by \(\bar\eta\). The matching heights are
+then \(y'_2=2m_1/\bar\eta\) and \(y'_1=2m_2/\eta\). The two Bessel
+factors in each coordinate again have the same order, and the weights
+are the same.
 
 \subsection{Orbital weight and diagonal}
-The same height restriction determines the arithmetic weight. A positive dilation exposes the local Zagier integral.
+The same height restriction determines the arithmetic weight. A
+positive dilation exposes the local Zagier integral.
 
-For \(c\ne0\), set \(X_i=2\pi\sqrt{\nu_i\eta_i}/|c_i|\).
-Substitute
+For \(c\ne0\), set
+\begin{equation}\label{eq:Xi}
+ X_i=\frac{2\pi\sqrt{\nu_i\eta_i}}{|c_i|}.
+\end{equation}
+In \(I_{\nu,\eta;c}\) substitute
 \[
- x_i=|c_i|^{-1}\sqrt{\eta_i/\nu_i}\,u_i,\qquad
- x'_i=|c_i|^{-1}\sqrt{\nu_i/\eta_i}\,v_i.
+ x_i=|c_i|^{-1}\sqrt{\eta_i/\nu_i}\,\xi_i,\qquad
+ x'_i=|c_i|^{-1}\sqrt{\nu_i/\eta_i}\,\xi'_i .
 \]
-The horizontal Jacobian is \(|\Nm(c)|^{-2}\).
-Positive dilation gives the transformed kernel
-\(k(u+it,-1/(v+it))\), with componentwise inversion and
-\(t_i=2|c_i|m_i/\sqrt{\nu_i\eta_i}\).
-For the moment as a truncated integral, define
+The horizontal Jacobian is \(|\Nm(c)|^{-2}\). The point-pair invariant
+is unchanged by a common positive dilation, so the kernel becomes
+\(k(\xi+it,-1/(\xi'+it))\), with componentwise inversion and rescaled
+heights
 \[
- \mathcal Z_p(X_1,X_2)=
- \int_{(0,\infty)^2}\int_{\R^2}\int_{\R^2}
- k(u+it,-1/(v+it))
- e^{-\frac i2\sum_i X_i(u_i-v_i)}
- \,du\,dv\,\frac{dt_1dt_2}{t_1t_2}.
+ t_i=\frac{2|c_i|m_i}{\sqrt{\nu_i\eta_i}} .
 \]
-The contribution of each modulus after height integration is
+The phase becomes \(\exp(-\frac i2\sum_iX_i(\xi_i-\xi'_i))\), and
+\(dm_i/\sqrt{y_iy'_i}=\frac12\sqrt{\nu_i\eta_i}\,dt_i/t_i\).
+For height intervals \(I_1,I_2\subset(0,\infty)\) define
+\begin{equation}\label{eq:Zcal}
+ \mathcal Z_{p,I_1,I_2}(X_1,X_2)=
+ \int_{I_1\times I_2}\int_{\R^2}\int_{\R^2}
+ k(\xi+it,-1/(\xi'+it))\,
+ e^{-\frac i2\sum_i X_i(\xi_i-\xi'_i)}
+ \,d\xi\,d\xi'\,\frac{dt_1\,dt_2}{t_1t_2},
+\end{equation}
+and let \(\mathcal Z_p\) denote the same integral over
+\((0,\infty)^2\). The contribution of each modulus after height
+integration is
 \[
  \frac{\sqrt{\Nm(\nu)\Nm(\eta)}}{4V^2|\Nm(c)|^2}
- S(\nu,\eta;c)\mathcal Z_p(X_1,X_2).
+ S(\nu,\eta;c)\,\mathcal Z_{p,I_1,I_2}(X_1,X_2),
 \]
-Finite height cutoffs correspond to the scaled \(t_i\) endpoints.
-The convergence and precise Bessel-transform identification are
-proved below.
+where \(I_i\) is the image of \([\delta,M]\) under \(m_i\mapsto t_i\).
+These intervals depend on \(c\). Lemma~\ref{lem:local-decay} below
+shows that the untruncated integral \(\mathcal Z_p\) converges.
 
-If \(\eta=v^2\nu\), then \(v^2y'=y\). Substitute \(t_i=y_i u_i\)
-in \(B_\nu\). Since \(\sqrt{y_1y_2y'_1y'_2}=y_1y_2\), the
-diagonal integral is \(1/V\) times the integral over the positive
-Fourier quadrant of the Fourier transform of \(p(u_1^2,u_2^2)\).
-The latter is even in each coordinate. Fourier inversion gives
-\[
+If \(\eta=v^2\nu\), then \(v^2y'=y\). Substitute
+\(\xi_i=y_i\sigma_i\) in \(B_\nu(y,y)\). Since
+\(\sqrt{y_1y_2y'_1y'_2}=y_1y_2\), the diagonal integrand becomes
+\(1/V\) times the Fourier transform of \(P(\sigma)=p(\sigma_1^2,\sigma_2^2)\)
+at \(m\). Its integral over the positive quadrant is a quarter of the
+integral over \(\R^2\), because \(P\) is even in each coordinate.
+Fourier inversion gives the diagonal term
+\begin{equation}\label{eq:diag}
  \frac{p(0,0)}{4V}\mathbf1_{\eta\in\OO^{\times2}\nu}.
-\]
-For nonzero \(\nu\) there is at most one unit class in this sum.
+\end{equation}
 
-\subsection{Geometry and absolute convergence of the local integral}
-We first study a single real place. A change of variables exposes the support and yields an estimate uniform in the height cutoff.
+\subsection{Geometry and absolute convergence of the local integral}\label{sec:local}
+We first study a single real place. A change of variables exposes the
+support and yields an estimate uniform in the height cutoff.
 
-\label{sec:local}
-Let \(p\in C_c^\infty([0,\infty))\) denote a one-variable
-profile. For a height interval \(I\subset(0,\infty)\) define
+Let \(p\in C_c^\infty([0,\infty))\) be a one-variable profile.
+For a height interval \(I\subset(0,\infty)\) define
 \[
  Z_{p,I}(X)=\int_I\int_{\R^2}
- p\left(u\left(x+it,-\frac1{y+it}\right)\right)
- e^{-iX(x-y)/2}\,dx\,dy\,\frac{dt}{t}.
+ p\left(u\left(\xi+it,-\frac1{\xi'+it}\right)\right)
+ e^{-iX(\xi-\xi')/2}\,d\xi\,d\xi'\,\frac{dt}{t},
 \]
-Write \(Z_p\) for the integral over all positive heights.
-Put \(a=x+y\), \(b=x-y\), and \(A=1+(a^2-b^2)/4\).
-The point-pair invariant and Jacobian give
+and write \(Z_p\) for the integral over all positive heights.
+The invariant is
+\[
+ u\left(\xi+it,-\frac1{\xi'+it}\right)=\frac{|(\xi+it)(\xi'+it)+1|^2}{t^2}.
+\]
+Put \(a=\xi+\xi'\), \(b=\xi-\xi'\), and \(\Lambda=1+(a^2-b^2)/4\).
+Since \((\xi+it)(\xi'+it)+1=\Lambda-t^2+ita\), the invariant equals
+\(a^2+(\Lambda-t^2)^2/t^2\). The Jacobian of \((\xi,\xi')\mapsto(a,b)\)
+is \(1/2\), so
 \begin{equation}\label{eq:local-ab}
  Z_{p,I}(X)=\frac12\int_I\int_{\R^2}
- p\left(a^2+\frac{(A-t^2)^2}{t^2}\right)
+ p\left(a^2+\frac{(\Lambda-t^2)^2}{t^2}\right)
  e^{-iXb/2}\,da\,db\,\frac{dt}{t}.
 \end{equation}
-Indeed, the invariant is \(|(x+it)(y+it)+1|^2/t^2\).
 
 \begin{lemma}[Support and uniform decay]\label{lem:local-decay}
-If \(p\) is smooth and supported in \([0,R]\), the local integral
-is absolutely convergent at each fixed \(X\), and, uniformly
-over all height intervals \(I\),
+Let \(p\) be smooth and supported in \([0,R]\). Then \(Z_{p,I}(X)\)
+converges absolutely for each \(X\), and, uniformly over all height
+intervals \(I\),
 \[
  |Z_{p,I}(X)|\ll_p (1+|X|)^{-1}.
 \]
 \end{lemma}
 \begin{proof}
 On the support, \(|a|\le\sqrt R\) and
-\(|A-t^2|\le\sqrt R\,t\). Since \(A\le1+R/4\),
-the positive variable \(t\) is bounded above by a constant
-depending on \(R\). The relation defining \(A\) also bounds \(b\).
-For sufficiently small \(t\),
+\(|\Lambda-t^2|\le\sqrt R\,t\). Since \(\Lambda\le1+R/4\),
+the height \(t\) is bounded above by a constant
+depending on \(R\). Since \(\Lambda\ge t^2-\sqrt Rt\ge-R/4\), the
+variable \(b\) is bounded as well. For small \(t\),
 \[
- b^2=4+a^2+O_R(t).
+ b^2=4+a^2-4\Lambda=4+a^2+O_R(t).
 \]
-Thus for each \(a\) the allowed \(b\)-set has length \(O_R(t)\):
-it lies near the two roots \(\pm\sqrt{4+a^2}\), uniformly away
-from zero. This proves integrability against \(dt/t\) at zero.
+Thus for each \(a\) the allowed \(b\)-set lies within \(O_R(t)\) of the
+two roots \(\pm\sqrt{4+a^2}\), which stay away from zero. It has length
+\(O_R(t)\). This proves integrability against \(dt/t\) at zero.
+Figure~\ref{fig:local-support} shows this support.
 
 For \(|X|\ge2\), the part with \(t\le |X|^{-1}\) is
-\(O_p(|X|^{-1})\). In the remaining part integrate by parts
-twice in \(b\) (there are no horizontal boundary terms).
-On the support of any derivative of the profile, the first and
-second derivatives of its argument are \(O_R(t^{-1})\) and
-\(O_R(t^{-2})\), respectively, for \(0<t\le1\).
-The second derivative of the composed profile is therefore
-\(O_p(t^{-2})\). Its integral over \(a,b\) is \(O_p(t^{-1})\)
-at small \(t\). We obtain the bound
+\(O_p(|X|^{-1})\) by the same support bound. On the remaining part,
+integrate by parts twice in \(b\). There are no boundary terms,
+because the integrand has compact support in \(b\). Write
+\(F=a^2+(\Lambda-t^2)^2/t^2\). Then
+\[
+ \partial_bF=-\frac{b(\Lambda-t^2)}{t^2},\qquad
+ \partial_b^2F=-\frac{\Lambda-t^2}{t^2}+\frac{b^2}{2t^2}.
+\]
+On the support of any derivative of \(p\), these are
+\(O_R(t^{-1})\) and \(O_R(t^{-2})\) for \(0<t\le1\). The second
+derivative of \(p\circ F\) is therefore \(O_p(t^{-2})\), and its
+integral over \((a,b)\) is \(O_p(t^{-1})\) at small \(t\). We obtain
 \[
  \frac{C_p}{|X|^2}\left(1+\int_{|X|^{-1}}^1\frac{dt}{t^2}\right)
  \ll_p |X|^{-1}.
 \]
-The estimates also apply when the height variable is restricted
-to any interval. For bounded \(X\) use the absolute integral.
+Every step holds with the height restricted to any interval. For
+bounded \(X\) use the absolute integral.
 \end{proof}
 
 \begin{figure}[htbp]
@@ -649,181 +1019,208 @@ two strips of horizontal width \(O(t)\) near
 \label{fig:local-support}
 \end{figure}
 
-For a two-variable smooth compactly supported profile, the
-same argument gives the uniform bound
+For a two-variable profile the same argument gives a product bound.
+
+\begin{lemma}\label{lem:product-decay}
+Let \(p\) be a smooth bi-radial profile supported in \([0,R]^2\).
+Uniformly over all pairs of height intervals,
 \begin{equation}\label{eq:product-decay}
  |\mathcal Z_{p,I_1,I_2}(X_1,X_2)|
  \ll_p \prod_{i=1}^2(1+|X_i|)^{-1}.
 \end{equation}
-Here the cutoff intervals need not be the same. To see this
-without assuming separability, use \eqref{eq:local-ab} in each
-coordinate, split independently at \(t_i=|X_i|^{-1}\) for
-large \(|X_i|\), and apply two integrations by parts in each
-large-height coordinate. The mixed derivatives are bounded by
-the corresponding product of \(O(t_i^{-2})\) factors, using
-the finitely many partial derivatives of \(p\) up to order
-four. The horizontal support bound is the product of the two
-one-place bounds. In particular the untruncated orbital
-integral exists absolutely for every fixed pair of arguments.
+In particular \(\mathcal Z_p(X_1,X_2)\) converges absolutely.
+\end{lemma}
+\begin{proof}
+Use \eqref{eq:local-ab} in each coordinate, with variables
+\(a_i,b_i,t_i\) and \(F_i=a_i^2+(\Lambda_i-t_i^2)^2/t_i^2\). The support
+analysis of Lemma~\ref{lem:local-decay} applies in each coordinate
+separately. For fixed \((t_1,t_2)\), the support in
+\((a_1,b_1,a_2,b_2)\) has measure \(O_R(t_1t_2)\) for small \(t_i\), and
+the heights are bounded.
 
-\subsection{Summation over all associates and removal of cutoffs}
-The uniform local estimate controls both tails of the unit orbit. We then sum over principal ideals using a Weil-type bound.
+Split each height range at \(t_i=|X_i|^{-1}\) when \(|X_i|\ge2\), and do
+not split when \(|X_i|<2\). This gives at most four regions. In
+coordinate \(i\), call the region \emph{short} if \(t_i\le|X_i|^{-1}\)
+or \(|X_i|<2\), and \emph{long} otherwise. In each long coordinate,
+integrate by parts twice in \(b_i\). Every mixed derivative
+\(\partial_{b_1}^{j_1}\partial_{b_2}^{j_2}\) of \(p(F_1,F_2)\), with
+\(j_i\le2\), is a sum of terms involving partial derivatives of \(p\) up
+to order four. By the one-place bounds on \(\partial_{b_i}F_i\) and
+\(\partial_{b_i}^2F_i\), such a derivative is
+\(O_p(t_1^{-j_1}t_2^{-j_2})\) on the support. Integrating over
+\((a_1,b_1,a_2,b_2)\) and then over the heights against
+\(dt_1\,dt_2/(t_1t_2)\), each short coordinate contributes
+\(O((1+|X_i|)^{-1})\) and each long coordinate contributes
+\(O(|X_i|^{-2}\int_{|X_i|^{-1}}^{1}t_i^{-2}dt_i)=O(|X_i|^{-1})\).
+Heights \(t_i>1\) contribute only \(O(|X_i|^{-2})\). The
+estimates do not depend on the intervals \(I_1,I_2\).
+\end{proof}
+
+\subsection{Summation over all associates}
+The uniform local estimate controls both tails of each unit orbit.
+We then sum over principal ideals using the Weil-type bound.
 
 \begin{lemma}[Unit-orbit bound]\label{lem:unit-sum}
-For \(A,B>0\), and \(\eps>1\),
+For \(A,B>0\) and \(\eps>1\),
 \[
  \sum_{m\in\Z}
  \frac1{(1+A\eps^{-m})(1+B\eps^m)}
- \ll_\eps 1+\max(0,\log(1/(AB))).
+ \ll_\eps 1+\max\bigl(0,\log(1/(AB))\bigr).
 \]
 \end{lemma}
 \begin{proof}
-The range on which both \(A\eps^{-m}\le1\) and
-\(B\eps^m\le1\) has length at most
-\(\max(0,\log(1/(AB)))/\log\eps+1\) in integer points.
-If \(AB>1\), this range is empty. For a bound valid in
-both cases, split the integers at
-\(m_0=\lfloor\log A/\log\eps\rfloor\) and
-\(m_1=\lceil-\log B/\log\eps\rceil\).
-Outside the interval between the two thresholds at which
-the respective arguments become \(1\), the terms are
-bounded by geometric series. When \(AB>1\), throughout
-the intervening range both arguments exceed \(1\);
-each term is at most \(1/(AB)\). Its contribution is
-\(O_\eps((1+\log(AB))/(AB))=O_\eps(1)\).
+Put \(m_A=\log A/\log\eps\) and \(m_B=-\log B/\log\eps\). Then
+\[
+ \frac1{1+A\eps^{-m}}\le\min(1,\eps^{m-m_A}),\qquad
+ \frac1{1+B\eps^m}\le\min(1,\eps^{m_B-m}).
+\]
+Suppose first that \(m_A\le m_B\), which means \(AB\le1\). The terms
+with \(m_A\le m\le m_B\) are at most \(1\), and there are at most
+\(m_B-m_A+1=\log(1/(AB))/\log\eps+1\) of them. The terms with
+\(m<m_A\) or \(m>m_B\) are bounded by geometric series with ratio
+\(\eps^{-1}\), so they contribute \(O_\eps(1)\).
+
+Suppose next that \(m_A>m_B\), which means \(AB>1\). For
+\(m_B\le m\le m_A\) the product of the two bounds is
+\(\eps^{m_B-m_A}=1/(AB)\), and there are at most \(m_A-m_B+1\) such
+terms. Their total is \(O_\eps((1+\log(AB))/(AB))=O_\eps(1)\). The
+remaining terms are again geometric tails.
 \end{proof}
 
-For fixed nonzero frequencies, write
-\(c=\eps^m c_0\) modulo sign for one chosen generator
-\(c_0\) of each nonzero ideal \(\mathfrak c\).
-Since \(|\bar\eps|=\eps^{-1}\), the arguments in
-Section~\ref{sec:height} satisfy
+For fixed nonzero frequencies, choose one generator \(c_0\) of each
+nonzero ideal \(\mathfrak c\), and write \(c=\eps^mc_0\) modulo sign.
+Since \(|\bar\eps|=\eps^{-1}\), the arguments \eqref{eq:Xi} satisfy
 \[
  X_1=A\eps^{-m},\qquad X_2=B\eps^m,\qquad
  AB=\frac{4\pi^2\sqrt{\Nm(\nu)\Nm(\eta)}}{\Nm(\mathfrak c)}
 \]
-for totally positive \(\nu,\eta\).
-The cutoffs in \(t_i\) depend on \(c\), which is why
-uniformity in \eqref{eq:product-decay} is essential.
-The standard number-field Weil-type bound (see \cite{BMP01})
-gives, for any \(\theta>0\),
-\[
- |S(\nu,\eta;c)|\ll_{K,\nu,\eta,\theta}|\Nm(c)|^{1/2+\theta}.
-\]
-Here the additive character is the trace-dual character;
-in the historical frequency convention its integral frequency
-is obtained by multiplying \(\nu/2\) by a generator of
-the different, and likewise for \(\eta/2\). The common-divisor
-factor in the Weil bound is bounded in terms of these fixed
-nonzero frequencies, including as \(c\) varies through associates.
-This uses the usual prime-power estimate and multiplicativity
-of Kloosterman sums, not a claim of unit invariance of
-\(S(\nu,\eta;c)\).
+for totally positive \(\nu,\eta\). The cutoffs in \(t_i\) depend on
+\(c\), which is why the uniformity in \eqref{eq:product-decay} is
+essential.
 
-Combining the two lemmas, the absolute sum of geometric
-orbital terms is bounded uniformly in the height cutoffs by
+\begin{proposition}\label{prop:geom-conv}
+For totally positive \(\nu,\eta\in L\), the series
+\[
+ \sum_{c\in(\OO\setminus\{0\})/\{\pm1\}}
+ \frac{|S(\nu,\eta;c)|}{|\Nm(c)|^2}
+ \sup_{I_1,I_2}|\mathcal Z_{p,I_1,I_2}(X_1,X_2)|
+\]
+converges. Hence the geometric side of the height-integrated identity
+converges absolutely, uniformly in the height cutoffs.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:product-decay}, Lemma~\ref{lem:unit-sum}, and the
+Weil-type bound \eqref{eq:weil}, which is uniform over associates,
+the series is at most
 \[
  C_{K,p,\nu,\eta,\theta}\sum_{\mathfrak c\ne0}
  \frac{1+\log(2+\Nm(\mathfrak c))}
- {\Nm(\mathfrak c)^{3/2-\theta}}<\infty
+ {\Nm(\mathfrak c)^{3/2-\theta}}
  \qquad (0<\theta<1/2).
 \]
-The last inequality follows from the absolute convergence
-of the Dedekind zeta series in \(\Re s>1\).
-Dominated convergence therefore removes the geometric height
-cutoffs. The diagonal term also converges absolutely, since it
-is the integral of the Fourier transform of a smooth compactly
-supported function on \(\R^2\).
+This converges because the Dedekind zeta series converges absolutely
+for \(\Re s>1\).
+\end{proof}
 
-\subsection{The integrated relative identity}
-Positivity controls the spectral side after the geometric series has been shown to converge. The resulting theorem has a specified test class.
+\begin{example}
+In \(\mathbb Q(\sqrt2)\) take \(\nu=\eta=1\) and \(\mathfrak c=(3)\).
+Then \(A=B=2\pi/3\) and \(AB=4\pi^2/9>1\). The associates
+\(c=3\eps^m\) have arguments \(X_1=(2\pi/3)\eps^{-m}\) and
+\(X_2=(2\pi/3)\eps^m\). For \(|m|\) large one argument is large and the
+other is small, and the product bound \eqref{eq:product-decay} decays
+like \(\eps^{-|m|}\). The orbit sum is therefore \(O(1)\), as in the
+second case of Lemma~\ref{lem:unit-sum}.
+\end{example}
 
-\label{sec:untruncated}
+\subsection{The integrated relative identity}\label{sec:untruncated}
+Positivity controls the spectral side once the geometric series is
+known to converge. The resulting theorem has a specified test class.
+
 \begin{theorem}\label{thm:untruncated}
 Let \(p\) be a smooth compactly supported bi-radial profile
 whose Selberg transform \(h\) is nonnegative on the unitary
 joint spectrum. Let \(\nu,\eta\in L\) be totally positive.
-Then the untruncated identity is
+Then
 \begin{align}
  &\sum_j h(r_{1j},r_{2j})\rho_j(\nu)\overline{\rho_j(\eta)}
  W(r_{1j})W(r_{2j})\notag\\
  &+\sum_k\int_\R h(R_+,R_-)
  b_\nu(1/2+ir,k)\overline{b_\eta(1/2+ir,k)}
  W(R_+)W(R_-)\,d\mu(r,k)\notag\\
- &=\frac{p(0,0)}{4V}\mathbf1_{\eta\in\OO^{\times2}\nu}\notag\\
- &\quad+\frac{\sqrt{\Nm(\nu)\Nm(\eta)}}{4V^2}
+ &=\frac{p(0,0)}{4V}\mathbf1_{\eta\in\OO^{\times2}\nu}
+ +\frac{\sqrt{\Nm(\nu)\Nm(\eta)}}{4V^2}
  \sum_{c\in(\OO\setminus\{0\})/\{\pm1\}}
  \frac{S(\nu,\eta;c)}{|\Nm(c)|^2}\mathcal Z_p(X_1,X_2).
  \label{eq:untruncated}
 \end{align}
-The spectral and geometric series are absolutely convergent.
+The spectral and geometric series converge absolutely.
 The same conclusion holds for finite complex linear combinations
-of profiles with nonnegative Selberg transforms.
-For the twisted identity replace \(\eta\) by \(\bar\eta\)
-and use the cross-height restriction of
-Proposition~\ref{prop:twist}.
+of such profiles. The twisted identity is \eqref{eq:untruncated} with
+\(\eta\) replaced by \(\bar\eta\). Its spectral side contains
+\(\rho_j(\nu)\overline{\rho_j(\bar\eta)}\) and
+\(b_\nu\overline{b_{\bar\eta}}\), its diagonal condition is
+\(\bar\eta\in\OO^{\times2}\nu\), and its Kloosterman sums are
+\(S(\nu,\bar\eta;c)\).
 \end{theorem}
 \begin{proof}
-First use the finite-height relative identity with
-\(\eta=\nu\) and intervals \([1/M,M]\), \(M>1\), in
-both \(m_i\). The Bessel functions are real for real or
-purely imaginary spectral parameters, and the diagonal
-spectral integrands are nonnegative. The truncated weights
+First take \(\eta=\nu\) and integrate the fixed-height identity over
+\(m_i\in[1/M,M]\), \(M>1\). Then \(y=y'\), and the spectral integrands
+\(h\,|a_{j,\nu}(y)|^2\) and \(h\,|a_\nu(y,r,k)|^2\) are nonnegative,
+since the Bessel functions are real. Tonelli's theorem allows termwise
+integration. The truncated weights
 \[
  W_M(r)=\int_{1/M}^M K_{ir}(2\pi m)^2\,dm
 \]
-increase to \(W(r)\). The preceding uniform geometric
-bound and the bounded diagonal term imply that the diagonal
-spectral integrals have a finite limit by monotone convergence.
-No independent estimate of individual Fourier coefficients is
-needed. Parameters with a zero archimedean eigenvalue do not
-occur in the cuspidal spectrum: a zero eigenvalue forces
-independence of that coordinate by the nonnegative Laplace
-quadratic form, and then invariance under the dense projection
-of \(\Gamma\) to the other factor forces constancy.
-The density follows from the density of the real embedding
-of \(\Z+\sqrt D\Z\) and the upper and lower unipotents.
-The residual constant has already disappeared at nonzero
-frequencies. Thus the finite formula for \(W\) applies.
+increase to \(W(r)\) as \(M\to\infty\). By Lemma~\ref{lem:no-zero}, every
+cuspidal parameter is real or has \(|\Im r|<1/2\), so \eqref{eq:W}
+applies. The continuous parameters \(R_\pm\) are real. On the geometric
+side, Proposition~\ref{prop:geom-conv} and dominated convergence give
+a finite limit, and the diagonal term converges to \eqref{eq:diag}.
+Monotone convergence then shows that the diagonal spectral sum with
+weights \(W\) is finite and equals the geometric limit.
 
-Next use Cauchy--Schwarz for the combined discrete and
-continuous spectral measure, with nonnegative weight
-\(hW(r_1)W(r_2)\), and the diagonal estimates at \(\nu\)
-and \(\eta\). This proves absolute convergence off the
-diagonal. The same majorant dominates all truncated integrands,
-since \(0\le W_M\le W\). Dominated convergence and the
-geometric limit prove \eqref{eq:untruncated}. Linearity
-proves the assertion for finite linear combinations.
-Conjugation gives the twisted statement.
+Next let \(\nu\ne\eta\). Apply the Cauchy--Schwarz inequality to the
+combined discrete and continuous spectral measure, with nonnegative
+weight \(hW(r_1)W(r_2)\), using the diagonal identities at \(\nu\) and
+at \(\eta\). This proves absolute convergence of the spectral side. The
+same majorant dominates all truncated spectral integrands, since
+\(0\le W_M\le W\). Dominated convergence on both sides proves
+\eqref{eq:untruncated}. Linearity gives the statement for finite
+linear combinations, and Proposition~\ref{prop:twist} gives the twisted
+statement.
 \end{proof}
 
-\begin{remark}[Positive test class]
+\begin{remark}[Positive test class]\label{rem:positive}
 A useful class is given by convolution squares \(q*q^*\)
-of smooth compactly supported bi-invariant kernels on the
+of smooth compactly supported bi-invariant kernels \(q\) on the
 product of the two real groups, with Haar measure normalized
 to give the stated invariant integral operator on \(\HH^2\).
 The involution \(q^*(g)=\overline{q(g^{-1})}\) makes the
 Selberg multiplier \(|h_q|^2\) on the unitary spectrum.
-Polarization treats convolution products. We do not here
+Polarization treats convolution products. We do not
 assert that every admissible noncompact test is a finite
 linear combination of such squares. Extension to the full
 test class used in later sum formulas is a distinct analytic
 question.
 \end{remark}
 
-\subsection{Exact reduction to a single Bessel integral}
-The change of variables in the local integral also gives an exact reduction to a one-dimensional integral.
+\section{The local Zagier transform}\label{sec:local-transform}
+This section computes the local orbital integral \(Z_p\) exactly and
+identifies it with the classical spherical Kuznetsov transform. It
+then assembles the two places and proves Theorem~\ref{thm:main}.
 
-\label{sec:jzero}
-The local geometric calculation admits a further simplification.
+\subsection{Exact reduction to a single Bessel integral}\label{sec:jzero}
+The change of variables in the local integral also gives an exact
+reduction to a one-dimensional integral.
+
 Define
 \[
  G_p(b)=\frac12\int_{\R}\int_0^\infty
- p\left(a^2+\frac{(A-t^2)^2}{t^2}\right)\frac{dt}{t}\,da.
+ p\left(a^2+\frac{(\Lambda-t^2)^2}{t^2}\right)\frac{dt}{t}\,da .
 \]
-By Lemma~\ref{lem:local-decay}, this defines an integrable
-function of compact support, up to its values on null sets,
-and \(Z_p(X)=\int_\R G_p(b)e^{-iXb/2}\,db\).
+By Lemma~\ref{lem:local-decay}, \(G_p\) is an integrable function of
+compact support (up to its values on a null set), and
+\(Z_p(X)=\int_\R G_p(b)e^{-iXb/2}\,db\).
 
 \begin{lemma}[Local Zagier transform]\label{lem:local-exact}
 For \(p\in C_c^\infty([0,\infty))\),
@@ -839,61 +1236,73 @@ The first identity holds almost everywhere, and the second
 holds for every real \(X\).
 \end{lemma}
 \begin{proof}
-Set \(s=A/t-t\). If \(A>0\), this is a bijection from
-positive heights to \(\R\), with
+Set \(s=\Lambda/t-t\). If \(\Lambda>0\), this is a bijection from
+positive heights to \(\R\). Since
+\((\Lambda/t+t)^2=s^2+4\Lambda\), it satisfies
 \[
- \left|\frac{dt}{t}\right|=\frac{|ds|}{\sqrt{s^2+4A}}.
+ \left|\frac{dt}{t}\right|=\frac{|ds|}{\sqrt{s^2+4\Lambda}}.
 \]
-If \(A<0\), there are two branches on
-\(s\le-2\sqrt{-A}\); summing them doubles the measure.
-Since the integrand is even in \(s\), the doubled negative
-branch is equivalent to integrating over both signs satisfying
-\(s^2+4A>0\). The set \(A=0\) may be discarded in the
-\(a,b\)-integration. In both cases the denominator is
-\(\sqrt{a^2+s^2+4-b^2}\). Polar coordinates
-in \((a,s)\), followed by \(u=a^2+s^2\), give
-\eqref{eq:G-Abel}. For \(X\in\R\), exchange the \(b,u\)
-integrals, justified since the integral of the absolute
-arcsine kernel over \(|b|<\sqrt{u+4}\) is \(\pi\).
-The elementary identity
+If \(\Lambda<0\), there are two branches on
+\(s\le-2\sqrt{-\Lambda}\), and summing them doubles the measure.
+Since the integrand is even in \(s\), the doubled branch is equivalent
+to integrating over both signs of \(s\) with \(s^2+4\Lambda>0\). The set
+\(\Lambda=0\) has measure zero in the \((a,b)\)-integration. In both
+cases \(s^2+4\Lambda=a^2+s^2+4-b^2\). Polar coordinates in \((a,s)\),
+followed by \(u=a^2+s^2\), give \eqref{eq:G-Abel}.
+
+For \(X\in\R\), exchange the \(b\)- and \(u\)-integrals. This is
+justified because, with \(\varrho=\sqrt{u+4}\), the integral of
+\((\varrho^2-b^2)^{-1/2}\) over \(|b|<\varrho\) is \(\pi\). The identity
 \[
- \int_{-L}^{L}\frac{e^{-iXb/2}}{\sqrt{L^2-b^2}}\,db
- =\pi J_0(XL/2)
+ \int_{-\varrho}^{\varrho}\frac{e^{-iXb/2}}{\sqrt{\varrho^2-b^2}}\,db
+ =\pi J_0(X\varrho/2)
 \]
 gives \eqref{eq:Jzero}.
 \end{proof}
 
-For the two-variable profile the identical argument gives
-\[
+For a two-variable profile the identical argument gives
+\begin{equation}\label{eq:Jzero2}
  \mathcal Z_p(X_1,X_2)=\frac{\pi^4}{4}
  \int_0^\infty\int_0^\infty p(u_1,u_2)
  \prod_{i=1}^2 J_0\left(\frac{X_i}{2}\sqrt{u_i+4}\right)
- \,du_1du_2.
-\]
+ \,du_1\,du_2.
+\end{equation}
 In particular, if \(p=p_1\otimes p_2\), then
 \(\mathcal Z_p=Z_{p_1}\otimes Z_{p_2}\).
-This identity avoids the original oscillatory height
-integral altogether. At \(X=0\) it gives the useful
-normalization check
-\(Z_p(0)=\frac{\pi^2}{2}\int_0^\infty p(u)\,du\).
+At \(X=0\), \eqref{eq:Jzero} gives the normalization check
+\[
+ Z_p(0)=\frac{\pi^2}{2}\int_0^\infty p(u)\,du.
+\]
 
-\subsection{Identification with the spherical Kuznetsov transform}
-We compare the geometric formula with the spectral Bessel transform by Abel inversion and a regularized Fourier argument.
+\begin{remark}\label{rem:three-halves}
+Formula \eqref{eq:Jzero} gives the true size of the local transform,
+\(Z_p(X)=O_p(|X|^{-3/2})\) as \(|X|\to\infty\). Indeed, put
+\(s=\sqrt{u+4}\). Then
+\(Z_p(X)=\pi^2\int_2^\infty p(s^2-4)\,sJ_0(Xs/2)\,ds\), and
+\(sJ_0(Xs/2)=(2/X)\frac{d}{ds}\bigl(sJ_1(Xs/2)\bigr)\). One integration
+by parts gives the boundary term \(-(4\pi^2/X)p(0)J_1(X)\) and an
+integral of \(s^2p'(s^2-4)J_1(Xs/2)\) times \(4\pi^2/X\). Both are
+\(O(|X|^{-3/2})\) because \(J_1(x)=O(x^{-1/2})\). The boundary term shows
+that the exponent \(3/2\) is sharp when \(p(0)\ne0\).
+Lemma~\ref{lem:local-decay} is still needed, because it is uniform in
+the height cutoffs.
+\end{remark}
 
-\label{sec:classical-bessel}
-We now derive the spectral description of the same local
-transform, including its constant. In one variable use the
-Abel transform \(Q(w)\) and Selberg transform \(h_p\) from
-Section~\ref{sec:classical}. Define
+\subsection{Identification with the spherical Kuznetsov transform}\label{sec:classical-bessel}
+We compare the geometric formula with the spectral Bessel transform
+by Abel inversion and a regularized Fourier argument.
+
+In one variable use the Abel transform \(Q\) and Selberg transform
+\(h_p\) of Section~\ref{sec:selberg}. Put
 \[
  g(v)=Q(2\cosh v-2)=\frac1{2\pi}\int_\R h_p(r)e^{-irv}\,dr.
 \]
-For a smooth compactly supported \(p\), \(g\) is even,
-smooth, compactly supported and \(h_p\) is rapidly
-decreasing on the real axis.
+For smooth compactly supported \(p\), the function \(g\) is even,
+smooth and compactly supported, and \(h_p\) is rapidly decreasing on
+the real axis.
 
 \begin{lemma}[Two regions]\label{lem:G-spectral}
-With \(b\ge0\) (the transform is even in \(b\)),
+Let \(b\ge0\). Since \(G_p\) is even, this covers all \(b\). Then
 \[
  G_p(b)=\frac14\int_\R h_p(r)
  \begin{cases}
@@ -906,8 +1315,8 @@ With \(b\ge0\) (the transform is even in \(b\)),
 \]
 \end{lemma}
 \begin{proof}
-For \(b\ge2\), \eqref{eq:G-Abel} is
-\(\frac\pi2 Q(b^2-4)=\frac\pi2 g(\alpha)\), giving the
+For \(b\ge2\), \eqref{eq:G-Abel} says
+\(G_p(b)=\frac\pi2 Q(b^2-4)=\frac\pi2 g(\alpha)\), which gives the
 second branch. For \(b<2\), put \(d=4-b^2>0\).
 Abel inversion and Fubini give
 \[
@@ -916,14 +1325,13 @@ Abel inversion and Fubini give
  \left(\int_0^w\frac{du}{\sqrt{w-u}\sqrt{u+d}}\right)dw.
 \]
 The inner integral is \(2\arctan\sqrt{w/d}\).
-Integrate by parts; the endpoint terms vanish. We get
+Integrate by parts. The endpoint terms vanish, and we get
 \[
  G_p(b)=\frac12\int_0^\infty
  Q(w)\frac{\sqrt d}{\sqrt w(w+d)}\,dw .
 \]
-Set \(w=4\sinh^2(v/2)\), and
-\(d=4\cos^2(\alpha/2)\). The weight in the last integral
-becomes
+Set \(w=4\sinh^2(v/2)\) and \(d=4\cos^2(\alpha/2)\). The weight in the
+last integral becomes
 \[
  P_\alpha(v)=
  \frac{\cos(\alpha/2)\cosh(v/2)}
@@ -931,19 +1339,19 @@ becomes
  =\frac12\left(\operatorname{sech}\frac{v+i\alpha}{2}
  +\operatorname{sech}\frac{v-i\alpha}{2}\right).
 \]
-The elementary Fourier transform of \(\operatorname{sech}(v/2)\),
-with contour shifts of magnitude \(\alpha<\pi\), gives
+The Fourier transform of \(\operatorname{sech}(v/2)\) is
+\(2\pi\operatorname{sech}(\pi r)\). Shifting the contour by
+\(\pm i\alpha\), which is allowed for \(\alpha<\pi\), gives
 \[
  \int_0^\infty P_\alpha(v)\cos(rv)\,dv
  =\pi\frac{\cosh(\alpha r)}{\cosh(\pi r)}.
 \]
 Insert the Fourier inversion for \(g\). This gives the first
-branch. At \(b=2\) the two expressions agree by continuity,
-or by dominated convergence in the \(r\)-integral.
+branch. At \(b=2\) the two expressions agree by continuity.
 \end{proof}
 
 \begin{theorem}[Local Bessel identity]\label{thm:local-Bessel}
-In the above normalization, for \(X>0\),
+For \(X>0\),
 \begin{align}
  \mathcal H h_p(X)
  &:=\frac{2i}{\pi}\int_\R
@@ -955,82 +1363,99 @@ In the above normalization, for \(X>0\),
 \end{align}
 \end{theorem}
 \begin{proof}
-We give a regularized Fourier proof to avoid a formal exchange
-at \(X=0\). For \(0<\lambda<1\), \(\omega>0\), put
+We give a regularized Fourier proof that avoids a formal exchange
+at \(X=0\). For \(0<\lambda<1\) and \(\omega>0\), put
 \[
  H_\lambda(X)=\frac{2i}{\pi}\int_\R
  J_{\lambda+2ir}(X)\frac{r h_p(r)}{\cosh(\pi r)}\,dr,\qquad
  G_{\lambda,\omega}(b)=\frac{\pi}{4}\int_0^\infty
  e^{-\omega X}\frac{H_\lambda(X)}X\cos(bX/2)\,dX .
 \]
-Use the standard Laplace integral (for \(\Re z>0,\Re\nu>0\))
+For \(\Re z>0\) and \(\Re\mu>0\) we use the Laplace integral
 \[
- \int_0^\infty e^{-zX}J_\nu(X)\,\frac{dX}{X}
- =\frac{\exp(-\nu\operatorname{arsinh}z)}{\nu}.
+ \int_0^\infty e^{-zX}J_\mu(X)\,\frac{dX}{X}
+ =\mathcal L_\mu(z),\qquad
+ \mathcal L_\mu(z)=\frac{\exp(-\mu\operatorname{arsinh}z)}{\mu}.
 \]
-It follows by integrating the Laplace transform of \(J_\nu\)
-from \(z\) to positive infinity (see the Bessel integral
-formulas in \cite{NIST26}). The branches are chosen positive
-on the positive real axis. The interchange for fixed
+It follows by integrating the Laplace transform of \(J_\mu\)
+from \(z\) to \(+\infty\) \cite{NIST26}. The branches are positive on
+the positive real axis. The interchange of integrals for fixed
 \(\lambda,\omega>0\) follows from the Poisson integral for
-\(J_{\lambda+2ir}\) and Stirling's formula: for \(X>0\),
+\(J_{\lambda+2ir}\) and Stirling's formula, which give, for \(X>0\),
 \[
  |J_{\lambda+2ir}(X)|
  \le C_\lambda X^\lambda (1+|r|)^{-\lambda}e^{\pi|r|}.
 \]
-The exponential \(e^{-\omega X}\) controls infinity,
-\(\lambda>0\) controls zero, and \(h_p\) is rapidly decreasing.
+The factor \(e^{-\omega X}\) controls infinity, \(\lambda>0\) controls
+zero, and \(h_p\) is rapidly decreasing.
 
-Set \(z_\pm=\omega\pm ib/2\) and
-\(L_\nu(z)=\exp(-\nu\operatorname{arsinh}z)/\nu\).
-The resulting expression is
+Set \(z_\pm=\omega\pm ib/2\). The result of the interchange is
 \[
  G_{\lambda,\omega}(b)=\frac i2\int_\R
- \frac{r h_p(r)}{\cosh(\pi r)}
- \frac{L_{\lambda+2ir}(z_+)+L_{\lambda+2ir}(z_-)}2\,dr.
+ \frac{r h_p(r)}{\cosh(\pi r)}\cdot
+ \frac{\mathcal L_{\lambda+2ir}(z_+)+\mathcal L_{\lambda+2ir}(z_-)}2\,dr.
 \]
-For \(\Re z>0\),
-\(\Re\operatorname{arsinh}z\ge0\) and
+For \(\Re z>0\) we have \(\Re\operatorname{arsinh}z\ge0\) and
 \(|\Im\operatorname{arsinh}z|\le\pi/2\).
-Since \(|r/(\lambda+2ir)|\le1/2\), the integrand
-is bounded by a constant times \(|h_p(r)|\), uniformly
-in \(b,\omega,\lambda\). Let \(\omega\downarrow0\) and
-then \(\lambda\downarrow0\). If \(0\le b<2\), the
-boundary values of \(\operatorname{arsinh}z_\pm\) are
-\(\pm i\alpha/2\), where \(b=2\sin(\alpha/2)\).
-If \(b>2\), they are
-\(\alpha/2\pm i\pi/2\), where \(b=2\cosh(\alpha/2)\).
-Consequently, the limiting expression is
+Since \(|r/(\lambda+2ir)|\le1/2\), the integrand is bounded by a
+constant times \(|h_p(r)|\), uniformly in \(b,\omega,\lambda\).
+Let \(\omega\downarrow0\) and then \(\lambda\downarrow0\).
+If \(0\le b<2\), the boundary values of \(\operatorname{arsinh}z_\pm\)
+are \(\pm i\alpha/2\), where \(b=2\sin(\alpha/2)\).
+If \(b>2\), they are \(\alpha/2\pm i\pi/2\), where
+\(b=2\cosh(\alpha/2)\). Consequently the limit is
 \(\frac14\int h_p(r)\cosh(\alpha r)/\cosh(\pi r)\,dr\)
-in the first region, and
+in the first region and
 \(\frac14\int h_p(r)e^{-ir\alpha}\,dr\) in the second.
 Evenness of \(h_p\) and Lemma~\ref{lem:G-spectral} identify
 the limit with \(G_p(b)\).
 
-For clarity, the last Fourier inversion can be made in
-tempered distributions. The above uniform bound implies
-convergence of \(G_{\lambda,\omega}\) against every
-Schwartz test as the cutoffs are removed in the stated order.
-Use the transform convention
-\(\widehat G(X)=\int_\R G(b)e^{-iXb/2}db\), with inverse
-\(G(b)=\frac1{4\pi}\int_\R \widehat G(X)e^{iXb/2}dX\).
-For fixed \(\lambda,\omega\) the even Fourier transform of
-\(G_{\lambda,\omega}\) is
+The last Fourier inversion is made in tempered distributions. The
+uniform bound above implies that \(G_{\lambda,\omega}\to G_p\) against
+every Schwartz test function as the cutoffs are removed in the stated
+order. Use the transform convention
+\[
+ \widehat G(X)=\int_\R G(b)e^{-iXb/2}\,db,\qquad
+ G(b)=\frac1{4\pi}\int_\R \widehat G(X)e^{iXb/2}\,dX.
+\]
+For fixed \(\lambda,\omega\) the Fourier transform of the even
+function \(G_{\lambda,\omega}\) is
 \[
  \frac{\pi^2}{2}e^{-\omega|X|}
  \frac{H_\lambda(|X|)}{|X|}.
 \]
-Testing away from \(X=0\), the Poisson-integral estimate,
-uniform for \(0\le\lambda\le1/2\) and \(X\) in compact
-subintervals of \((0,\infty)\), gives convergence to the
-same expression with \(\omega=\lambda=0\).
-Thus \(Z_p(X)=\pi^2 H_0(X)/(2X)\) on \(X>0\);
-both functions there are continuous. This proves the
-first equality in \eqref{eq:local-Bessel}; the last follows
-from Lemma~\ref{lem:local-exact}.
+Away from \(X=0\), the Poisson-integral estimate is uniform for
+\(0\le\lambda\le1/2\) and \(X\) in compact subintervals of
+\((0,\infty)\). It gives convergence to the same expression with
+\(\omega=\lambda=0\). Thus \(Z_p(X)=\pi^2 H_0(X)/(2X)\) for \(X>0\), since
+both functions are continuous there. This proves the first equality in
+\eqref{eq:local-Bessel}, and the second follows from
+Lemma~\ref{lem:local-exact}.
 \end{proof}
 
-\subsection{Product transform and normalization}
+\begin{example}\label{ex:numerical}
+Take the bump profile \(p(u)=\exp(-1/(1-u))\) on \([0,1)\) of
+Section~\ref{sec:selberg}. Evaluating the two sides of
+\eqref{eq:local-Bessel} by quadrature gives the following values.
+\begin{center}
+\begin{tabular}{ccc}
+\hline
+\(X\) & \(\mathcal Hh_p(X)\) & \(X\int_0^\infty p(u)J_0(\tfrac X2\sqrt{u+4})\,du\)\\
+\hline
+\(0.5\) & \(0.069388\) & \(0.069386\)\\
+\(2\) & \(0.055632\) & \(0.055634\)\\
+\(7\) & \(0.301794\) & \(0.301798\)\\
+\hline
+\end{tabular}
+\end{center}
+The small differences come from truncating the \(r\)-integral at
+\(|r|=60\). With the same truncation, the Selberg inversion
+\eqref{eq:selberg-inv} returns \(0.36766\) for \(p(0)=e^{-1}\approx0.36788\).
+The values are reproduced by the script
+\texttt{local\_bessel\_numerics.py}, which is kept with this paper.
+\end{example}
+
+\subsection{Product transform and proof of the main theorem}\label{sec:product}
 The one-place identity determines the joint transform and its constants.
 
 Define the local normalized geometric factor
@@ -1038,99 +1463,159 @@ Define the local normalized geometric factor
  \mathcal B_p(X)=\frac{X}{4\pi}Z_p(X)
  =\frac{\pi}{8}\mathcal H h_p(X).
 \]
-For a product kernel \(p=p_1\otimes p_2\), the nonzero
-geometric part of \eqref{eq:untruncated} is precisely
+For a product profile \(p=p_1\otimes p_2\), the nonzero
+geometric part of \eqref{eq:untruncated} equals
 \[
- \frac1{V^2}\sum_{c\bmod\{\pm1\},\,c\ne0}
- \frac{S(\nu,\eta;c)}{|\Nm(c)|}
+ \frac1{V^2}\sum_{c\in(\OO\setminus\{0\})/\{\pm1\}}
+ \frac{S(\nu,\eta;c)}{|\Nm(c)|}\,
  \mathcal B_{p_1}(X_1)\mathcal B_{p_2}(X_2),
 \]
 because \(X_1X_2=4\pi^2\sqrt{\Nm(\nu)\Nm(\eta)}/|\Nm(c)|\).
-For general smooth compactly supported profiles, applying
-Theorem~\ref{thm:local-Bessel} successively in the two coordinates
-gives the same product transform acting on the joint Selberg
-transform:
+
+\begin{lemma}\label{lem:joint-bessel}
+For every smooth compactly supported bi-radial profile \(p\) and all
+\(X_1,X_2>0\),
 \begin{equation}\label{eq:joint-bessel}
  \frac{X_1X_2}{16\pi^2}\mathcal Z_p(X_1,X_2)
  =-\frac1{16}\int_{\R^2}h(r_1,r_2)
  \prod_{i=1}^2\frac{r_i J_{2ir_i}(X_i)}{\cosh(\pi r_i)}
- \,dr_1dr_2.
+ \,dr_1\,dr_2
+ =\frac{\pi^2}{64}(\mathcal H\otimes\mathcal H)h(X_1,X_2).
 \end{equation}
-The iterated integrals are justified by rapid decay of the
-joint transform and the real-axis Poisson-integral bound
-for fixed \(X_i>0\). Equivalently, this identity follows
-by applying the continuous one-place integral transforms
-to finite sums of separated smooth profiles approximating
-\(p\) with all derivatives on a fixed compact rectangle.
-The factor \((\pi/8)^2\) in this normalization matches the
-spectral weight \(W(r_1)W(r_2)\).
+\end{lemma}
+\begin{proof}
+Start from \eqref{eq:Jzero2}. For fixed \(u_2\), the function
+\(p(\cdot,u_2)\) is a smooth compactly supported one-variable profile.
+Its Selberg transform in the first variable is
+\(\tilde h(r_1,u_2)\), which is smooth in \(u_2\), compactly supported in
+\(u_2\), and rapidly decreasing in \(r_1\) uniformly in \(u_2\).
+Theorem~\ref{thm:local-Bessel} applied in the first variable gives
+\[
+ \frac{\pi^2}{2}\int_0^\infty p(u_1,u_2)J_0\left(\frac{X_1}2\sqrt{u_1+4}\right)du_1
+ =\frac{\pi^2}{2X_1}\cdot\frac{2i}{\pi}\int_\R J_{2ir_1}(X_1)
+ \frac{r_1\tilde h(r_1,u_2)}{\cosh(\pi r_1)}\,dr_1 .
+\]
+Insert this into \eqref{eq:Jzero2}, multiply by \(J_0(\frac{X_2}2\sqrt{u_2+4})\),
+and exchange the \(u_2\)- and \(r_1\)-integrals. This is allowed because
+the integrand is bounded by a constant times
+\((1+|r_1|)^{-3}\mathbf 1_{u_2\le R}\) for fixed \(X_1\), by the
+Poisson-integral bound at \(\lambda=0\). For fixed \(r_1\), the function
+\(u_2\mapsto\tilde h(r_1,u_2)\) is a smooth compactly supported profile
+whose Selberg transform is \(h(r_1,r_2)\). Applying
+Theorem~\ref{thm:local-Bessel} in the second variable, and exchanging
+integrals again by rapid decay of \(h\) on \(\R^2\), gives
+\[
+ \mathcal Z_p(X_1,X_2)=\frac{\pi^4}{4X_1X_2}\left(\frac{2i}{\pi}\right)^2
+ \int_{\R^2}h(r_1,r_2)
+ \prod_{i=1}^2\frac{r_iJ_{2ir_i}(X_i)}{\cosh(\pi r_i)}\,dr_1\,dr_2 .
+\]
+This is \eqref{eq:joint-bessel}, by \eqref{eq:HH}.
+\end{proof}
 
-For example, multiplying \eqref{eq:untruncated} by
-\(64/\pi^2\) removes this common factor. With \(h\) as the
-spectral test, the arithmetic term then has weight
-\(V^{-2}S(\nu,\eta;c)/|\Nm(c)|\) times the two-place
-operator \(\mathcal H\otimes\mathcal H\).
-This establishes the classical spherical product Bessel
-transform directly in the manuscript's conventions.
-The detailed concordance with the Fourier-coefficient,
-Haar-measure, and test-function conventions of the more
-general Bruggeman--Miatello sum formula \cite{BM98,BM09}
-is reserved for subsequent work; in particular we do not
-claim its larger nonspherical or opposite-sign test classes
-from this proof.
+The factor \((\pi/8)^2=\pi^2/64\) in \eqref{eq:joint-bessel} is the same
+as the constant in the spectral weight
+\[
+ W(r_1)W(r_2)=\frac{(\pi/8)^2}{\cosh(\pi r_1)\cosh(\pi r_2)}.
+\]
+This coincidence is what makes the normalized formula clean.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By linearity it suffices to treat a single profile \(p\) with
+\(h\ge0\) on the unitary spectrum. Multiply \eqref{eq:untruncated} by
+\(64/\pi^2\). By \eqref{eq:W}, the spectral weights become
+\(1/(\cosh(\pi r_1)\cosh(\pi r_2))\), which gives the left side of
+\eqref{eq:main}. By \eqref{eq:selberg-inv2}, the diagonal term becomes
+\[
+ \frac{64}{\pi^2}\cdot\frac{p(0,0)}{4V}
+ =\frac{4}{\pi^4V}\int_0^\infty\!\!\int_0^\infty
+ h(r_1,r_2)\prod_{i=1}^2r_i\tanh(\pi r_i)\,dr_1\,dr_2 .
+\]
+For the Kloosterman terms, \(X_1X_2=4\pi^2\sqrt{\Nm(\nu)\Nm(\eta)}/|\Nm(c)|\)
+gives
+\[
+ \frac{64}{\pi^2}\cdot\frac{\sqrt{\Nm(\nu)\Nm(\eta)}}{4V^2|\Nm(c)|^2}\,
+ \mathcal Z_p(X_1,X_2)
+ =\frac{64}{\pi^2}\cdot\frac{1}{V^2|\Nm(c)|}\cdot
+ \frac{X_1X_2}{16\pi^2}\mathcal Z_p(X_1,X_2),
+\]
+and Lemma~\ref{lem:joint-bessel} turns the right side into
+\(V^{-2}|\Nm(c)|^{-1}(\mathcal H\otimes\mathcal H)h(X_1,X_2)\).
+Absolute convergence was proved in Theorem~\ref{thm:untruncated}.
+\end{proof}
+
+This establishes the classical spherical product Bessel transform
+directly in the conventions of this paper. The detailed concordance
+with the Fourier-coefficient, Haar-measure, and test-function
+conventions of the general Bruggeman--Miatello sum formula
+\cite{BM98,BM09} is left for later work. In particular we do not
+claim its larger nonspherical or opposite-sign test classes.
 
 \section{Poincar\'e series and Parseval}\label{sec:poincare}
-We turn from relative kernels to compact-height Poincar\'e series. This gives a second identity suited to Fourier-coefficient estimates.
+We turn from relative kernels to compact-height Poincar\'e series.
+This gives a second identity, suited to estimates of Fourier
+coefficients. It is not used in the proof of Theorem~\ref{thm:main},
+but it gives an independent route to the same spectral quantities.
 
 \subsection{Translation-invariant seeds}
-The seed must be invariant under the subgroup over which it is summed. Compact height support avoids premature analytic continuation.
+The seed must be invariant under the subgroup over which it is
+summed. Compact height support avoids premature analytic continuation.
 
-For totally positive \(\nu\), the seed
-\(y_1^{s_1}y_2^{s_2}e_\nu(z)\) is invariant under \(\Gamma_0\),
-not \(\Gamma_\infty\).
-For a smooth compactly supported \(q(y)\) in the positive
-quadrant define
+For totally positive \(\nu\), the seed \(e_\nu(z)\) decays in both
+heights and is invariant under \(\Gamma_0\), but not under
+\(\Gamma_\infty\). For a smooth compactly supported function \(q(y)\)
+on the positive quadrant define
 \[
  P_{\nu,q}(z)=\sum_{\gamma\in\Gamma_0\backslash\Gamma}
  q(\Im\gamma z)e_\nu(\gamma z).
 \]
-Compact support in both heights gives local finiteness and a
-square-integrable automorphic function. In the cusp the \(c=0\)
-terms cannot have both heights in a fixed compact set for
-unbounded height product, and the \(c\ne0\) heights have product
-bounded by the reciprocal of the original height product.
-The formulas extend to power seeds where convergence and
-unfolding are justified. The domain condition concerns real
-parts of \(s_i\), not imaginary parts.
+For each \(z\), only finitely many terms are nonzero, locally
+uniformly. High in the cusp, the \(c=0\) terms have height product
+\(y_1y_2\), which leaves any compact set. The \(c\ne0\) terms have height
+product at most \(1/(\Nm(c)^2y_1y_2)\). Hence \(P_{\nu,q}\) has compact
+support on \(\Xq\) and is square integrable.
 
 The \(c=0\) terms are
 \[
  \sum_{v\in\OO^\times/\{\pm1\}}q(v^2y)e_{v^2\nu}(z).
 \]
-For \(\langle f,g\rangle=\int_X f\bar g\,dz\), unfolding gives
+For \(\langle f,g\rangle=\int_{\Xq} f\bar g\,dz\), unfolding the second
+series gives
 \[
  \langle P_{\nu,q},P_{\eta,q'}\rangle
  =\int_{\R_+^2}\int_{\mathcal D}
  P_{\nu,q}(z)\overline{q'(y)e_\eta(z)}\,dx
- \frac{dy_1dy_2}{y_1^2y_2^2}.
+ \frac{dy_1\,dy_2}{y_1^2y_2^2}.
 \]
 The zero-modulus contribution is
 \[
  V\sum_{\eta=v^2\nu}\int_{\R_+^2}
  q(v^2y)\overline{q'(y)}e^{-2\pi(\eta_1y_1+\eta_2y_2)}
- \frac{dy_1dy_2}{y_1^2y_2^2}.
+ \frac{dy_1\,dy_2}{y_1^2y_2^2}.
 \]
-For power seeds and second parameter \(\overline{s'}\), it becomes
+Formally, for power seeds \(q(y)=y_1^{s_1}y_2^{s_2}\) and
+\(q'(y)=y_1^{\overline{s_1'}}y_2^{\overline{s_2'}}\), it becomes
 \[
  V\sum_{\eta=v^2\nu}\prod_{i=1}^2 |v_i|^{2s_i}
  \frac{\Gamma(s_i+s_i'-1)}
  {(2\pi\eta_i)^{s_i+s_i'-1}},
+ \qquad \Re(s_i+s_i')>1.
 \]
-provided the integrals converge. This displays the unit weights
-and both separate Gamma factors.
+Power seeds are not compactly supported, and their Parseval identity is
+not proved here. The power-seed displays in this section are therefore
+formal.
+
+\begin{example}
+In \(\mathbb Q(\sqrt2)\) take \(\nu=\eta=1\). The condition
+\(1=v^2\cdot1\) forces \(v=\pm1\), so the zero-modulus term of the power
+seeds is the single product
+\(V\prod_i\Gamma(s_i+s_i'-1)(2\pi)^{1-s_i-s_i'}\). For \(\eta=3+2\sqrt2\)
+the same term comes instead from \(v=\eps\), with the extra factor
+\(\eps^{2s_1}\eps^{-2s_2}\).
+\end{example}
 
 \subsection{Nonzero moduli}
-The nonzero translation double cosets give the remaining geometric terms.
+The nonzero translation double cosets give the remaining geometric
+terms.
 
 Write \(w_i=-1/(c_i^2(x_i+iy_i))\), and set
 \[
@@ -1143,29 +1628,31 @@ part of \(P_{\nu,q}\) is
  \frac1V\sum_{c\in(\OO\setminus\{0\})/\{\pm1\}}
  S(\nu,\eta;c)J_{\nu,\eta;c,q}(y).
 \]
-This follows from the double-coset matrix identity and
-Fourier unfolding; in this orientation the phases are positive,
-but simultaneous negation leaves their sum unchanged.
-Inserting this in the unfolded inner product gives the
-nonzero contribution
+This follows from the double-coset matrix identity of
+Theorem~\ref{thm:geom} and Fourier unfolding. Here the phases have the
+opposite sign to those in \eqref{eq:S}, but the substitution
+\(c\mapsto-c\) shows that their sum is still \(S(\nu,\eta;c)\).
+Inserting this in the unfolded inner product gives the nonzero
+contribution
 \[
- \sum_{c\bmod\{\pm1\},\,c\ne0}S(\nu,\eta;c)
+ \sum_{c\in(\OO\setminus\{0\})/\{\pm1\}}S(\nu,\eta;c)
  \int_{\R_+^2}J_{\nu,\eta;c,q}(y)\overline{q'(y)}
  e^{-\pi(\eta_1y_1+\eta_2y_2)}
- \frac{dy_1dy_2}{y_1^2y_2^2}.
+ \frac{dy_1\,dy_2}{y_1^2y_2^2}.
 \]
 This is a normalized geometric inner-product formula for
-compact height seeds.
+compact-height seeds.
 
 \subsection{Spectral inner products}
-Unfolding against an eigenfunction gives its Fourier coefficient multiplied by a Mellin-type integral.
+Unfolding against an eigenfunction gives its Fourier coefficient
+multiplied by a Mellin-type integral.
 
 Put
 \[
  M_{\nu,q}(r_1,r_2)=
  \int_{\R_+^2}q(y)e^{-\pi(\nu_1y_1+\nu_2y_2)}
  \prod_i K_{ir_i}(\pi\nu_i y_i)
- \frac{dy_1dy_2}{(y_1y_2)^{3/2}}.
+ \frac{dy_1\,dy_2}{(y_1y_2)^{3/2}}.
 \]
 Unfolding gives
 \(\langle P_{\nu,q},f_j\rangle
@@ -1174,76 +1661,80 @@ For Eisenstein series replace \(\rho_j\) by \(b_\nu\) and
 the two \(r_i\) by \(R_+,R_-\).
 Parseval equates the geometric inner product to the sum of
 these spectral coefficients times the complex conjugates of
-the corresponding coefficients for \(\eta,q'\), using the
-same continuous measure as in Section~\ref{sec:continuous}.
-For power seeds the coordinate Mellin factor is
+the corresponding coefficients for \(\eta,q'\). The continuous part
+uses the measure \eqref{eq:dmu}.
+For power seeds the coordinate Mellin factor is, formally,
 \[
  M_i(s,r;\nu_i)=
  (\pi\nu_i)^{1/2-s}
  \frac{\sqrt\pi\,\Gamma(s-1/2+ir)\Gamma(s-1/2-ir)}
- {2^{s-1/2}\Gamma(s)}
+ {2^{s-1/2}\Gamma(s)},
 \]
-when \(\Re(s-1/2)>|\Re(ir)|\).
-Thus the two-seed weight factors coordinate by coordinate,
-\(M_i(s_i,r_i;\nu_i)\overline{M_i(\overline{s'_i},r_i;\eta_i)}\),
-rather than by assigning \(s=(s_1,s_2)\) to the first spectral
-coordinate and \(s'=(s'_1,s'_2)\) to the second.
+valid when
+\[
+ \Re(s-1/2)>|\Re(ir)|.
+\]
+The two-seed weight factors coordinate by coordinate, as
+\(M_i(s_i,r_i;\nu_i)\overline{M_i(\overline{s'_i},r_i;\eta_i)}\).
 
 \section{Applications and outstanding analytic work}\label{sec:applications}
-The relative trace formula suggests two natural applications:
+The sum formula suggests two natural applications:
 estimating mean squares of Maass Fourier coefficients and
 detecting cancellation in sums of Kloosterman sums. Both problems
 require estimates uniform in a family of test functions.
 
 For example, consider moduli whose two real embeddings lie in
 the intervals \((0,T_1]\) and \((0,T_2]\), with \(T_1,T_2\)
-comparable. An estimate with a main power \((T_1T_2)^{1/6+\delta}\),
+comparable. An estimate with main power \((T_1T_2)^{1/6+\theta}\),
 together with exceptional-spectrum terms, is a target suggested by
 the earlier work \cite{Jo90,Jo90a}. We do not establish that estimate
-here, even under the earlier assumption excluding mixed exceptional
-eigenvalues. Theorem~\ref{thm:untruncated} removes the height cutoffs
-for a fixed test function. The applications require additional
-uniform bounds as the test function varies. There are five issues
-to address:
+here, even under the assumption excluding mixed exceptional
+eigenvalues. Theorem~\ref{thm:main} holds for each fixed test function.
+The applications require bounds that are uniform as the test function
+varies. Five issues must be addressed.
 \begin{enumerate}
 \item The range \(0<c\le T_1,\ 0<\bar c\le T_2\) consists
 of elements, not ideals. A transform with absolute values
 also includes mixed-sign moduli. These must be isolated or
-controlled before identifying the sum with a positive box.
+controlled before the sum is identified with a positive box.
 \item Product smoothing produces boundary strips, not just
 the corner where both upper bounds change. A corner estimate
-alone does not bound the smoothing error. The dependence of the error bound on the smoothing width must
-be tracked explicitly.
+alone does not bound the smoothing error. The dependence of the
+error bound on the smoothing width must be tracked explicitly.
 \item Splitting into low-low and high-high rectangles omits
-low-high and high-low regions, even when mixed exceptional
+the low-high and high-low regions, even when mixed exceptional
 eigenvalues do not occur.
 \item Exceptional spectral parameters are imaginary. Cutoffs
 and positivity of weights must be specified, with constants
 and continuous terms tracked throughout.
-\item The passage from compact seeds to power seeds and from the
-compact-profile positive test class to sharply localized arithmetic
-or growing spectral tests needs estimates uniform in the test
+\item The passage from compact seeds to power seeds, and from the
+positive compact-profile test class to sharply localized arithmetic
+or growing spectral tests, needs estimates uniform in the test
 parameters. Compare \cite{BM98,BMP01,BMP03,BM10}.
 \end{enumerate}
 These problems remain open within the approach developed here.
 
 \section{Summary of results}\label{sec:summary}
-The main results are the translation-double-coset identity
-(Theorem~\ref{thm:geom}), the Galois conjugation formula
-(Proposition~\ref{prop:twist}), the integrated relative
-identity (Theorem~\ref{thm:untruncated}) for the stated positive
-test class, and the normalized local Bessel identification
-(Theorem~\ref{thm:local-Bessel}). The compact-height
+The main result is the normalized sum formula
+(Theorem~\ref{thm:main}) for totally positive frequencies and the
+positive test class with its linear span. Its ingredients are the
+translation-double-coset identity (Theorem~\ref{thm:geom}), the
+explicit Eisenstein coefficients and continuous measure
+(Section~\ref{sec:continuous}), the integrated relative identity
+(Theorem~\ref{thm:untruncated}), and the local Bessel identification
+(Theorem~\ref{thm:local-Bessel}). The Galois conjugation formula
+(Proposition~\ref{prop:twist}) shows that the twisted formula is the
+untwisted one at the conjugate frequency. The compact-height
 Poincar\'e identity supplies a complementary method.
 
 For the running example \(K=\mathbb Q(\sqrt2)\) and
 \(\nu=\eta=1\), the diagonal is indexed by the single
-unit class fixing the frequency. The unit associates of
-nonzero moduli remain in the arithmetic sum. This is the
-distinction between a relative Fourier identity and an
-ideal-indexed expression without an associate sum.
+unit class fixing the frequency. The unit associates
+\(3,3\eps,3\eps^2,\ldots\) of each modulus remain in the arithmetic
+sum, with different Kloosterman sums. This is the difference between
+a relative Fourier identity and an expression indexed by ideals.
 
-\paragraph{Remark 2026.1.}
+\begin{remarkyear}{4}
 Further applications include weighted Weyl laws, cancellation
 estimates in norm and aspect-ratio coordinates, and a study of
 the parts of the relative identity invariant or anti-invariant
@@ -1251,13 +1742,15 @@ under Galois conjugation. The main analytic obstacle is obtaining
 bounds uniform in families of test functions. The comparison
 with more general admissible test functions and the asymptotic
 estimates remain incomplete.
+\end{remarkyear}
 
 \section*{Glossary}
 \addcontentsline{toc}{section}{Glossary}
 The following glossary is intended for readers familiar with
 linear algebra, analysis, and elementary number theory, but new to
-automorphic forms. Entries are arranged alphabetically. Cross-references
-point to the definitions and calculations used in this paper. In the
+automorphic forms. Entries are arranged alphabetically. Each entry
+is a self-contained summary, and the background in
+Section~\ref{sec:classical} gives more detail. In the
 examples, \(K=\mathbb Q(\sqrt2)\) unless indicated otherwise.
 
 \begin{description}
@@ -1269,7 +1762,7 @@ For a radial profile \(p(u)\), the one-place Abel transform is
 It replaces a hyperbolic radial integration by an integral on the
 half-line. After substituting \(w=2\cosh v-2\), an ordinary Fourier
 transform gives the Selberg transform. The inverse Abel formula
-recovers \(p\) from \(Q\) (Section~\ref{sec:classical}).
+recovers \(p\) from \(Q\).
 For instance, for the illustrative integrable profile \(p(t)=e^{-t}\),
 one obtains \(Q(w)=\sqrt{\pi}e^{-w}\).
 
@@ -1471,7 +1964,7 @@ An automorphic series constructed from a function invariant
 under the full cusp stabilizer by summing over its left cosets
 in \(\Gamma\). In this paper the seed is
 \(y_1^{s+i\kappa_k}y_2^{s-i\kappa_k}\), with
-\(\kappa_k=\pi k/(2\log\epsilon)\).
+\(\kappa_k=\pi k/(2\log\eps)\).
 The sum initially converges in a right half-plane and extends
 meromorphically. On \(s=1/2+ir\) it describes the continuous
 spectrum. Unlike a cusp form, it generally has a nonzero
@@ -1513,12 +2006,12 @@ These constants should not be confused with the entire
 height-dependent Fourier coefficient.
 
 \item[Fundamental unit.]
-A generator \(\epsilon>1\) of
+A generator \(\eps>1\) of
 \(\mathcal O_K^\times/\{\pm1\}\).
 Every unit in a real quadratic field is
-\(\pm\epsilon^m\), \(m\in\mathbb Z\).
-In the running field \(\epsilon=1+\sqrt2\) and
-\(|\bar\epsilon|=\epsilon^{-1}\).
+\(\pm\eps^m\), \(m\in\mathbb Z\).
+In the running field \(\eps=1+\sqrt2\) and
+\(|\bar\eps|=\eps^{-1}\).
 The two embeddings therefore grow and shrink in opposite
 directions along a unit orbit.
 
@@ -1550,7 +2043,7 @@ generators. The characters used here have the form
  \chi_k((c))=|c/\bar c|^{2i\kappa_k}.
 \]
 Replacing \(c\) by a unit multiple leaves this expression
-unchanged because \(4\kappa_k\log\epsilon=2\pi k\).
+unchanged because \(4\kappa_k\log\eps=2\pi k\).
 These characters occur in the Dirichlet series for
 Eisenstein Fourier coefficients.
 
@@ -1616,7 +2109,7 @@ The spectral test function determines a Bessel transform on
 the geometric side. The version derived here is spherical,
 uses totally positive frequencies in the integrated theorem,
 and incorporates the unit orbits particular to a Hilbert
-modular surface. See Theorem~\ref{thm:untruncated}.
+modular surface. See Theorem~\ref{thm:main}.
 
 \item[Laplacian.]
 The nonnegative invariant differential operator on
@@ -1653,8 +2146,8 @@ A modulus \(c\) is the nonzero lower-left entry used to index
 a Kloosterman term. Its absolute norm is
 \(|\operatorname{N}(c)|=|c_1c_2|\), whereas its aspect ratio
 is \(|c_1/c_2|\).
-Multiplication by \(\epsilon^m\) preserves the first quantity
-and multiplies the second by \(\epsilon^{2m}\).
+Multiplication by \(\eps^m\) preserves the first quantity
+and multiplies the second by \(\eps^{2m}\).
 For an integral ideal \(\mathfrak a\), its norm is the
 number of elements of \(\mathcal O_K/\mathfrak a\).
 In particular, \(\operatorname{N}((c))=|\operatorname{N}(c)|\).
@@ -1762,7 +2255,8 @@ computed by taking the Fourier transform of
 \[
  h_p(r)=\int_{\mathbb R}g(v)e^{irv}\,dv .
 \]
-The Abel transform \(Q\) is defined above.
+Here \(Q(w)=\int_w^\infty p(t)(t-w)^{-1/2}\,dt\) is the Abel
+transform of \(p\).
 Thus one starts with the geometric profile \(p\), obtains \(Q\)
 and then \(h_p\). At two real places the transforms are applied
 in both coordinates. This gives the factor multiplying
@@ -1782,8 +2276,8 @@ both coordinates.
 
 \item[Spherical.]
 Invariant under the maximal compact rotation subgroup at
-each real place. In representation-theoretic language a
-spherical vector is fixed by that subgroup.
+each real place. In the language of representation theory,
+a spherical vector is one fixed by that subgroup.
 Scalar functions on the upper half-plane model correspond
 to this setting, and have weight zero.
 The paper concerns the spherical formula, not all possible
@@ -1875,8 +2369,8 @@ used here is
 \[
  \begin{aligned}
  Z_p(X)=\int_0^\infty\int_{\mathbb R^2}
- &p\left(u\left(x+it,-\frac1{y+it}\right)\right)\\
- &{}\times e^{-iX(x-y)/2}\,dx\,dy\,\frac{dt}{t}.
+ &p\left(u\left(\xi+it,-\frac1{\xi'+it}\right)\right)\\
+ &{}\times e^{-iX(\xi-\xi')/2}\,d\xi\,d\xi'\,\frac{dt}{t}.
  \end{aligned}
 \]
 The variable \(t\) is a common rescaled height, and \(X\)
@@ -1884,7 +2378,7 @@ is an arithmetic frequency such as
 \(2\pi\sqrt{\nu_i\eta_i}/|c_i|\).
 It combines an integration over a hyperbolic inversion
 orbit with a horizontal Fourier transform.
-The change of variables \(a=x+y,\ b=x-y\) exposes its
+The change of variables \(a=\xi+\xi',\ b=\xi-\xi'\) exposes its
 support and proves convergence. Lemma~\ref{lem:local-exact}
 then reduces it to
 \[
@@ -1899,8 +2393,11 @@ This is the local analytic link between the geometric
 unfolding and the spectral Bessel formula.
 
 \item[Zagier transform and Kuznetsov Bessel transform.]
-The local Zagier integral \(Z_p\) is defined in the
-preceding entry. Its normalized transform
+The local Zagier integral \(Z_p(X)\) integrates a radial profile
+over a hyperbolic inversion orbit against a horizontal Fourier
+character, and equals
+\(\frac{\pi^2}{2}\int_0^\infty p(u)J_0(\frac X2\sqrt{u+4})\,du\).
+Its normalized transform
 \(\mathcal B_p(X)=XZ_p(X)/(4\pi)\) appears in the arithmetic
 sum with weight \(S(\nu,\eta;c)/|\operatorname{N}(c)|\).
 The spectral version, in the convention of this paper, is
@@ -1913,7 +2410,13 @@ They are related by
 This precise normalization matters when comparing different
 versions of the Kuznetsov formula. At the two real places
 the local operators act in their respective coordinates,
-giving the product transform.
+giving the product transform
+\[
+ (\mathcal H\otimes\mathcal H)h(X_1,X_2)
+ =-\frac4{\pi^2}\int_{\mathbb R^2}h(r_1,r_2)
+ \prod_{i=1}^2\frac{r_iJ_{2ir_i}(X_i)}{\cosh(\pi r_i)}\,dr_1\,dr_2
+\]
+that appears in the main theorem.
 \end{description}
 
 \section*{Acknowledgments}
@@ -1928,15 +2431,23 @@ numerous improvements. The original research was carried out
 at the Institute for Advanced Study with support from a
 National Science Foundation fellowship.
 
-In preparing this revisit, Carbon reviewed the corrected
+In preparing this revisit, Carbon (Gemini) reviewed the corrected
 transcription of the original paper. ChatGPT assessed that
 report, rederived several identities, developed the convergence
 and Bessel-transform arguments, and helped revise the exposition.
-AI review does not constitute independent certification of
-the mathematics. The accompanying revision log describes these
-contributions and the outstanding verification tasks in more detail.
+Claude (Anthropic) refereed Draft 4, rederiving its identities and
+checking the local Bessel identity numerically, and then prepared
+Draft 5. That draft states the normalized sum formula as
+Theorem~\ref{thm:main}, adds its proof, fills several gaps in the
+convergence arguments, expands the background, and adds the worked
+examples. AI review does not constitute independent certification of
+the mathematics. Further details on the AI usage, and the outstanding
+verification tasks, can be found in the revision log.
 
 \begin{thebibliography}{99}
+\bibitem[Ef87]{Ef87} I. Y. Efrat, \emph{The Selberg Trace Formula
+for \(\mathrm{PSL}_2(\mathbb R)^n\)}, Memoirs of the American
+Mathematical Society \textbf{65} (1987), no.~359.
 \bibitem[Jo90]{Jo90} D. Joyner, On the Kuznetsov--Bruggeman formula
 for a Hilbert modular surface having one cusp,
 \emph{Math. Z.} \textbf{203} (1990), 59--104.

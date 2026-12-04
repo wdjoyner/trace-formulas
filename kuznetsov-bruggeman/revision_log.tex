@@ -8,12 +8,192 @@
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\eps}{\varepsilon}
-\title{Revision log: On the Kuznetsov--Bruggeman formula for a Hilbert modular surface, revisited\\[4pt]\large Corrected and expanded version (Draft 4)}
+\title{Revision log: On the Kuznetsov--Bruggeman formula for a Hilbert modular surface, revisited\\[4pt]\large Corrected and expanded version (Draft 5)}
 \author{David Joyner\\ \small\texttt{wdjoyner@gmail.com}}
 \date{December 4, 2026}
 \begin{document}
 \maketitle
 \tableofcontents
+\section{Draft 5: referee response and completion of the sum formula}
+Claude refereed Draft 4 on December 4, 2026, for correctness and
+readability. The report rederived every identity in Sections 2--7 of
+Draft 4 and found no mathematical error. It recommended a
+minor-to-moderate revision. Its main points were these. The normalized
+formula with the spectral test on both sides was never stated. The
+Galois twist reduces to a change of frequency. Two analytic steps
+needed a reference or a fuller argument. The paper had readability
+problems and did not conform to the style guide in four respects. The
+author asked Claude to make the edits. Draft 5 does the following.
+
+\subsection{Mathematical changes}
+\begin{enumerate}
+\item New Theorem 1.1 states the normalized Kuznetsov--Bruggeman
+formula, with the spectral test function on both sides and the
+two-place transform \(\mathcal H\otimes\mathcal H\). It is proved in
+Section 7.3 from Theorem 6.6 (Draft 4's Theorem 6.3), the weight
+\(W\), Lemma 7.6, and two-place Selberg inversion (2.4). This is a new
+statement assembled from Draft 4's results. Every constant was checked.
+\item New Lemma 7.6 spells out the passage from one place to two
+places for non-separable profiles (Draft 4 asserted it in one
+sentence after its equation (6.7)).
+\item New Lemma 6.2 writes out the four-region argument behind the
+product decay bound (6.7), which Draft 4 stated as ``the same
+argument gives''.
+\item New Proposition 6.4 isolates the absolute convergence of the
+geometric series, previously a paragraph.
+\item New Lemma 2.4 (no zero archimedean eigenvalue) was extracted
+from the proof of Draft 4's Theorem 6.3, with a fuller argument.
+\item New Lemma 2.3 proves \(\rho_j(v^2\nu)=\rho_j(\nu)\), previously
+asserted only in the glossary.
+\item The proof of Lemma 6.3 (unit-orbit bound) was rewritten. Draft 4
+defined two splitting points and did not use them.
+\item The proof of Theorem 3.2 now says which horizontal variable the
+translation sum unfolds for the diagonal coset. Draft 4 changed
+variables in \(x\) and then integrated over \(x'\), which is valid only
+in that reading. The theorem also records that the sum over \(c\) is
+finite at fixed heights.
+\item The Weil-type bound is stated as (2.8), with its dependence on
+the frequencies through a gcd ideal and a three-line sketch. Remark
+2026.2 records that the sketch was not checked against a published
+proof for number fields.
+\item The pointwise spectral expansion (4.4) is now attributed to
+Efrat's memoir [Ef87]. Remark 2026.3 records that this source was not
+consulted for this draft. This is the one analytic input to the main
+theorem not proved in the paper.
+\item The twisted clause of Theorem 6.6 is written out, and the
+twisted coefficient \(F^\tau\) is defined by (5.1). The introduction
+says plainly that the twisted formula is the untwisted one at
+\(\bar\eta\).
+\item New Remark 7.2 proves \(Z_p(X)=O(|X|^{-3/2})\), sharp when
+\(p(0)\ne0\).
+\item The power-seed formulas of Section 8 are labeled formal, with
+their convergence range displayed.
+\item Remark 2026.1 explains that \(D\equiv2,3\pmod4\) is used only for
+explicit formulas, and gives the general substitutions. The extension
+to \(D\equiv1\pmod4\) was not checked in detail.
+\end{enumerate}
+
+\subsection{Structure, exposition and style-guide conformance}
+\begin{enumerate}
+\item Section 2 is now a Background section with four subsections
+(Hilbert modular surfaces, the Selberg transform, Fourier expansions,
+Kloosterman sums), each with an example. It absorbs Draft 4's \S1.3
+and \S2. The two-variable Abel and Selberg transforms and Selberg
+inversion are displayed. The definition of the Kloosterman sum moved
+from \S3 to \S2.4.
+\item Draft 4's Section 6 was split. Its \S\S6.6--6.8 form the new
+Section 7, ``The local Zagier transform''. Later sections are
+renumbered (Poincar\'e series is now Section 8, applications Section
+9, summary Section 10).
+\item New examples were added. They cover the Hilbert modular action
+and units in \(\mathbb Q(\sqrt2)\) (\S2.1), Abel transforms (\S2.2),
+unit-square invariance (\S2.3), and the Kloosterman sums
+\[
+ S(1,1;3)=5,\qquad S(1,1;3\eps)=-1,\qquad S(1,1;3\eps^2)=2
+\]
+of Example 2.6. They also cover associates in the
+geometric sum (\S3.2), classical Eisenstein coefficient (\S4.1),
+twisted diagonal for \(\eta=3+\sqrt2\) (\S5, replacing a degenerate
+example), unit orbit of the modulus \(3\) (\S6.4), numerical check of
+the local Bessel identity (Example 7.5), and the zero-modulus
+Poincar\'e term (\S8.1).
+\item Overloaded symbols were renamed: the Bessel order \(\nu\) in the
+proof of Theorem 7.4 is now \(\mu\), and \(L_\nu(z)\) is \(\mathcal
+L_\mu(z)\); the quantity \(A\) of \S6.3 is \(\Lambda\); the horizontal
+variables of \S\S6.2--6.3 are \(\xi,\xi'\) (formerly \(u,v\) and
+\(x,y\)); the coordinates \(q,t\) of \S4.2 are \(\ell,\tau\); the
+half-length \(L\) in the proof of Lemma 7.1 is \(\varrho\); the
+quotient \(X\) is \(\mathcal X\); the exponent \(\delta\) of \S9 is
+\(\theta\); \(\epsilon\) in the glossary is now \(\varepsilon\).
+\item The derivation of the continuous measure \(d\mu\) in \S4.2 is
+written out.
+\item Glossary: the entries ``Selberg transform'' and ``Zagier
+transform and Kuznetsov Bessel transform'' no longer point to other
+entries. The latter now displays the two-place transform.
+\item Abstract, introduction, summary and acknowledgments updated.
+Claude's role is acknowledged. Remark 2026.1 of Draft 4 is now Remark
+2026.4.
+\item All overfull boxes were removed. The file compiles with pdfLaTeX
+with no warnings.
+\end{enumerate}
+
+\subsection{Error commentary moved out of the body}
+The following Draft 4 sentences compared the text with the 1990 version.
+They were removed from the paper, as the style guide requires, and are
+recorded here.
+\begin{itemize}
+\item \S2: ``There is no factor of two in this invariant.'' The 1990
+point-pair invariant carried an extraneous factor of two.
+\item \S4.1: ``This derives the prefactor rather than inheriting the
+historical factor-of-two discrepancy.''
+\item \S4.2: ``The historical kernel-square integral is a
+Hilbert--Schmidt norm, not a general operator norm or convergence
+argument.''
+\item \S6.1: the four-Gamma formula for
+\(\int_0^\infty K_aK_b\) and the remark that the mixed-order integral
+is not the weight for the correctly paired twisted kernel. The 1990
+twisted identity used mixed orders.
+\item \S6.4: ``not a claim of unit invariance of \(S(\nu,\eta;c)\).''
+\item \S7.1 (now \S8.1): ``The domain condition concerns real parts of
+\(s_i\), not imaginary parts.''
+\item \S7.3 (now \S8.3): ``rather than by assigning \(s=(s_1,s_2)\) to
+the first spectral coordinate and \(s'\) to the second.''
+\end{itemize}
+
+\subsection{Verification}
+Claude rederived Sections 2--7 of Draft 4 by hand (level 1 in the
+style guide). Numerical checks (script \texttt{local\_bessel\_numerics.py}):
+for the bump profile \(p(u)=e^{-1/(1-u)}\) on \([0,1)\), the two sides of
+Theorem 7.4 agree to about \(4\times10^{-5}\) relative error at
+\(X=0.5,2,7\), and Selberg inversion agrees to \(6\times10^{-4}\), both limited
+by truncating the \(r\)-integral at \(|r|=60\). The weight \(W(r)\)
+agreed to ten digits at \(r=0.3\) and \(r=0.2i\). The Kloosterman sums of
+Example 2.6 are checked exactly by \texttt{kloosterman\_check.py}.
+The comparison with Kuznetsov's classical formula in Remark 1.2 rests
+on the standard statement of that formula as Claude knows it (level 3),
+not on a source opened for this draft. Its Eisenstein part was
+rederived independently. Not consulted: the published 1990 article and
+addendum, [Ef87], Bruggeman--Miatello's papers, and a published proof
+of the Weil-type bound over number fields.
+
+\subsection{Original and new results}
+Theorem 1.1 is new in the stated form. It combines Draft 2's
+integrated identity and local Bessel identification with the explicit
+constants. Lemmas 2.3, 2.4, 6.2, 7.6, Proposition 6.4 and Remark 7.2
+are new write-ups of steps that earlier drafts asserted or used. No
+priority claim is made relative to Bruggeman--Miatello.
+
+\subsection{Concordance, Draft 4 to Draft 5}
+Labels are unchanged. Numbers changed as follows.
+\begin{center}
+\begin{tabular}{lll}
+\hline
+Label & Draft 4 & Draft 5\\
+\hline
+\texttt{lem:cosets} & Lemma 3.1 & Lemma 3.1\\
+\texttt{thm:geom} & Theorem 3.2 & Theorem 3.2\\
+\texttt{prop:twist} & Proposition 5.1 & Proposition 5.1\\
+\texttt{lem:local-decay} & Lemma 6.1 & Lemma 6.1\\
+\texttt{lem:unit-sum} & Lemma 6.2 & Lemma 6.3\\
+\texttt{thm:untruncated} & Theorem 6.3 & Theorem 6.6\\
+\texttt{lem:local-exact} & Lemma 6.5 & Lemma 7.1\\
+\texttt{lem:G-spectral} & Lemma 6.6 & Lemma 7.3\\
+\texttt{thm:local-Bessel} & Theorem 6.7 & Theorem 7.4\\
+\texttt{eq:geom} & (3.1) & (3.2)\\
+\texttt{eq:b} & (4.1) & (4.2)\\
+\texttt{eq:spec} & (4.2) & (4.4)\\
+\texttt{eq:local-ab} & (6.1) & (6.6)\\
+\texttt{eq:product-decay} & (6.2) & (6.7)\\
+\texttt{eq:untruncated} & (6.3) & (6.8)\\
+\texttt{eq:G-Abel} & (6.4) & (7.1)\\
+\texttt{eq:Jzero} & (6.5) & (7.2)\\
+\texttt{eq:local-Bessel} & (6.6) & (7.4)\\
+\texttt{eq:joint-bessel} & (6.7) & (7.5)\\
+\hline
+\end{tabular}
+\end{center}
+Sections 7, 8 and 9 of Draft 4 are Sections 8, 9 and 10 of Draft 5.
+
 \section{Draft 4: reader-oriented exposition}
 The author requested the title \emph{On the Kuznetsov--Bruggeman
 formula for a Hilbert modular surface, revisited} and a more complete,
@@ -36,8 +216,7 @@ requirements are retained. The remaining proof obligations are
 still identified as such. The mathematical theorems, proofs,
 notation, labels, and existing equation numbering have not
 been changed. The Draft 3 GitHub Actions PDF build completed
-successfully. The Draft 4 build is triggered by this source
-update; its result is to be checked separately. No new mathematical
+successfully, and so did the Draft 4 build. No new mathematical
 theorem or independent certification is claimed.
 
 \section{Draft 3: typesetting and exposition}
@@ -158,6 +337,10 @@ was provided for this typesetting revision.
 
 \section{Future work and open proof obligations}
 \begin{enumerate}
+\item Close the three Remark 2026 items of Draft 5: check the pointwise
+spectral expansion against [Ef87] or prove it directly, check the
+Weil-type bound (2.8) against a published proof over number fields,
+and verify the extension to \(D\equiv1\pmod4\) (Remark 2026.1).
 \item Match the conventions in \cite{BM98,BM09} line by line,
 including Haar measures, cusp coefficients, signs of both
 archimedean frequencies, and admissible test functions.
@@ -206,11 +389,15 @@ quadratic base change.
 Carbon reviewed the historical transcription. ChatGPT evaluated
 the report, drafted the reconstructed proofs and exposition,
 proposed the convergence and Bessel-transform strategy, then
-implemented it in Draft 2. ChatGPT carried out the present
-style and typesetting revision. AI review is not independent
+implemented it in Draft 2. ChatGPT carried out the Draft 3 and
+Draft 4 style and exposition revisions. Claude (Anthropic) refereed
+Draft 4 and prepared Draft 5, as described in Section 1. AI review is not independent
 certification. The author should obtain a separate mathematical
 review before treating the results as certified.
 \begin{thebibliography}{99}
+\bibitem[Ef87]{Ef87} I. Y. Efrat, \emph{The Selberg Trace Formula
+for \(\mathrm{PSL}_2(\mathbb R)^n\)}, Mem. Amer. Math. Soc. \textbf{65}
+(1987), no.~359.
 \bibitem[Jo90]{Jo90} D. Joyner, On the Kuznetsov--Bruggeman formula
 for a Hilbert modular surface having one cusp,
 \emph{Math. Z.} \textbf{203} (1990), 59--104.

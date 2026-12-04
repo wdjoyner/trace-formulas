@@ -32,3 +32,19 @@ The new manuscript is a substantive condensed working revision, not a line-by-li
 ## Draft 2 follow-up (2026-12-04)
 
 The cutoff-removal and local-transform obligations are now addressed in the revised manuscript for the stated positive compact-profile test class and its finite linear span. The new local geometric reduction gives an explicit J0 integral, and the regularized Fourier argument identifies its classical spherical Bessel transform. Full comparison with the general Bruggeman–Miatello normalization, broader test classes, and the historical asymptotic estimates remain open. See the manuscript's future-work section. No PDF compilation or independent numerical comparison is claimed yet.
+
+## Claude's referee report on Draft 4 (2026-12-04)
+
+Recommendation: minor-to-moderate revision. No mathematical error was found.
+
+**What was checked.** Sections 2–7 of Draft 4 were rederived by hand (level 1): the conventions for V, the inverse different and L; the Abel/Selberg normalization; Lemma 3.1 and Theorem 3.2; the Kloosterman identities; the Eisenstein coefficient (4.1) and the Ramanujan-sum formula; the continuous measure dr/(16π√D log ε) (via incomplete Eisenstein series); Proposition 5.1; W(r); the substitution, Jacobian, X_i and prefactor of §6.2; the diagonal p(0,0)/(4V); Lemmas 6.1, 6.2, 6.5, 6.6; Theorems 6.3 and 6.7; (6.7); and the Poincaré unfolding and Mellin factor. Numerically, Theorem 6.7 agrees to about 4×10⁻⁵ at X = 0.5, 2, 7 for a bump profile, and W(r) to ten digits. The one-place reduction of the normalized formula reproduces Kuznetsov's classical formula (level 3 for the classical statement).
+
+**Main points.**
+1. The normalized formula with the spectral test on both sides is never stated; it should be the main theorem.
+2. The Galois-twisted identity is the untwisted one at the conjugate frequency; say so.
+3. The pointwise spectral expansion (4.2) needs a reference, and the two-place arguments for non-separable profiles in (6.2) and (6.7) need to be written out.
+4. Smaller gaps: the Weil-type bound needs a source or sketch; the diagonal-coset unfolding should say which variable unfolds; 𝒵_{p,I1,I2} is undefined; the proof of Lemma 6.2 is muddled; total positivity should be stated in the introduction; power-seed formulas should be labeled formal.
+5. Readability: overloaded symbols (ν, A, v, t, q, u, L, X, δ, ε/ϵ), telegraphic proofs, dangling sentences, a degenerate twisted example, and 1990-error commentary left in the body.
+6. Style guide: background not a section and thinner than the glossary; Sections 6–7 lack examples; error commentary belongs in the log; glossary entries point to other entries; D ≡ 2, 3 (mod 4) unexplained.
+
+All points are addressed in Draft 5; see revision_log.tex, Section 1.

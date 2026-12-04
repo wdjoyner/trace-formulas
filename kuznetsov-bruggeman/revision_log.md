@@ -1,4 +1,4 @@
-# Revision log — Draft 4 (2026-12-04)
+# Revision log — Draft 5 (2026-12-04)
 
 The detailed LaTeX log is [revision_log.tex](revision_log.tex). This Markdown index records the trace-formula workflow stages.
 
@@ -11,4 +11,6 @@ The detailed LaTeX log is [revision_log.tex](revision_log.tex). This Markdown in
 Outstanding work: precise source and normalization concordance, independent referee review of the new arguments, broader admissible tests, asymptotic estimates, Galois symmetry and base change. The existing repository documents are CC BY 4.0; the publisher's rights to the historical article were not independently verified. No new historical material was posted.
 
 
-Draft 4: Retitled the manuscript at the author's request; expanded the alphabetical glossary from 15 to 63 entries, with explicit formulas, examples, and cross-references; rewrote the introduction, applications, and acknowledgments for human readers. The mathematical results and labels are unchanged. Draft 3's full PDF build succeeded. Draft 4's build is triggered by this revision.
+Draft 4: Retitled the manuscript at the author's request; expanded the alphabetical glossary from 15 to 63 entries, with explicit formulas, examples, and cross-references; rewrote the introduction, applications, and acknowledgments for human readers. The mathematical results and labels are unchanged. Draft 3's full PDF build succeeded. Draft 4's build also succeeded.
+
+Draft 5: Claude refereed Draft 4 (no mathematical errors found; rederivation plus numerical checks) and, at the author's request, made the edits. New Theorem 1.1 states the normalized sum formula with the spectral test on both sides; new Lemmas 2.3, 2.4, 6.2, 7.6 and Proposition 6.4 write out steps earlier drafts asserted; Section 2 became a Background section; Draft 4's Section 6 was split into Sections 6 and 7; examples were added to every section; error commentary was moved to the log. Labels are stable; the concordance is in revision_log.tex. Open: Remarks 2026.1–2026.3.

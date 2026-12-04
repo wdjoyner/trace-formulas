@@ -1,0 +1,926 @@
+
+\section{Zagier's method}
+
+\subsection{Introducing the Kloostermann sums}
+
+As a simplifying assumption, let us assume that $K$ has class number
+one. This implies that ${\cal O}_K$ is a principle ideal domain and that
+$\Gamma\setminus H^2$ has only one cusp. As $D \equiv 2,3 \pmod{4}$,
+we also have ${\cal O}_K = {\zzz} +\sqrt{D}{\zzz}$ and 
+its dual lattice is given
+by
+$$
+Diff^{-1} = {{\cal O}_K}^{\wedge} = {\zzz} +{1\over{\sqrt{D}}}{\zzz}.
+$$
+
+In Zagier's method one of the steps is to transform
+\begin{equation}
+{1\over{4D}}\int_{{\cal D}}\int_{{\cal D}}
+k_{\Gamma}(x+iy,x'+iy')\overline{e_{\nu}(x)}e_{\nu '}(x')\ dxdx',
+\label{eq:3.1}
+\end{equation}
+or, in the twisted case,
+\begin{equation}
+{1\over{4D}}\int_{{\cal D}}\int_{{\cal D}}
+k_{\Gamma}^{\tau}(x+iy,x'+iy')\overline{e_{\nu}(x)}e_{\nu '}(x')\ dxdx',
+\label{eq:3.1'}
+\end{equation}
+into an ``abelian sum'' (i.e., one over ideals in ${\cal O}_K$, not over
+elements of $\Gamma$) involving Kloostermann sums. This subsection
+will be devoted to carrying out this first step.
+\par
+First, write $k_{\Gamma},\ k_{\Gamma}^{\tau}$ in (\ref{eq:3.1},
+\ref{eq:3.1'}) as a sum
+over (c) and $d \pmod{c}$, as follows.
+
+\begin{lemma}
+\label{eq:3.2}
+Suppose $f(\gamma z,\gamma z') = f(z,z')$, for all
+$\gamma \in \Gamma$. We have
+$$
+\int_{{\cal D}} \int_{{\cal D}} \sum_{\gamma \in \Gamma} f(z,\gamma z')\ dxdx'
+= \int_{{\rrr}^2} \int_{{\rrr}^2} \sum_{c,d} f(z,\gamma_{c,d} z')\ dxdx',
+$$
+where the sum runs over (c), with c = 0 and d an arbitrary unit, and
+representatives $(c) \not= 0,\ (d) \pmod{c}$, with
+$(c,d)=1$, and
+$$
+\gamma_{c,d} = \left(\begin{array}{cc}
+ *&*\\c&d\end{array}\right) \in \Gamma
+$$
+(we will show that the right--hand integral is well--defined, independent
+of the choice of $\gamma_{c,d}$).
+\end{lemma}
+
+{\bf proof} Since
+\begin{equation}
+\Gamma_{\infty} = \bigcup_{k=-\infty}^{\infty}
+\left\{\left(\begin{array}{cc} 1&a\\0&1 \end{array}\right) | a \in {\cal O}_K\right\}
+\cdot
+\left(\begin{array}{cc} \epsilon^k&0\\0&\epsilon^{-k}
+\end{array}\right),
+\label{eq:3.3}
+\end{equation}
+the coset $\Gamma/\Gamma_{\infty}$ can be expressed as the union of
+all possible pairs
+\begin{equation}
+(c,d) \in (A\times A)/{{\cal O}_K}^{\times},\ (c,d) \not= (0,0),
+\label{eq:3.4}
+\end{equation}
+with (c),(d) having no common factors, $A$ being any ideal 
+of (the p.i.d.) ${\cal O}_K$.
+Here ${\cal O}_K^{\times}-$equivalence means
+$$
+(c,d) \sim (c',d')\ \Longleftrightarrow c' = uc,\ d'=ud,\ {\rm for\ some }
+u \in {\cal O}_K^{\times}.
+$$
+Phrased in another way: $\gamma_{c,d} \sim \gamma_{c',d'}$ (i.e., they
+belong to the same coset modulo $\Gamma_{\infty}$) if and only if
+$$
+\left(\begin{array}{cc} *&*\\c'&d' \end{array}
+\right)
+= \left(\begin{array}{cc} \epsilon^k&0\\0&\epsilon^{-k} 
+\end{array}
+\right)	
+\left(\begin{array}{cc} *&*\\c&d 
+\end{array}
+\right),
+$$
+for some $k \in {\zzz}$. If $ad-bc = 1$ and $a'd - b'c = 1$, so
+$$
+\gamma_1:=\left(\begin{array}{cc} a&b\\c&d \end{array}\right)\ ,\
+\gamma_2:=\left(\begin{array}{cc} a'&b'\\c&d \end{array}\right)
+$$
+are two possible $\gamma_{c,d}$, we have to show $f(z,\gamma_{c,d}z')$
+makes sense. We have
+$b = b' + nd,\ a = a' + nc$, for some $n \in {\cal O}_K$, if and only if
+$\gamma_1,\ \gamma_2$ both represent $\gamma_{c,d}$. A simple calculation
+shows that
+$$
+\left(\begin{array}{cc} a'&b'\\c&d \end{array}\right) z' =
+\left(\begin{array}{cc} 1&-n\\0&1 \end{array}\right)
+\left(\begin{array}{cc} a&b\\c&d \end{array}\right) z'.
+$$
+On the other hand, our hypothesis on $f$ implies that
+$$
+\begin{array}{cc}
+\int_{{\rrr}^2} f\big(z,\left(\begin{array}{cc} a&b\\c&d \end{array}\right) z'\big)\ dx
+&= \int_{{\rrr}^2} f\big(\left(\begin{array}{cc} 1&n\\0&1 \end{array}\right) z,
+\left(\begin{array}{cc} a'&b'\\c&d \end{array}\right) z'\big)\ dx \\
+&= \int_{{\rrr}^2} f\big(z,\left(\begin{array}{cc} a'&b'\\c&d \end{array}\right) z'\big)\ dx,
+\end{array}
+$$
+The lemma follows. $\Box$
+
+From (\ref{eq:3.2}) it follows that
+\begin{equation}
+\begin{array}{cc}
+&\int_{{\cal D}} \int_{{\cal D}} k_{\Gamma}(z,z')\overline{e_{\nu}(x)}
+e_{\nu '}(x')\ dxdx'\\
+&\ \ \ \ \ \ \ \ \ \ \ \ \ =\int_{{\rrr}^2} \int_{{\rrr}^2}
+\big( \sum_{c,d} k(z,\gamma_{c,d}z')\big)\overline{e_{\nu}(x)}
+e_{\nu '}(x')\ dxdx',
+\end{array}
+\label{eq:3.5}
+\end{equation}
+and
+\begin{equation}
+\begin{array}{cc}
+&\int_{{\cal D}} \int_{{\cal D}} k_{\Gamma}^{\tau}(z,z')\overline{e_{\nu}(x)}
+e_{\nu '}(x')\ dxdx'\\
+&\ \ \ \ \ \ \ \ \ \ \ \ \ =\int_{{\rrr}^2} \int_{{\rrr}^2}
+\big( \sum_{c,d} k(z,\gamma_{c,d}T_{\tau}z')\big)\overline{e_{\nu}(x)}
+e_{\nu '}(x')\ dxdx'.
+\end{array}
+\label{eq:3.6}
+\end{equation}
+As in section 1, we want to treat the ``c=0 term'' in this
+expression separately. For $c\not= 0$, in the right--hand side
+of (\ref{eq:3.5}), replace $x_1$ by $x_1 + a/c,\
+x_2$ by $x_2+\overline{a}/\overline{c},\ x'_1$ by $x'_1 - d/c,
+\ x'_2$ by $x'_2 - \overline{d}/\overline{c}$,
+i.e., replace $\gamma_{c,d}$ by
+$$
+\left(\begin{array}{cc} 1&-a/c\\0&1 \end{array}\right)
+\gamma_{c,d}\left(\begin{array}{cc} 1&-d/c\\0&1 \end{array}\right),
+$$
+where $\gamma_{c,d}$ is represented by
+$$
+\left(\begin{array}{cc} a&b\\c&d \end{array}\right).
+$$
+Neglecting the ``c = 0 term'', this yields for (\ref{eq:3.15}) 
+the expression
+\begin{equation}
+\begin{array}{cc}
+&\sum_{(c) \not= 0} \Big( 
+\sum_{\tiny{\begin{array}{c} (d) \pmod{(c)}\\ ad \equiv 1 \pmod{(c)}\\
+(c,d) \in (A\times A)/{{\cal O}_K}^{\times}\end{array}}}
+\overline{e_{\nu}(a/c,\overline{a}/\overline{c})}
+\overline{e_{\nu '}(d/c,\overline{d}/\overline{c})}\Big)\times\\
+&\ \ \ \ \ \ \ \ \ \ \ \ \ \ \times\int_{{\rrr}^2} \int_{{\rrr}^2}
+\big( 
+\sum_{c,d} k(z,\left(\begin{array}{cc} 0&-1/c\\c&0 \end{array}\right) z')\big)
+\overline{e_{\nu}(x)}e_{\nu '}(x')\ dxdx'.
+\end{array}
+\label{eq:3.7a}
+\end{equation}
+The ``c = 0 term'' of $k(z,\gamma_{c,d}z')$ in (\ref{eq:3.5}) is
+$$
+\begin{array}{cc}
+&\sum_{\gamma\in\Gamma_\infty}k(z,\gamma z')\\
+&=\sum_{b\in{\cal O}_K}k_0\big(
+{{(x_1-x_1')^2+(y_1-y_1')^2}\over{2y_1y_1'}},
+{{(x_2-x_2')^2+(y_2-y_2')^2}\over{2y_2y_2'}}\big)\\
+&=\sum_{\mu\in {{\cal O}_K}^{\wedge}}c_\mu (y,y')e_\mu (x-x'),
+\end{array}
+$$
+where
+$$
+c_\mu(y,y'):=\int_{{\rrr}^2}e_\mu (u)k_0\big(
+{{u_1^2+(y_1-y_1')^2}\over{2y_1y_1'}},
+{{u_2^2+(y_2-y_2')^2}\over{2y_2y_2'}}\big)du.
+$$
+Thus the ``c = 0 term'' of (\ref{eq:3.5}) is
+\begin{equation}
+\delta_{\nu,\nu'}c_\nu (y,y').
+\label{eq:3.7b}
+\end{equation}
+
+For $c\not= 0$, in (\ref{eq:3.6}), 
+replace $x_1$ by $x_1 + a/c,\ x_2$ by
+$x_2+\overline{a}/\overline{c},\ x'_1$ by
+$x'_1 - \overline{d}/\overline{c},\
+x'_2$ by $x'_2 - d/c$. Neglecting the $c=0$ term,
+this yields the analogous expression
+\begin{equation}
+\begin{array}{cc}
+&\sum_{(c) \not= 0} \Bigg( 
+\sum_{\tiny{\begin{array}{c} (d) \pmod{(c)}\\ ad \equiv 1 \pmod{(c)}\\
+(c,d) \in (A\times A)/{{\cal O}_K}^{\times}\end{array}}}
+\overline{e_{\nu}(a/c,\overline{a}/\overline{c})}
+\overline{e_{\nu '}(\overline{d}/\overline{c},d/c)}\, \Bigg)\times\\
+&\ \ \ \ \ \ \ \ \ \ \ \ \ \ \times\int_{{\rrr}^2} \int_{{\rrr}^2}
+\big( \sum_{c,d}
+k(z,\left(\begin{array}{cc} 0&-1/c\\c&0 \end{array}\right) T_{\tau}z')\big)
+\overline{e_{\nu}(x)}e_{\nu '}(x')\ dxdx'.
+\end{array}
+\label{eq:3.8a}
+\end{equation}
+The ``c = 0 term'' of $k^\tau(z,\gamma_{c,d}z')$ in (\ref{eq:3.6}) is
+$$
+\begin{array}{cc}
+&\sum_{\gamma\in\Gamma_\infty}k^\tau(z,\gamma z')\\
+&=\sum_{b\in{\cal O}_K}k_0\big(
+{{(x_1-x_2')^2+(y_1-y_2')^2}\over{2y_1y_2'}},
+{{(x_2-x_1')^2+(y_2-y_1')^2}\over{2y_2y_1'}}\big)\\
+&=\sum_{\mu\in {{\cal O}_K}^{\wedge}}c^\tau_\mu (y,y')e_\mu (x-T_\tau x'),
+\end{array}
+$$
+where
+$$
+c^\tau_\mu(y,y'):=\int_{{\rrr}^2}e_\mu (u)k_0\big(
+{{u_1^2+(y_1-y_2')^2}\over{2y_1y_2'}},
+{{u_2^2+(y_2-y_1')^2}\over{2y_2y_1'}}\big)du.
+$$
+Thus the ``c = 0 term'' of (\ref{eq:3.6}) is
+\begin{equation}
+\delta_{\nu,\overline{\nu'}}c^\tau_\nu(y,y').
+\label{eq:3.8b}
+\end{equation}
+
+Here
+\begin{equation}
+S(\nu,\nu ';c) := \sum_{\tiny{\begin{array}{c} 
+(d) \pmod{(c)}\\ad \equiv 1 \pmod{(c)}\\
+(c,d) \in (A\times A)/{{\cal O}_K}^{\times}\end{array}}}
+\overline{e_{\nu}(a/c,\overline{a}/\overline{c})}
+\overline{e_{\nu '}(d/c,\overline{d}/\overline{c})},
+\label{eq:3.9}
+\end{equation}
+and its twisted analog in (\ref{eq:3.8a}), 
+which we denote by $S^{\tau}$,
+can be shown to be
+(``real quadratic'') Kloostermann sums, so Weil's estimate is applicable
+as in the classical case. Indeed, if $(c) = (p) \subset {\cal O}_K$ is a
+prime ideal of $K$ then $d \pmod{(p)}$ runs through a field of
+$N(p)$ elements and, moreover, we have an additive character of the
+field ${\cal O}_K/(p)$,
+$$
+\psi_{\nu,\nu '}(a) :=
+e_{\nu}(a/p,\overline{a}/\overline{p})
+e_{\nu '}(d/p,\overline{d}/\overline{p})
+=\exp\big(\pi itr\big({{a\nu + d\nu '}\over{p}}\big)\big),
+\ \ \ (ad \equiv 1 \pmod{(p)}),
+$$
+which yields the usual expression for a Kloostermann sum over a finite
+field. The twisted sum $S^{\tau}$ is treated similarly, except that $\nu '$
+gets replaced by $\overline{\nu '}$.
+
+\subsection{A Change of Variables}
+
+Next, we need a clearer understanding of the expression
+\begin{equation}
+\int_{{\rrr}^2} \int_{{\rrr}^2}
+\big( \sum_{c\not= 0,d}
+k(z,\left(\begin{array}{cc} 0&-1/c\\c&0 \end{array}\right) z')\big)
+\overline{e_{\nu}(x)}e_{\nu '}(x')\ dxdx'
+\label{eq:3.10}
+\end{equation}
+and its twisted analog
+\begin{equation}
+\int_{{\rrr}^2} \int_{{\rrr}^2}
+\big( \sum_{c\not= 0,d}
+k(z,\left(\begin{array}{cc} 0&-1/c\\c&0 
+\end{array}\right) T_{\tau}z')\big)
+\overline{e_{\nu}(x)}e_{\nu '}(x')\ dxdx'.
+\label{eq:3.11}
+\end{equation}
+This involves a rather lengthy sequence of change--of--variables, analogous
+to one carried out in the previous section, but
+nothing more. Once this is accomplished, we can turn to the second step of
+Zagier's method.
+\par
+For brevity, let
+\begin{equation}
+\begin{array}{cc}
+\nu &:= m+n/\sqrt{D}\ \ \ ,\ \ \ \overline{\nu} := m - n/\sqrt{D},\\
+\nu'&:= m'+n'/\sqrt{D}\ \ \ ,\ \ \ \overline{\nu} ' := m'-n'/\sqrt{D}.
+\end{array}
+\label{eq:3.12}
+\end{equation}
+As in the previous section, we assume that 
+$\nu \not= 0,\ \nu ' \not= 0$.
+In the notation of (\ref{eq:3.12}), we have
+\begin{equation}
+\overline{e_{\nu}(x)}e_{\nu '}(x')
+= \exp[-\pi i(x_1\nu -x'_1\nu '+x_2\overline{\nu} - x'_2\overline{\nu} ')].
+\label{eq:3.13}
+\end{equation}
+To reduce (\ref{eq:3.10}) to something which can be more easily 
+understood, it is
+useful to change variables in such a way that $x_i$ and $x'_i$ then
+have the same coefficients in the exponent of (\ref{eq:3.13}). 
+This amounts to
+replacing
+\begin{equation}
+\begin{array}{cc}
+&x_1 \longmapsto {1\over{c}}\sqrt{\nu '/\nu}\cdot x_1,\
+x_2 \longmapsto {1\over{\overline{c}}}\sqrt{\overline{\nu} '/\overline{\nu}}\cdot x_2\\
+&x'_1 \longmapsto {1\over{c}}\sqrt{\nu /\nu '}\cdot x'_1,
+x'_2 \longmapsto {1\over{\overline{c}}}\sqrt{\overline{\nu}/\overline{\nu} '}\cdot x'_2,
+\end{array}
+\label{eq:3.14}
+\end{equation}
+provided $\nu '/\nu \in K^{\times}$ is totally positive 
+(we take the positive value of the square root). Then 
+$\overline{e_{\nu}}e_{\nu '}$ is replaced
+by
+\begin{equation}
+E_{\nu ,\nu ',c}(x,x'):=
+\exp\big[-{i\pi \over{c}}\sqrt{\nu \nu '}\cdot (x_1-x'_1)
+-{i\pi \over{c}}\sqrt{\overline{\nu}\overline{\nu}'}\cdot (x_2-x'_2)\big],
+\label{eq:3.15}
+\end{equation}
+and
+$
+k(z,\left(\begin{array}{cc} 0&-1/c\\c&0 \end{array}\right) z')
+$
+is replaced by
+\begin{equation}
+k( {\sqrt{\nu '/\nu }\over{c}}\cdot x_1+iy_1,
+ {\sqrt{\overline{\nu}'/\overline{\nu}}\over{\overline{c}}}\cdot x_2+iy_2,
+{{-1/{c^2}}\over{{\sqrt{\nu /\nu '}\over{c}}\cdot x'_1+iy'_1}},
+{{-1/\overline{c}^{-2}}
+\over{{\sqrt{\overline{\nu}/\overline{\nu} '}\over{\overline{c}}}\cdot x'_2+iy'_2}}).
+\label{eq:3.16}
+\end{equation}
+Now set $v_1 := \nu y_1,\ v_2 := \overline{\nu} y_2,\ v'_1 := \nu 'y'_1,
+\ v'_2 := \overline{\nu}'y'_2$, and use the fact that
+$k(\lambda z,\lambda z') = k(z,z')$ to see that (\ref{eq:3.16}) 
+is equal to
+\begin{equation}
+k\big(x_1+ {ic\over{\sqrt{\nu \nu '}}}v_1,
+x_2+ {i\overline{c}\over{\sqrt{\overline{\nu}\overline{\nu}'}}}v_2,
+-(x'_1+{ic\over{\sqrt{\nu \nu '}}}v'_1)^{-1},
+-(x'_2+{i\overline{c}\over{\sqrt{\overline{\nu}\overline{\nu} '}}}v'_2)^{-1}\big).
+\label{eq:3.17}
+\end{equation}
+Combining (\ref{eq:3.14}-\ref{eq:3.17}), we arrive at the following
+
+\begin{lemma}
+\label{lemma:3.18a} 
+If $\nu \nu ' \in K^{\times}$ is totally positive
+then
+$$
+\begin{array}{cc}
+&\int_{\nu y_1=\nu 'y'_1 >0} \int_{\overline{\nu} y_2=\overline{\nu}' y'_2>0}
+{1\over{y_1y_1'y_2y_2'}}\int_{{\rrr}^2} \int_{{\rrr}^2}
+k(z,\left(\begin{array}{cc} 0&-1/c\\c&0 \end{array}\right) z')
+\overline{e_{\nu}(x)}e_{\nu '}(x')\ dxdx'dv_1dv_2\\
+&\quad =N(c)^{-2}\int_{v_1=v'_1 >0} \int_{v_2=v'_2>0}
+{1\over{\sqrt{y_1y_1'y_2y_2'}}}\times \\
+&\quad\quad\quad\quad\times \int_{{\rrr}^2} \int_{{\rrr}^2}
+E_{\nu ,\nu ',c}(x,x')k\left(w_1,w_2,{-1\over{w'_1}},
+{-1\over{w'_2}}\right)\, dxdx'dv_1dv_2,
+\end{array}
+$$
+where $E_{\nu ,\nu ',c}$ is as in (\ref{eq:3.15}) and
+$$
+\begin{array}{cc}
+w_1&:=x_1+{ic\over{\sqrt{\nu \nu '}}}v_1,
+\ w'_1:=x'_1+{ic\over{\sqrt{\nu \nu '}}}v'_1,\\
+w_2&:=x_2+{i\overline{c}\over{\sqrt{\overline{\nu}\overline{\nu}'}}}v_2,
+\ w'_2:=x'_2+{i\overline{c}\over{\sqrt{\overline{\nu}\overline{\nu}'}}}v'_2.
+\end{array}
+$$
+\end{lemma}
+
+\begin{lemma}
+\label{lemma:3.18b} 
+If $\nu \nu ' \in K^{\times}$ is totally positive
+then
+$$
+\begin{array}{cc}
+&\delta_{\nu,\nu'}\int_{\nu y_1=\nu 'y'_1 >0} \int_{\overline{\nu} y_2=\overline{\nu}' y'_2>0}
+{1\over{\sqrt{y_1y_1'y_2y_2'}}}c_\nu(y,y')dv_1dv_2\\
+&=\int_{{\rrr}^2_+}\int_{{\rrr}^2}e_\nu (u_1y_1,u_2y_2)
+k_0(u_1^2/2,u_2^2/2)du\
+dy\\
+&=\delta_{\nu,\nu'}64k_0(0,0).
+\end{array}
+$$
+\end{lemma}
+
+\begin{remark} 
+(a) The integrals over $\nu y_1 = \nu 'y'_1$, etc.,
+are with respect to
+$dv_1dv_2$, not $dy_1dy_2$, so there is a suppressed constant factor which
+will appear explicitly later.
+\newline
+(b) Our assumptions on $k(z,z')$ in \S1 easily imply absolute convergence
+of the integrals.
+\end{remark}
+
+We need the twisted analog of Lemma \ref{lemma:3.18a}. 
+In this case, we want to
+do the same as in (\ref{eq:3.14}), 
+except that the roles of $x'_1$ and
+$x'_2$ are exchanged. This amounts to replacing
+\begin{equation}
+\begin{array}{cc}
+&x_1 \longmapsto {1\over{c}} {\sqrt{\overline{\nu} '/\nu }}\cdot x_1,\
+x_2 \longmapsto {1\over{\overline{c}}} {\sqrt{\nu '/\overline{\nu}}}\cdot x_2\\
+&x'_1 \longmapsto {1\over{\overline{c}}} {\sqrt{\overline{\nu} /\nu '}}\cdot x'_1,
+x'_2 \longmapsto {1\over{c}} {\sqrt{\nu /\overline{\nu} '}}\cdot x'_2,
+\end{array}
+\label{eq:3.19}
+\end{equation}
+provided $\nu '\overline{\nu} \in K^{\times}$ is totally positive.
+Then $\overline{e_{\nu}}e_{\nu '}$ is replaced by
+\begin{equation}
+E_{\nu ,\nu ',c}^{\tau}(x,x'):=
+\exp\big[-{i\pi \over{c}}\sqrt{\nu \overline{\nu} '}\cdot (x_1-x'_2)-
+-{i\pi \over{c}}\sqrt{\overline{\nu} \nu '}\cdot (x_2-x'_1)\big],
+\label{eq:3.20}
+\end{equation}
+and
+$
+k(z,\left(\begin{array}{cc} 0&-1/c\\c&0 \end{array}\right) T_{\tau}z')
+$
+is replaced by
+\begin{equation}
+k( {\sqrt{\overline{\nu} '/\nu }\over{c}}\cdot x_1+iy_1,
+ {\sqrt{\nu '/\overline{\nu}}\over{\overline{c}}}\cdot x_2+iy_2,
+{{-1/{c^2}}\over{{\sqrt{\nu /\overline{\nu} '}\over{c}}\cdot x'_2+iy'_2}},
+{{-1/{\overline{c}^2}}
+\over{{\sqrt{\overline{\nu} /\nu '}\over{\overline{c}}}\cdot x'_1+iy'_1}}).
+\label{eq:3.21}
+\end{equation}
+Now set $v_1 := \nu y_1,\ v_2 := \overline{\nu} y_2,\ v'_1 := \nu 'y'_1,
+\ v'_2 := \overline{\nu} 'y'_2$, as before, and use the fact that
+$k(\lambda z,\lambda T_{\tau}z') = k(z,T_{\tau}z')$ to see
+that (\ref{eq:3.21}) is equal to
+\begin{equation}
+k\big(x_1+{ic\over{ \sqrt{\nu \overline{\nu} '}}}v_1,
+x_2+{i\overline{c}\over{ \sqrt{\nu \overline{\nu} '}}}v_2,
+{-1\over{x'_2+{ic\over{\sqrt{\nu \overline{\nu} '}}}v'_2}},
+{-1\over{x'_1+{i\overline{c}\over{\sqrt{\overline{\nu} \nu '}}}v'_1}}\big).
+\label{eq:3.22}
+\end{equation}
+Whereas in the untwisted case, Zagier's method dictated that we integrate
+over $v_1 = v'_1,\ v_2 = v'_2$, in the twisted case we must integrate
+over
+$v_1 = v'_2,\ v_2 = v'_1$, i.e.,
+$\nu y_1 = \overline{\nu} 'y'_2,\ \overline{\nu} y_2 = \nu 'y'_1$.
+Summarizing (\ref{eq:3.19}-\ref{eq:3.22}), we obtain
+
+\begin{lemma}
+\label{lemma:3.23a} 
+If $\nu '\overline{\nu} \in K^{\times}$ is totally positive
+then
+$$
+\begin{array}{cc}
+&\int_{\nu y_1=\overline{\nu} 'y'_2 >0} \int_{\overline{\nu} y_2=\overline{\nu} 'y'_1 > 0}
+{1\over{\sqrt{y_1y_1'y_2y_2'}}}
+\int_{{\rrr}^2} \int_{{\rrr}^2}
+k(z,\left(\begin{array}{cc} 0&-1/c\\c&0 \end{array}\right) T_{\tau}z')
+\overline{e_{\nu}(x)}e_{\nu '}(x')\ dxdx'dv_1dv_2\\
+&\ \ =N(c)^{-2}\int_{v_1=v'_2 >0} \int_{v_2=v'_1>0}
+{1\over{\sqrt{y_1y_1'y_2y_2'}}}\times \\
+&\quad\quad\quad\quad\times \int_{{\rrr}^2} \int_{{\rrr}^2}
+E_{\nu ,\nu ',c}^{\tau}(x,x')
+k(\zeta_1,\zeta_2, {-1\over{\zeta '_1}}, {-1\over{\zeta '_2}})
+\ dxdx'dv_1dv_2,
+\end{array}
+$$
+where $E_{\nu ,\nu ',c}^{\tau}$ is as in (\ref{eq:3.20}) and
+$$
+\begin{array}{cc}
+\zeta_1&:=x_1+ {ic\over{\sqrt{\nu \overline{\nu} '}}}v_1,
+\ \ \zeta '_1:=x'_2+ {ic\over{\sqrt{\nu \overline{\nu} '}}}v'_2,\\
+\zeta_2&:=x_2+ {i\overline{c}\over{\sqrt{\overline{\nu} \nu '}}}v_2,
+\ \ \zeta '_2:=x'_1+ {i\overline{c}\over{\sqrt{\overline{\nu} \nu '}}}v'_1.
+\end{array}
+$$
+\end{lemma}
+
+\begin{lemma}
+\label{lemma:3.23b}
+If $\nu '\overline{\nu} \in K^{\times}$ is totally positive
+then
+$$
+\begin{array}{cc}
+&\delta_{\nu,\overline{\nu'}}\int_{\nu y_1=\overline{\nu} 'y'_2 >0}
+\int_{\overline{\nu} y_2=\overline{\nu} 'y'_1 > 0}
+{1\over{\sqrt{y_1y_1'y_2y_2'}}}c_\nu^\tau(y,y')dv_1dv_2\\
+&=\int_{{\rrr}^2_+}\int_{{\rrr}^2}
+e_\nu (u_1y_1,u_2y_2)k_0(u_1^2/2,u_2^2/2)du\ dy\\
+&=\delta_{\nu,\overline{\nu'}}64k_0(0,0).
+\end{array}
+$$
+\end{lemma}
+
+Now only one more transformation remains to be performed. Define the
+{\bf Zagier transform} by
+\begin{equation}
+(Zk)(t_1,t_2) :=
+\int_{H^2} k(z_1+t_1,z_2+t_2,-1/z_1,-1/z_2)y_1y_2\ dz_1dz_2,
+\label{eq:3.24}
+\end{equation}
+and let
+\begin{equation}
+{(Zk)}^{\wedge}(r_1,r_2) := \int_{{\rrr}^2}
+e^{i(r_1t_1+r_2t_2)/2}(Zk)(t_1,t_2)\ dt_1dt_2.
+\label{eq:3.25}
+\end{equation}
+This Fourier transform differs slightly from the Fourier transform 
+in (\ref{eq:2.19}). From Lemma \ref{lemma:3.18a}, we obtain
+\begin{equation}
+\begin{array}{cc}
+& {\sqrt{\nu \nu '\overline{\nu}\overline{\nu} '}}
+{(Zk)}^{\wedge}(2\pi {\sqrt{\nu \nu '}\over{c}},
+2\pi {\sqrt{\overline{\nu}\overline{\nu} '}\over{\overline{c}}})\\
+&=\ \ \ \ \ \int_{\nu y_1=\nu 'y'_1 >0} \int_{\overline{\nu} y_2=\overline{\nu}' y'_2>0}
+{1\over{\sqrt{y_1y_1'y_2y_2'}}}\times \\
+&\quad\quad\quad\quad\times \int_{{\rrr}^2} \int_{{\rrr}^2}
+k(z,\left(\begin{array}{cc} 0&-1/c\\c&0 \end{array}\right) z')
+\overline{e_{\nu}(x)}e_{\nu '}(x')\ dxdx'dy_1dy_2,
+\end{array}
+\label{eq:3.26}
+\end{equation}
+if $\nu\nu ' \in K^{\times}$ is totally positive.
+
+In the twisted situation, define the
+{\bf twisted Zagier transform} by
+\begin{equation}
+(Z^{\tau}k)(t_1,t_2) :=
+\int_{H^2} k(z_1+t_1,z_2+t_2,-1/z_2,-1/z_1)y_1y_2\ dz_1dz_2,
+\label{eq:3.27}
+\end{equation}
+and let
+
+\begin{equation}
+{(Z^{\tau}k)}^{\wedge}(r_1,r_2) := \int_{{\rrr}^2}
+e^{i(r_1t_1+r_2t_2)/2}(Z^{\tau}k)(t_1,t_2)\ dt_1dt_2.
+\label{eq:3.28}
+\end{equation}
+From Lemma \ref{lemma:3.18a}, we obtain
+
+\begin{equation}
+\begin{array}{cc}
+& {\sqrt{\nu \nu '\overline{\nu}\overline{\nu} '}}
+{(Z^{\tau}k)}^{\wedge}(2\pi {\sqrt{\nu \overline{\nu} '}\over{c}},
+2\pi {\sqrt{\overline{\nu} \nu '}\over{\overline{c}}})\\
+&=\ \ \ \ \ \int_{\nu y_1=\overline{\nu} 'y'_2 >0} \int_{\overline{\nu} y_2=\nu 'y'_1>0}
+{1\over{\sqrt{y_1y_1'y_2y_2'}}}\times \\
+&\quad\quad\quad\quad\times \int_{{\rrr}^2} \int_{{\rrr}^2}
+k(z,\left(\begin{array}{cc} 0&-1/c\\c&0 \end{array}\right) z')
+\overline{e_{\nu}(x)}e_{\nu '}(x')\ dxdx'dy_1dy_2,
+\end{array}
+\label{eq:3.29}
+\end{equation}
+if $\nu '\overline{\nu} \in K^{\times}$ is totally positive.
+
+This concludes the first step.
+
+\subsection{Contribution of the Eisenstein series and the $f_j$}
+
+Here we examine the terms
+\begin{equation}
+\sum_{-\infty}^{\infty} \int_{-\infty}^{\infty}
+h(\lambda_1(r,k),\lambda_2(r,k))E(z,{1\over{2}}+ir,k)
+E(z',{1\over{2}}-ir,-k)\ dr
+\label{eq:3.30}
+\end{equation}
+and
+\begin{equation}
+\sum_{-\infty}^{\infty} \int_{-\infty}^{\infty}
+h(\lambda_1(r,k),\lambda_2(r,k))E(z,{1\over{2}}+ir,k)
+E(z',{1\over{2}}-ir,k)\ dr
+\label{eq:3.31}
+\end{equation}
+from the spectral decomposition of the kernel function,
+where
+$$
+\begin{array}{cc}
+&\lambda_1=\lambda_1(r,k):=-(s+{i\pi k\over{2\log\epsilon}})
+(s+{i\pi k\over{2\log\epsilon}}-1),\\
+&\lambda_2=\lambda_2(r,k):=-(s-{i\pi k\over{2\log\epsilon}})
+(s-{i\pi k\over{2\log\epsilon}}-1).
+\end{array}
+$$
+However, we are only interested in the term arising from the
+$\nu^{th}$ and $\nu '^{\, th}$ Fourier coefficients of the
+Eisenstein series. In other words, we consider
+
+\begin{equation}
+\sum_{-\infty}^{\infty} \int_{-\infty}^{\infty}
+h(\lambda_1,\lambda_2)a_{\nu}(z,{1\over{2}}+ir,k)
+a_{\nu '}(z',{1\over{2}}-ir,-k)\ dr
+\label{eq:3.32}
+\end{equation}
+and, in the twisted case,
+
+\begin{equation}
+\sum_{-\infty}^{\infty} \int_{-\infty}^{\infty}
+h(\lambda_1,\lambda_2)a_{\nu}(z,{1\over{2}}+ir,k)
+a_{\nu '}(z',{1\over{2}}-ir,k)\ dr.
+\label{eq:3.33}
+\end{equation}
+Since these Fourier coefficients involve K--Bessel functions, which
+converge very rapidly, there are no convergence problems here.
+
+Let us begin with (\ref{eq:3.32}). For brevity, denote
+$$
+\begin{array}{cc}
+\alpha &:= {1\over2}+ir+{i\pi k\over{2\log\epsilon}}\\
+\beta &:= \overline{\alpha} =
+ {1\over2}-ir-{i\pi k\over{2\log\epsilon}},
+ \end{array}
+$$
+and recall that, for some constant $C = C(k,r,\nu,\nu ') \in
+{\Bbb{C}}^{\times}$ not depending on $y$, we have, by (\ref{eq:3.17}),
+\begin{equation}
+\begin{array}{cc}
+&a_{\nu}(y,{1\over{2}}+ir,k)a_{\nu '}(y',{1\over{2}}-ir,-k)\\
+&\quad =C\sqrt{y_1y_2y'_1y'_2}\cdot K_{\alpha - 1/2}(\pi y_1|\nu |)
+K_{\alpha - 1/2}(\pi y'_1|\nu '|)K_{\beta - 1/2}(\pi y_2|\overline{\nu}|)
+K_{\beta - 1/2}(\pi y'_2|\overline{\nu} '|)\\
+&\quad =4C\sqrt{{\mu_1\mu_2\mu '_1\mu '_2\over{\nu \nu '\overline{\nu}\overline{\nu} '}}}\cdot
+K_{\alpha - 1/2}(2\pi\mu_1)
+K_{\alpha - 1/2}(2\pi\mu '_1)K_{\beta - 1/2}(2\pi\mu_2)
+K_{\beta - 1/2}(2\pi \mu '_2),
+\end{array}
+\label{eq:3.34}
+\end{equation}
+where
+$$
+\mu_1:=|\nu |y_1/2,\ \mu_2 := 
+|\overline{\nu}|y_2/2,\ \mu '_1 := |\nu '|y'_1,\
+\mu '_2:= |\overline{\nu} '|y'_2.
+$$
+By the formula following (\ref{eq:1.7}), it is easy to see that
+$$
+\int_0^{\infty} \int_0^{\infty} K_{\alpha - 1/2}(2\pi x)^2
+K_{\beta - 1/2}(2\pi y)^2\ dxdy=
+{(\pi /8)^2\over{\cosh[\pi (r+ {\pi k\over{2\log\epsilon}})]^2}}.
+\label{eq:3.35}
+$$
+This fact will be used later.
+
+In the twisted case, one has, for some constant $C' = C'(k,r,\nu,\nu ')
+\in {\Bbb{C}}^{\times}$
+independent of $y$,
+\begin{equation}
+\begin{array}{cc}
+&a_{\nu}(y,{1\over{2}}+ir,k)a_{\nu '}(y',{1\over{2}}-ir,k)\\
+&\quad =C\sqrt{y_1y_2y'_1y'_2}\cdot K_{\alpha - 1/2}(\pi y_1|\nu |)
+K_{\alpha - 1/2}(\pi y'_1|\nu '|)K_{\beta - 1/2}(\pi y_2|\overline{\nu}|)
+K_{\beta - 1/2}(\pi y'_2|\overline{\nu} '|)\\
+&\quad =4C'\sqrt{{\mu_1\mu_2\mu '_1\mu '_2\over{\nu \nu '\overline{\nu}\overline{\nu} '}}}\cdot
+K_{\alpha - 1/2}(2\pi \mu_1)
+K_{\alpha - 1/2}(2\pi\mu '_1)K_{\beta - 1/2}(2\pi \mu_2)
+K_{\beta - 1/2}(2\pi \mu '_2),
+\end{array}
+\label{eq:3.36}
+\end{equation}
+where, as above,
+$$
+\mu_1:=|\nu |y_1/2,\ \mu_2 := |\overline{\nu}|y_2/2,\ \mu '_1 := |\nu '|y'_1,\
+\mu '_2:= |\overline{\nu} '|y'_2.
+$$
+
+Now we turn to the $f_j$. Those $f_j \in L_{res}^2(F,dz)$ 
+may be ignored,
+as they must be constant and we have assumed 
+$\nu \not= 0,\ \nu ' \not= 0$. For
+those $f_j \in L_{cusp}^2(F,dz)$, we have
+\begin{equation}
+f_j(z) = \sum_{\nu} A_{\nu}(y,j)e_{\nu}(x),
+\label{eq:3.37}
+\end{equation}
+where $A_{\nu}$ is given by (\ref{eq:2.49}). 
+By the results of section 3, we have
+
+\begin{equation}
+\begin{array}{cc}
+&A_{\nu}(y,j)\overline{A_{\nu '}(y',j)}\\
+&\quad = \rho_j(\nu)\overline{\rho_j(\nu ')}
+\sqrt{y_1y_2y'_1y'_2}\times \\
+&\ \ \ \ \ \ \ \ \ \ \ \ \ \times K_{ir_{1j}}(\pi y_1|\nu |)
+K_{ir_{1j}}(\pi y'_1|\nu '|)K_{ir_{2j}}(\pi y_2|\overline{\nu}|)
+K_{ir_{2j}}(\pi y'_2|\overline{\nu} '|)\\
+&\quad =4\rho_j(\nu)\overline{\rho_j(\nu ')}
+\sqrt{{\mu_1\mu_2\mu '_1\mu '_2\over{\nu \nu '\overline{\nu}\overline{\nu} '}}}\times \\
+&\ \ \ \ \ \ \ \ \ \ \ \ \ \times
+K_{ir_{1j}}(2\pi \mu_1)
+K_{ir_{1j}}(2\pi\mu '_1)K_{ir_{2j}}(2\pi \mu_2)
+K_{ir_{2j}}(2\pi \mu '_2),
+\end{array}
+\label{eq:3.38}
+\end{equation}
+in the notation above. Combining the spectral decomposition with 
+(\ref{eq:3.35}, \ref{eq:3.38}),
+we find that the $f_j \in L^2_{cusp}(F,dz)$ contribute (in the 
+untwisted case)
+
+\begin{equation}
+\sum_{j}h(\lambda_j^{(1)},\lambda^{(2)}_j)
+\rho_j(\nu)\overline{\rho_j(\nu ')}
+K_{ir_{1j}}(2\pi \mu_1)
+K_{ir_{1j}}(2\pi\mu '_1)K_{ir_{2j}}(2\pi \mu_2)
+K_{ir_{2j}}(2\pi \mu '_2),
+\label{eq:3.39}
+\end{equation}
+and the Eisenstein--Maass series contribute
+
+\begin{equation}
+\begin{array}{cc}
+&(4\pi\sqrt{D}\log\epsilon )^{-1}\sum_{k=-\infty}^{\infty}
+\int_{-\infty}^{\infty} C_{\nu,\nu'}(k,r)
+h(\lambda_1(r,k),\lambda_2(r,k))\times \\
+&\quad \quad \ \ \ \ \ \ \ \ \ \ \ \ \times
+K_{ir}(2\pi \mu_1)
+K_{ir}(2\pi\mu '_1)K_{ir}(2\pi \mu_2)
+K_{ir}(2\pi \mu '_2)\ dr,\end{array}
+\label{eq:3.40}
+\end{equation}
+where
+$$
+\begin{array}{c}
+\alpha :=  {1\over{2}}+ir+{i\pi k\over{2\log\epsilon}}\\
+\beta := \overline{\alpha} =
+ {1\over{2}}-ir-{i\pi k\over{2\log\epsilon}},\\
+\lambda_1:=-(s+{i\pi k\over{2\log\epsilon}})
+(s+{i\pi k\over{2\log\epsilon}}-1),\\
+\lambda_2:=-(s-{i\pi k\over{2\log\epsilon}})
+(s-{i\pi k\over{2\log\epsilon}}-1).
+\end{array}
+$$
+Finally, (\ref{eq:3.7a}) contributes to the untwisted case
+
+\begin{equation}
+\begin{array}{cc}
+&{1\over{16D}}\sqrt{{\nu \nu '\overline{\nu} '\overline{\nu}}\over{\mu_1\mu_2\mu '_1\mu '_2}}
+\sum_{(c)}S(\nu,\nu ';c)\int_{{\rrr}^2}\int_{{\rrr}^2}
+k\big(z,\left( \begin{array}{cc} 0 & -1/c \\ c&0  \end{array}\right) z'\big)
+\overline{e_{\nu}(x)}e_{\nu '}(x')\ dxdx'\\
+&\quad\quad +\delta_{\nu,\nu'}(y_1y_2y'_1y'_2)^{-1}c_{\nu}(y,y')
+\end{array}
+\label{eq:3.41}
+\end{equation}
+Here we have cancelled
+$4|\nu \nu '\overline{\nu} '\overline{\nu}|^{-1/2}
+(\mu_1\mu_2\mu '_1\mu '_2)^{-1/2}$
+from both sides of the spectral decomposition and the usual
+assumptions on $\nu ,\ \nu '$ are in force.
+
+In the twisted case the terms are
+\begin{equation}
+\sum_{j}h(\lambda_j^{(2)},\lambda^{(1)}_j)
+\rho_j(\nu)\overline{\rho_j(\nu ')}
+K_{ir_{1j}}(2\pi \mu_1)
+K_{ir_{1j}}(2\pi\mu '_1)K_{ir_{2j}}(2\pi \mu_2)
+K_{ir_{2j}}(2\pi \mu '_2);
+\label{eq:3.42}
+\end{equation}
+
+\begin{equation}
+\begin{array}{cc}
+& {1\over{4\pi\sqrt{D}\log\epsilon }}\sum_{k=-\infty}^{\infty}
+\int_{-\infty}^{\infty} C_{\nu,\nu'}'(k,r)
+h^{\tau}(\lambda_1(r,k),\lambda_2(r,k))\times \\
+&\quad \quad \quad \ \ \ \ \ \ \ \ \ \ \ \ \ \times
+K_{ir}(2\pi \mu_1)
+K_{ir}(2\pi\mu '_1)K_{ir}(2\pi \mu_2)
+K_{ir}(2\pi \mu '_2)\ dr;
+\end{array}
+\label{eq:3.43}
+\end{equation}
+and,
+
+\begin{equation}
+\begin{array}{cc}
+&{1\over{16D}}
+\sqrt{ {{\nu \nu '\overline{\nu}\overline{\nu} '}
+\over{\mu_1\mu_2\mu '_1\mu '_2}}}
+\sum_{(c)}S^{\tau}(\nu,\nu ';c)\int_{{\rrr}^2}\int_{{\rrr}^2}
+k\big(z,\left(\begin{array}{cc} 0&-1/c \\ c&0 \end{array} \right) 
+T_{\tau}z'\big)
+\overline{e_{\nu}(x)}e_{\nu '}(x')\ dxdx'\\
+&\quad\quad +\delta_{\nu,\overline{\nu'}}(y_1y_2y'_1y'_2)^{-1}
+c^\tau_{\nu}(y,y').
+\end{array}
+\label{eq:3.44}
+\end{equation}
+Here again, the usual assumptions on $\nu ,\ \nu '$ remain in force.
+
+\subsection{The real quadratic Kuznetsov-Bruggeman formula}
+
+In the untwisted case, one must simply integrate
+$$
+(\ref{eq:3.39})+(\ref{eq:3.40})=(\ref{eq:3.41})+
+(\ref{eq:3.7b})
+$$
+over the quarter--plane $\mu_1 = \mu '_1>0,\ \mu_2 = \mu '_2>0$, assuming that
+the
+interchange order of integration is justified for our fixed $\nu,\ \nu '\in
+{{\cal O}_K}^{\wedge}$, and
+using the two--dimensional analog of the result 
+in the appendix to section 1 to
+express the formula in its final form. The interchange of orders of
+integration can be verified just as in the $SL(2,{{\zzz}})$ case
+(see the appendix to section 1). For (\ref{eq:3.39}), we obtain
+
+\begin{equation}
+\left({\pi\over{8}}\right)^2\sum_j h(\lambda_j^{(1)},\lambda_j^{(2)})
+{{\rho_j(\nu)\overline{\rho_j(\nu ')}}
+\over{\cosh(\pi r_{1j})\cosh(\pi r_{2j})}},
+\label{eq:3.45}
+\end{equation}
+whereas (\ref{eq:3.40}) yields
+
+\begin{equation}
+\left({\pi\over{8}}\right)^2(4\pi\sqrt{D}\log\epsilon )^{-1}
+\sum_{k=-\infty}^{\infty} \int_{-\infty}^{\infty}
+C(k,r)h(\lambda_1(r,k),\lambda_2(r,k))
+{dr\over{\cosh[\pi (r+ {\pi k\over{2\log\epsilon}})]^2}},
+\label{eq:3.46}
+\end{equation}
+and finally, if $\nu \nu '$ is totally positive then 
+(\ref{eq:3.41}) formally yields
+(by (\ref{eq:3.26}))
+$$
+{1\over{8D}}\sqrt{\nu \nu '\overline{\nu}\overline{\nu} '}\cdot \sum_{(c)}
+{S(\nu,\nu ';c)\over{N(c)^2}}
+{(Zk)}^{\wedge}\big({2\pi\sqrt{\nu \nu '}\over{c}},
+{2\pi\sqrt{\overline{\nu} '\overline{\nu}}\over{\overline{c}}}\big).
+$$
+Let $\phi_J(r_1,r_2)$ and $\phi_H(x_1,x_2)$ be the obvious two-variable
+generalizations of the transforms defined in (\ref{eq:1.10}).
+Since, for $h(r_1,r_2)=\phi_J(r_1,r_2)$, the appendix to section 2
+yields the identity
+$$
+{4x_1x_2\over{\pi^4}}{(Zk)}^{\wedge}(x_1,x_2)=\phi_H(x_1,x_2),
+$$
+(see (\ref{eq:3.25}) for the definitions),the contribution of
+(\ref{eq:3.41}) may be rewritten
+\begin{equation}
+{\pi^4\over{32D}}\cdot \sum_{(c)}
+{S(\nu,\nu ';c)\over{N(c)}}
+\phi_H\big({{2\pi\sqrt{\nu \nu '}\over{c}}},
+{{2\pi\sqrt{\overline{\nu} '\overline{\nu}}\over{c}}}\big).
+\label{eq:3.47}
+\end{equation}
+The {\bf real quadratic Kutznetsov formula} is the identity
+$$
+(\ref{eq:3.45})+(\ref{eq:3.46}) = 
+(\ref{eq:3.47})+\delta_{\nu,\nu'}k_0(0,0),
+$$
+assuming $\nu\nu'$ is totally positive.
+
+In the twisted case, we integrate over
+the quarter--plane $\mu_1 = \mu '_2 >0,\ \mu_2 = \mu '_1 >0$, formally
+interchanging orders of integration. Again, the 
+validity of this can be
+verified by the method in the appendix to section 2. 
+The contribution of (\ref{eq:3.42}) is
+
+\begin{equation}
+\sum_j h(\lambda_j^{(2)},\lambda_j^{(1)})
+\rho_j(\nu)\overline{\rho_j(\nu ')}R_j^2,
+\label{eq:3.48}
+\end{equation}
+where
+$$
+R_j := \int_0^{\infty} K_{ir_{1j}}(2\pi x)K_{ir_{2j}}(2\pi x)\ dx.
+$$
+If $|Re\,r_{1j}|+|Re\,r_{2j}|<1$, this has an expression in terms
+of $\Gamma-$functions and Gauss' hypergeometric function: from
+\cite{GR} p. 693, we have
+\begin{equation}
+\begin{array}{cc}
+&\int_0^{\infty} K_{\mu}(x)K_{\nu}(x)\ dx\\
+\quad &= {1\over{4\sqrt{\pi}}}\Gamma\big( {1+\mu+\nu \over{2}}\big)
+\Gamma\big( {1-\mu+\nu \over{2}}\big)
+\Gamma\big( {1+\mu-\nu \over{2}}\big)
+\Gamma\big( {1-\mu-\nu \over{2}}\big)
+F\big( {1+\mu+\nu \over{2}}, {1-\mu+\nu \over{2}};1;1\big),
+\end{array}
+\label{eq:3.49}
+\end{equation}
+for $|Re\,\mu|+|Re\,\nu|<1$. The asymptotic behavior of this can be
+completely determined (in fact, in  \cite{EMOT} p. 371, one can find an
+expression for this as a product of $\Gamma$-functions alone). Since $K_{ir}$ 
+is even in $r$, corresponding to
+(\ref{eq:3.43}) we have the contribution
+\begin{equation}
+\left({\pi\over{8}}\right)^2(4\pi\sqrt{D}\log\epsilon )^{-1}
+\sum_{k=-\infty}^{\infty} \int_{-\infty}^{\infty}
+C'(k,r)h^{\tau}(\lambda_1(r,k),\lambda_2(r,k))
+{dr\over{\cosh[\pi (r+ {\pi k\over{2\log\epsilon}})]^2}},
+\label{eq:3.50}
+\end{equation}
+whereas (\ref{eq:3.44}) 
+yields, if $N\overline{\nu} '$ is totally positive,
+the contribution
+\begin{equation}
+{\pi^4\over{32D}}\cdot \sum_{(c)}
+{S^{\tau}(\nu,\nu ';c)\over{N(c)^2}}
+{(Zk^{\tau})}^{\wedge}\big( {{2\pi\sqrt{\nu \nu '}\over{c}}},
+ {{2\pi\sqrt{\overline{\nu}'
+\overline{\nu}}\over{\overline{c}}}}\big)\,.
+\label{eq:3.51}
+\end{equation}
+Unfortunately, we have not been able
+to apply the result of the appendix to section 2 to rewrite 
+(\ref{eq:3.51}) in an
+explicit form useful for applications. The {\bf twisted
+real quadratic Kuznetsov formula} is
+$$
+(\ref{eq:3.48})+(\ref{eq:3.50}) = 
+(\ref{eq:3.51}) +\delta_{\nu,\overline{\nu'}}k_0(0,0),
+$$
+assuming that $\nu \overline{\nu} '$ is totally positive.
+
+

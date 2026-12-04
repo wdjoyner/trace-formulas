@@ -1,0 +1,680 @@
+\documentstyle[amsfonts,12pt]{article}
+%\usepackage{amsfonts}
+
+\newtheorem{theorem}{Theorem} 
+\newtheorem{corollary}[theorem]{Corollary} 
+\newtheorem{conjecture}[theorem]{Conjecture} 
+\newtheorem{lemma}[theorem]{Lemma} 
+\newtheorem{proposition}[theorem]{Proposition} 
+\newtheorem{definition}[theorem]{Definition} 
+\newtheorem{example}[theorem]{Example} 
+\newtheorem{exercise}[theorem]{Exercise} 
+\newtheorem{axiom}{Axiom} 
+\newtheorem{remark}{Remark} 
+\def\ppp{{\mathbb{P}}}
+\def\aaa{{\mathbb{A}}}
+\def\fff{{\mathbb{F}}}
+\def\qqq{\mathbb{Q}}
+\def\rrr{\mathbb{R}}
+\def\ccc{\mathbb{C}}
+\def\zzz{\mathbb{Z}}
+\def\nnn{\mathbb{N}}
+\def\pf{{\bf proof}:\ }
+\def\qed{$\Box$}
+
+\begin{document}
+
+\author{David Joyner}
+\title{On the Kuznetsov-Bruggeman Formula
+for a Hilbert Modular Surface
+Having One Cusp}
+\date{1987}
+\maketitle
+
+\tableofcontents
+
+\begin{abstract}
+Let $K = {\Bbb Q}(\sqrt{D}),\  D \equiv 2,3 ({\rm mod}\ 4)$ 
+square--free, be a real quadratic extension of ${\Bbb{Q}}$ with
+ring of integers ${\cal O}_K = {\Bbb{Z}} +\sqrt{D}{\Bbb{Z}}$ and let 
+$\Gamma = PSL(2,{\cal O}_K)$.
+This paper
+\footnote{This paper was published in Math. Z. \underbar{203}
+in 1990 and retyped in LaTeX in 1997 with corrections
+included. I thank Professors Bruggemann and
+Miatello for pointing out a gap in the original
+estimates. Originally supported by an NSF fellowship.}
+is devoted to a derivation (using
+an unpublished method of Don Zagier) of
+the untwisted and twisted Kuznetsov-Bruggeman formulas for
+$\Gamma\setminus H^2$, where $H$ denotes the complex
+upper half plane.
+\end{abstract}
+
+\section{Introduction}
+
+Let $K = {\Bbb Q}(\sqrt{D}),\  D \equiv 2,3 ({\rm mod}\ 4)$ 
+square--free, be a real quadratic extension of ${\Bbb{Q}}$ with
+ring of integers ${\cal O}_K = {\Bbb{Z}} +\sqrt{D}{\Bbb{Z}}$ and let 
+$\Gamma := PSL(2,{\cal O}_K)$. For the
+purpose of investigating the spectrum of the Laplacian, the 
+Selberg trace
+formula
+and Kuznetsov--Bruggeman (relative trace) formula have proved
+useful (see \cite{Sel}, \cite{Br1}, \cite{Br2}, and \cite{Kuz}) and,
+because of the lifting theory of Saito--Shintani--Langlands
+\cite{Sa} involving the ``twisted'' version of the Selberg trace
+formula, there is reason to hope that the ``twisted'' version
+of Kuznetsov's formula on $\Gamma\setminus H^2$ may also prove useful (see
+\cite{Ye} for an application of the adelic version of the
+Kuznetsov-Bruggeman formula, which H. Jacquet refers to as the ``relative trace
+formula'',  to quadratic base change).
+Additionally, it may be of interest to extend the theory of
+Deshoulliers-Iwaniec \cite{DI} to the real quadratic case; this paper
+hopefully
+constitutes a small step in this direction, as our formula is as
+explicit as \cite{Kuz} Theorems 1,2.
+
+As the title indicates, this paper is devoted to a derivation (using
+an unpublished method of Don Zagier) of
+the untwisted and twisted Kuznetsov-Bruggeman formulas for
+$\Gamma\setminus H^2$. (Unfortunately, the form of the twisted
+formula below is not as explicit as the twisted formula since
+I have not been able to
+obtain a simple expression for the ``Kloosterman sum term''.)
+Section 1 begins with D. Zagier's method, in the classical case of
+$SL(2,{\Bbb{Z}})\setminus H$.
+Since his method
+is unpublished, I included details in this section.
+The appendix to section 2, which is the only part of this paper
+to contain anything really new,
+addresses two issues: (1) it discusses a technical
+question relating (D. Zagier's \cite{Z2} computation of) the function
+$$
+Z_s k(g) = \int_{\Gamma\setminus H^2} k(gz,z)y^s\, dz\, ,
+$$
+to the ``Kuznetsov transform''
+$$
+\phi_H(x):= {2i\over{\pi}}\int_{-\infty}^{\infty}
+J_{2ir}(x){r\over{\cosh (\pi r)}} \phi_J (r)\ dr
+$$
+(see section 2 below), and (2) it verifies that a certain interchange of
+order of integration and summation is valid.
+In section 2 I recall the
+results leading to Selberg's spectral decomposition theorem for $\Gamma\setminus
+H^2$\, .  I have included most of the details since the twisted case required a
+slightly more ``symmetric'' form that what was available in
+\cite{Ef} or \cite{Zo}.
+Section 3 follows D. Zagier's method for $\Gamma\setminus H^2$,
+assuming for simplicity that
+$K$ has class number one, to derive the trace formula.
+In section 4, following
+a suggestion of Ram Murty, we turn to some of the
+simplest applications. This involves Poincar\'e series, inner product formulas,
+and sums of Kloosterman sums attached to a real quadratic field. A more
+detailed list of the topics is given in
+the table of contents below and the introduction to section 4.
+
+The Selberg trace formula for $D \equiv 2,3\pmod{4}$, with $K$
+having class number one, was derived explicitly in the classical
+language by P. Zograf \cite{Zo}.
+After this paper was written I. Efrat's book \cite{Ef}
+appeared, where the more general
+case of a totally real extension $K/{\Bbb{Q}}$ was dealt with, again, classically.
+Presumably, the results of this paper easily extend to the case
+of a totally real number field of class number one, using Efrat's, rather
+than Zograf's, spectral decomposition of the kernel function. These results
+should also extend to the case of arbitrary class number, but the added
+complications would probably not be so simple. The adelic form of the Selberg
+trace formula was, of course,
+derived earlier by Jacquet--Langlands, but since I follow D. Zagier's
+method to derive the Kuznetsov formula from the
+classical expression for the spectral decomposition of the kernel
+function, the adelic form is not needed here. I believe that
+S. Friedberg, D. Goldfeld,
+I. Piatetski--Shapiro, and P. Sarnak have independently derived
+versions of this formula for $GL(n)$ (for
+S.F. and D.G.) and $GL(2)$ over a number field (for I.P.--S. and P.S.).
+
+%%add references here
+
+\noindent
+{\bf Acknowledgement}: I want to thank Professor Don Zagier for showing me his
+method as well as guiding me into modular forms. I also want to thank
+Professor Roelof Bruggeman for encouragement, detailed criticisms, 
+and suggestions. He has proven
+\cite{Br3} a version of the Kuznetsov-Bruggeman formula
+in the real quadratic case using his method in \cite{Br2}. Finally, I thank
+the generous referee for correctly calculating the $\delta_{mn}$-term
+and for making many detailed suggestions which have
+substantially improved the manuscript. This paper
+was written at the Institute for Advanced Study while the author
+was supported by an NSF fellowship.
+
+\section{The case of $SL(2,{\Bbb{Z}})\setminus H$}
+
+It will be far more convenient for the reader who follows the Hilbert
+modular case of Zagier's method to have a clear idea about what happens
+in the relatively simpler case of $SL(2,{\Bbb{Z}})\setminus H$ (all the
+crucial ideas already occur in this setting, they just get
+more complicated in the case of $\Gamma \setminus H^2$).
+The results of this subsection are due to D. Zagier.
+
+Let me change notation a little, in this subsection only. Namely, let
+$G := PSL(2),\ \Gamma := G({\Bbb{Z}}),\ k \in C_c^{\infty}({\Bbb{R}})$, and
+$$
+\tilde{k}(z,z') := k\big({| z-z' |^2 \over{yy'}}\big),
+$$
+where $z =x+iy,\ z'=x'+iy'$. The invariant integral operator
+$$
+Kf(z) := \int_{H} \tilde{k}(z,z')f(z')\ dz'
+$$
+satisfies $Kf = h(r)f$, for all eigenfunctions $f$ of the Laplacian
+$\Delta := -y^2\big( {\partial^2 \over{\partial x^2}} +
+{\partial^2 \over{\partial y^2}}\big),$ with eigenvalue
+$1/4 + r^2$. Here $h$ is the Selberg transform.
+We have
+$$
+Q(w):=\int_w^\infty {{h(t)}\over{\sqrt{t-w}}}dt,\ \
+k(t):={1\over \pi}\int_{t}^\infty {Q'(w)\over{\sqrt{w-t}}}dw,
+$$
+and
+$$
+h(r):=\int_{-\infty}^\infty Q(e^u+e^{-u}-2)e^{iru}du,\ \
+Q(e^u+e^{-u}-2):={1\over{ 2\pi}}\int_{-\infty}^\infty h(r)e^{iru}dr.
+$$
+One has the following fact about the functions $k,\ h,\ g$,
+and $Q$:
+\begin{lemma}
+\label{lemma:1.1} (\cite{Z1}, p. 320) The conditions
+\begin{itemize}
+\item
+ $k(x) <<_{\epsilon} x^{-{1+\theta \over{2}}+\epsilon}$, for each 
+$\epsilon >0$,
+\item
+ $Q(w) <<_{\epsilon} w^{-\theta /2 +\epsilon}$, for each $\epsilon >0$,
+\item 
+$h(r)$ is holomorphic in ${\rm Im}\,r| < \theta /2$,
+\end{itemize}
+are all equivalent.
+\end{lemma}
+
+Let
+$$
+k_{\Gamma}(z,z') := \sum_{\gamma \in \Gamma} \tilde{k}(z,\gamma z'),
+$$
+be the kernel function for $K$ on $L^2 (\Gamma \setminus H)$. The
+{\bf Selberg spectral decomposition} states that (see, e.g.,
+\cite{Z2} (2.31), \cite{Kub}, or \cite{DI})
+\begin{equation}
+\begin{array}{cc}
+k_{\Gamma}(z,z') = &\sum_{j=1}^{\infty} h(r_j)u_j(z)\overline{u_j(z')}
++{3 \over{\pi}}h(i/2)\\
+ &+{1 \over{4\pi}}\int_{-\infty}^{\infty}
+E(z,{1\over 2}+it)E(z',{1\over 2}-it)h(t)\ dt,
+\end{array}
+\label{eq:1.2}
+\end{equation}
+where $\{u_j\}_{1}^{\infty}$ form an orthonormal basis 
+for the Maass forms of weight zero with $r_j$ defined by
+$\Delta u_j = (1/4 + ir_j^2)u_j$, and where
+$$
+E(z,s) := {y^s \over{2}}
+\sum_{\tiny{\begin{array}{c}c,d \in {\Bbb{Z}}\\ (c,d)=1\end{array}}} 
+|cz+d|^{-2s}
+$$
+is the Eisenstein series. The $u_j(z)$ have a Fourier expansion
+of the form
+\begin{equation}
+u_j(z) = \sqrt{y}\sum_{n \not= 0} 
+\rho_j(n)K_{i{r_j}}(2\pi |n|y)e^{2\pi inx},
+\label{eq:1.3}
+\end{equation}
+whereas the Fourier expansion of $E(z,s)$ can be 
+read off from (see, e.g., \cite{Z2} (2.6))
+\begin{equation}
+\begin{array}{cc}
+E^*(z,s) =& \zeta^*(2s)y^s + \zeta^*(2s-1)y^{1-s}\\
+ &+2\sqrt{y}\sum_{n=1}^{\infty} n^{s-1/2}\sigma_{1-2s}(n)
+K_{s-1/2}(2\pi ny)e^{2\pi nx},
+\end{array}
+\label{eq:1.4}
+\end{equation}
+where $E^*(z,s) := \pi^{-s}\Gamma (s)\zeta (2s)E(z,s) = E^*(z,1-s),
+\ \zeta^*(s) := \pi^{-s/2}\Gamma (s/2)\zeta (s) = \zeta^*(1-s) ,\
+\sigma_s (n) := \sum_{d|n} d^s$, and
+$$
+K_z(t) := \int_0^{\infty} e^{-t\cosh u}\cosh(zu)\ du,\ \ t>0.
+$$
+Now substitute these Fourier expansions into the above identity for
+$k_{\Gamma}(z,z')$ and comparing Fourier coefficients of
+$e^{2\pi i(nx-mx')},\ m > 0,\ n > 0$, we find that
+\begin{equation}
+\begin{array}{cc}
+&{1 \over{\sqrt{yy'}}}\int_0^1 \int_0^1
+e^{-2\pi i(nx - mx')}k_{\Gamma}(x+iy,x'+iy')\ dxdx'\\
+&\quad =\sum_{j=1}^{\infty} h(r_j)\rho_j(n)\overline{\rho_j (m)}
+K_{i{r_j}}(2\pi ny)K_{i{r_j}}(2\pi my') \\
+&\quad \quad +{1 \over{\pi}}\int_{-\infty}^{\infty}
+{(n/m)^{ir}\sigma_{-2ir}(n)\sigma_{2ir}(m) \over{|\zeta (1+2ir)|^2}} h(r)
+{K_{ir}(2\pi ny)K_{ir}(2\pi my')\over{(\cosh(\pi r))^{-1}}}\ dr,
+\end{array}
+\label{eq:1.5}
+\end{equation}
+since $|\Gamma (1/2+it)|^2 = \pi/\cosh(\pi t)$. Let $\gamma_{c,d}$ be
+any representative of the form
+$$
+\left(\begin{array}{cc} *&*\\c&d\end{array}\right) \in \Gamma,
+$$
+for $c\not= 0$.
+By the Bruhat decomposition, replacing $x$ by $x- {a \over{c}}$ 
+(using the $\Gamma$-invariance of $\tilde{k}$) and
+$x'$ by $x' + {d\over{c}}$ (using the translation invariance of
+$dx$),
+the left--hand side is, neglecting the ``c=0 term'', given by
+\begin{equation}
+\begin{array}{cc}
+&{1 \over{\sqrt{yy'}}}\int_{-\infty}^{\infty}\int_{-\infty}^{\infty}
+e^{-2\pi i(nx-mx')}\sum_{c=1}^{\infty} 
+\sum_{\tiny{\begin{array}{c} d(\bmod{c})\\ (c,d)=1\end{array}}}
+\tilde{k}(x+iy,\gamma_{c,d}(x'+iy'))\ dxdx'\\
+&={1 \over{\sqrt{yy'}}}\sum_{c=1}^{\infty}
+\Big(\sum_{\tiny{\begin{array}{c} 
+d(\bmod{c})\\ ad \equiv 1(\bmod{c})\end{array}}}
+e^{2\pi i({na+md\over{c}})}\Big)
+\int_{-\infty}^{\infty} e^{-2\pi i(nx-mx')}
+\tilde{k}(x+iy,{-{c^{-2}}\over{x'+iy'}})\ dxdx'.
+\end{array}
+\label{eq:1.6}
+\end{equation}
+The ``c=0 term'' of $k_\Gamma (z,z')$ is
+\[
+\begin{array}{cc}
+\sum_{\gamma\in\Gamma_0}\tilde{k}(z,\gamma z')
+&=\sum_{b\in {\Bbb{Z}}}k({(x-x'+b)^2+(y-y')^2\over{2yy'}})\\
+&=\sum_\ell c_\ell(y,y')e^{2\pi i \ell (x-x')},
+\end{array}
+\]
+where
+$$
+c_\ell(y,y'):=\int_{-\infty}^{\infty}
+e^{2\pi i\ell u} {k}({{u^2+(y-y')^2}\over{yy'}})\ du.
+$$
+In the expression (\ref{eq:1.6}), set 
+$\lambda := ny,\ \lambda ' := my'$, and
+replace $x,\ x'$ by ${1\over{c}}\cdot \sqrt{m\over{n}}\cdot x,\
+{1\over{c}}\cdot \sqrt{n\over{m}}\cdot x'$ respectively, so
+that (as vectors in ${\Bbb{R}}^2$) a simple computation shows that
+$$
+(x+iy,{-{c^{-2}}\over{x'+iy'}}) \longmapsto
+{1\over{c}}\cdot \sqrt{m\over{n}}\cdot (x+{ic\lambda\over{\sqrt{mn}}},
+{-1\over{x'+ {ic\lambda '\over{\sqrt{mn}}}}}).
+$$
+Taking $\lambda =\lambda'$, we have
+\begin{equation}
+\begin{array}{cc}
+&\sum_{j=1}^{\infty}h(r_j)\rho_{j}(n)\overline{\rho_{j}(m)}
+    K_{ir_j}(2\pi \lambda)^2\\
+&\quad \quad +{1\over{\pi}}\int_{-\infty}^{\infty}
+    {{(n/m)^{ir}\sigma_{-2ir}(n)
+\sigma_{2ir}(m)}\over{|\zeta (1+2ir)|^2}}
+    h(r){{K_{ir}(2\pi \lambda)^2}
+    \over{(\cosh(\pi r))^{-1}}}\ dr\\
+&\quad ={\sqrt{mn\over{\lambda^2}}}\sum_{c=1}^{\infty}
+   {S(n,m;c)\over{c^2}}\int_{-\infty}^{\infty}
+\int_{-\infty}^{\infty}
+   e^{-2\pi i{\sqrt{mn}\over{c}}(x-x')}
+   \tilde{k}\Big(x+{ic\lambda\over{\sqrt{mn}}},
+   {-1\over{x'+ {ic\lambda \over{\sqrt{mn}}}}}\Big)\, dxdx'\\
+   &\quad\quad +\delta_{mn}\int_{-\infty}^{\infty}
+k(u^2)e^{2\pi i\lambda u}du.
+\end{array}
+\label{eq:1.7}
+\end{equation}
+Notice that the extra factor of $y$ in the last (``c=0'') 
+term of (\ref{eq:1.7})
+has been cancelled by the $1/\sqrt{yy'}$ factor in (\ref{eq:1.5}). Here
+$$
+S(m,n;c) := \sum_{a \pmod{c}),\ a\overline{a} \equiv 1(\bmod{c})}
+e^{2\pi i(am+\overline{a}n)/c)}.
+$$
+
+Integrate both sides of (\ref{eq:1.7}) from
+$\lambda = 0$ to $\lambda = \infty$. Let me assume that the
+interchange of integrals with respect to $\lambda$ and with respect to
+$x,\ x'$ is valid. This assumption will be verified later, see the
+appendix. Using
+$$
+\int_{0}^{\infty} K_{ir}(2\pi \lambda)^2\ d\lambda
+={\pi \over{8\cosh(\pi r)}},
+$$
+we find that
+\begin{equation}
+\begin{array}{cc}
+&\sum_{j=1}^{\infty} {h(r_j)\over{\cosh(\pi r_j)}}\rho_{j}(n)
+      \overline{\rho_{j}(m)}+{1\over{\pi}}\int_{-\infty}^{\infty}
+     {{(n/m)^{it}\sigma_{-2it}(n)
+\sigma_{2it}(m)}\over{|\zeta(1+2it)|^2}}
+      h(t)\, dt\\
+&\quad\ \ = {8\over{\pi}}\sum_{c=1}^{\infty} 
+{\sqrt{mn}\over{c^2}}S(n,m;c)
+   \int_{-\infty}^{\infty} 
+\int_{0}^{\infty}\int_{-\infty}^{\infty}
+   e^{-2\pi i{\sqrt{mn}\over{c}}t} 
+\tilde{k}\left(x+iy+t,{-1\over{x+iy}}\right)
+   \, dx{dy\over{y}}dt\\
+   &\quad\quad\quad +{4\over \pi}\delta_{mn}k(0),
+\end{array}
+\label{eq:1.8}
+\end{equation}
+using the Fourier inversion formula for the $k(0)$ term. Writing
+$$
+k^*(x) := {2x\over{\pi^2}}\int_{-\infty}^{\infty} e^{ixt/2}(Zk)(t)\ dt,
+$$
+where $Zk(t) := \int_H \tilde{k}(z+t,-1/z)y\ dz$, the first term on
+the right hand side of (\ref{eq:1.8}) may be expressed as
+$$
+\sum_{c=1}^{\infty} {1\over{c}}S(n,m;c)k^*(4\pi {\sqrt{mn}\over{c}}).
+$$
+We can express the function $k^*(x)$ and the number $k(0)$ directly in terms
+of $h(r)$ as follows: By \cite{Z2} (4.12), $Zk(t)$ is given by
+$$
+Zk(t)={1\over 4}\int_{-\infty}^{\infty} u(t,r)h(r)dr,
+$$
+with
+$$
+u(t,r):=
+\left\{
+\begin{array}{cc}
+\cos (\alpha r),&{\rm if}\  2\leq |t|=\cosh (\alpha/2),\\
+{\cosh (\alpha r)\over{\cosh (\pi r)}},
+&{\rm if}\  2> |t|=\sin (\alpha/2),\ 0\leq \alpha\leq\pi.
+\end{array}
+\right.
+$$
+On the other hand, from \cite{GR}, \S 6.69, we have
+$$
+u(t,r)={ir\over{\cosh (\pi r)}}\int_0^{\infty}
+[J_{2ir}(x)-J_{-2ir}(x)]\cos ({tx\over 2}){dx\over x},
+$$
+so by the Fourier inversion formula we find that
+$$
+k^*(x)={i\over{\pi}}\int_{-\infty}^{\infty}
+[J_{2ir}(x)-J_{-2ir}(x)]{rh(r)\over \cosh(\pi r)}dr
+$$
+(see the appendix for more details).
+For $k(0)$ we have the formula (standard in the classical
+derivation of the Selberg trace formula, see \cite{Z2}, (2.24))
+$$
+k(0)={1\over 4\pi}\int_{-\infty}^{\infty}rh(r)\tanh(\pi r) dr.
+$$
+Summarizing, we have proved:
+\begin{theorem}
+\label{theorem:1.9} 
+Let $h(r)$ be even and holomorphic in
+$|{\rm Im }r|\leq 1/2 +\epsilon$ with 
+$|h(r)|<<_\epsilon |r|^{-2-\epsilon}$. 
+We have
+\begin{equation}
+\begin{array}{cc}
+&\sum_{j=1}^{\infty} {h(r_j)\over{\cosh(\pi r_j)}}\rho_{j}(n)
+      \overline{\rho_{j}(m)}+{1\over{\pi}}\int_{-\infty}^{\infty}
+     {{(n/m)^{it}\sigma_{-2it}(n)\sigma_{2it}(m)}\over{|\zeta(1+2it)|^2}}
+      h(t)\, dt\\
+&=\sum_{c=0}^\infty {S(n,m;c)\over c}k^*(4\pi {\sqrt{mn}\over c})
++{4\over \pi}\delta_{mn}k(0),
+\end{array}
+\end{equation}
+where $h(r),\ k(0),\ k^*(x)$ are related as above.
+\end{theorem}
+
+\begin{remark} 
+In practice, one sometimes is given $k^*$ and calculates or 
+estimates $h$ from that. For examples, see \cite{Kuz}, 
+subsection 5.5 below,
+\cite{DI} \S\S 4-7, or \cite{Z2}.
+\end{remark}
+
+On the other hand, {\bf Kuznetsov's formula} \cite{Kuz} states
+that
+\begin{equation}
+\begin{array}{cc}
+&\sum_{j=1}^{\infty} {\phi_J(r_j)\over{\cosh(\pi r_j)}} \rho_j(n)
+  \overline{\rho_j(m)}+{1\over{\pi}}\int_{-\infty}^{\infty}
+  {(n/m)^{it}\sigma_{-2it}(n)\sigma_{2it}(m)\over{|\zeta(1+2it)|^2}}
+  \phi_J(t)\ dt\\
+&\quad\quad =\sum_{c=1}^{\infty} {1\over{c}}S(n,m;c)
+\phi_H(4\pi {\sqrt{mn}\over{c}})
+  +{1\over{2\pi}}\delta_{mn}\int_0^{\infty} \phi (u)J_0(u)\ du,
+\end{array}
+\label{eq:1.10}
+\end{equation}
+where
+\begin{equation}
+\begin{array}{c}
+\phi_J(r) := {i\pi\over{2\sinh(\pi r)}} \int_0^{\infty}
+           (J_{2ir}(x) - J_{-2ir}(x))\phi (x){dx\over{x}},\\ \\
+\phi_H(x):={2i\over{\pi}}\int_{-\infty}^{\infty}
+           J_{2ir}(x){r\over{\cosh(\pi r)}}\phi_J(r)\ dr,
+\end{array}
+\end{equation}
+and $J_z(x)$ denotes the usual J--Bessel function.
+
+We show in the appendix, for all $\phi$ such that
+$\phi_J(r) = h(r)$, the identity $k^*(x) = \phi_H(x)$ holds.
+
+To complete the proof that Theorem
+\ref{theorem:1.9} and (\ref{eq:1.10}) are really the 
+same formula, one must verify that
+$$
+8 k(0)=\int_0^\infty \phi(x)J_0(x)dx,
+$$
+for $\phi$ as above satisfying $\phi_H(r)=h(r)$. However, 
+this identity follows immediately from \cite{Kuz} (6.33) 
+and the equation for $k(0)$ just above Theorem
+\ref{theorem:1.9}.
+
+\subsection{Appendix to \S2 : The Zagier transform}
+
+\subsubsection{An identity}
+
+The first object of this appendix is to show that, for 
+suitably ``nice'' functions
+(such as those obtained from the conditions imposed in \S3), 
+if $\phi$ is such that $h = \phi_J$ then
+
+\begin{equation}
+k^*(x)={2x\over{\pi^2}}(Zk)^{\wedge}(x) = \phi_H(x).
+\label{eq:A.1}
+\end{equation}
+Here the notation is as above. This follows
+almost immediately from a result of Zagier 
+\cite{Z2} (4.12),
+expressing the Zagier transform $Zk$ in terms of the 
+Selberg transform $h$.
+One must also use a formula for the Fourier 
+transform of $J_z(x)/x$, from
+\cite{GR}. The result (\ref{eq:A.1}) generalizes to $n$--dimensions, 
+in the obvious way,
+and it is the $2$--dimensional version which will be applied in \S4. 
+The hypotheses
+on $h,\ k$ are as in Theorem \ref{theorem:1.9}. 
+In particular, we will use the fact that
+$h(r)=h(-r)=h(\overline{r})$, for $|{\rm Im}\ r|<\theta$.
+
+\begin{lemma}
+\label{lemma:A.2} (\cite{Z2}, (4.12)) We have
+$$
+Zk(t) = 
+\left\{
+\begin{array}{cc}
+ {1\over{4}}\int_{-\infty}^{\infty} h(r)\cos (\alpha r)\ dr,
+& |t|=2\cosh (\alpha /2) \geq 2,\\
+{1\over{4}}\int_{-\infty}^{\infty}
+h(r){\cosh (\alpha r)\over{\cosh{(\pi r})}}\ dr,
+& |t| \leq 2,\ t=2\sin(\alpha /2),\ 0\leq\alpha\leq\pi .
+\end{array}
+\right.
+$$
+\end{lemma}
+
+From \cite{GR} \S 6.69, we obtain
+
+\begin{lemma}
+\label{lemma:A.3} 
+If $\epsilon > 0$ then
+$$
+\int_0^{\infty} J_{2ir+\epsilon}(x)\cos (xa/2) {dx\over{x}} =
+\left\{
+\begin{array}{cc}
+{\cos ((2ir+\epsilon )\sin^{-1}(\alpha /2))\over{2ir+\epsilon }},
+\ \ \ \ a \leq 2,\\
+{\cos(ir\pi + {\epsilon \pi \over{2}})
+\over{(2ir+\epsilon )(a/2 + 
+\sqrt{(a/2)^2-1})^{2ir+\epsilon }}},\ \ \ \ a \geq 2.
+\end{array}
+\right.
+$$
+Recall, ${2\over{a + \sqrt{a^2-4}}} = e^b$, where 
+$b = \cosh^{-1}(a/2)$.
+\end{lemma}
+
+Let
+\begin{equation}
+\phi_{H,\epsilon}(x) := {2i\over{\pi}}\int_{-\infty}^{\infty}
+J_{2ir+\epsilon}(x){r\over{\cosh (\pi r)}} \phi_J(r)\ dr,
+\label{eq:A.4}
+\end{equation}
+where $\phi_J$ is as in (\ref{eq:1.10}). This $\epsilon >0$ is 
+introduced in order that we may,
+after taking the Fourier transform of $\phi_{H,\epsilon}(x)/x$, 
+interchange the
+order of integration and apply Lemma \ref{lemma:A.2}.
+One may alternatively use the fact that, by Cauchy's residue theorem,
+$$
+\phi_{H}(x) = {2i\over{\pi}}\int_{-\infty}^{\infty}
+J_{2ir+\epsilon}(x)
+{r+i\epsilon /2\over{\cosh [\pi (r+i\epsilon /2)]}} 
+\phi_J(r+i\epsilon /2)
+\ dr,
+$$
+and, since $h(r+i\epsilon /2) = h(r-i\epsilon /2)$,
+$$
+Zk(t) = 
+\left\{
+\begin{array}{cc}
+{1\over{4}}\int_{-\infty}^{\infty} h(r+i\epsilon /2)
+\cos [(2ir+\epsilon )\cosh^{-1}(|t|/2)]\ dr,
+\ \ \ \ |t| \geq 2,\\
+{1\over{4}}\int_{-\infty}^{\infty}
+h(r+i\epsilon /2){\cos [(2ir+\epsilon)\sin^{-1}(t/2)]
+\over{\cosh [\pi (r+i\epsilon /2)]}}\ dr,
+\ \ \ \ |t| \leq 2.
+\end{array}
+\right.
+$$
+However, using (\ref{eq:A.4}), note that
+$$
+\lim_{\epsilon \rightarrow 0+} 
+\phi_{H,\epsilon}(x) = \phi_H(x),
+$$
+since dominated convergence allows us to take the limit under the
+integral. If $h(r)=\phi_J(r)$ then, by definition,
+$$
+\phi_{H,\epsilon}(x) := {2i\over{\pi}}\int_{-\infty}^{\infty}
+J_{2ir+\epsilon}(x){r\over{\cosh (\pi r)}} h(r)\ dr.
+$$
+To show that (\ref{eq:A.1}) holds, it is enough to 
+show that $(Zk)^\wedge (x)$ is $\pi^2/2$
+times the limit, as $\epsilon \rightarrow 0$, of the 
+inverse Fourier transform
+of $\phi_{H,\epsilon}(x)/x$. This is because one has 
+(by dominated convergence)
+\begin{equation}
+\lim_{\epsilon \rightarrow 0} \int_0^{\infty}
+e^{itx/2} \phi_{H,\epsilon}(x){dx\over{x}}
+= \int_0^{\infty}
+e^{itx/2} \lim_{\epsilon \rightarrow 0}
+\phi_{H,\epsilon}(x){dx\over{x}}\,.
+\label{eq:A.5}
+\end{equation}
+On the other hand, (\ref{eq:A.5}) can be computed from
+Lemma \ref{lemma:A.2}, from which the desired result follows.
+
+\subsubsection{Interchanging of orders of integration}
+
+Here we want to verify that
+\begin{equation}
+\begin{array}{cc}
+&\int_0^{\infty} \sum_{c \geq 1} {S(n,m,c)\over{c^2}}
+\int_{-\infty}^{\infty} \int_{-\infty}^{\infty}
+e^{-2\pi i{\sqrt{mn}\over{c}}(u-u')}\tilde{k}
+\big(u+i{c\lambda\over{\sqrt{mn}}},
+{-1\over{u+i{c\lambda\over{\sqrt{mn}}}}}\big)
+\ dudu'{d\lambda\over{\lambda}}\\
+&=\sum_{c \geq 1} {S(n,m,c)\over{c^2}}
+\int_{-\infty}^{\infty} \int_{-\infty}^{\infty}
+e^{-2\pi i{\sqrt{mn}\over{c}}(u-u')}
+\int_0^{\infty}\tilde{k}\big(u+i{c\lambda\over{\sqrt{mn}}},
+{-1\over{u+i{c\lambda\over{\sqrt{mn}}}}}\big)
+\ {d\lambda\over{\lambda}}dudu'.
+\end{array}
+\label{eq:A.6}
+\end{equation}
+This, in fact, converges absolutely for k such that $k \geq 0$ and
+$\phi_H^{(n)}(0) =0$ for $n=0,1,2,3$ (here $\phi^{(n)}$ denotes the
+$n^{th}$ derivative of $\phi$). 
+This set of $k$'s span a dense subspace of the
+space of $k$'s in Lemma \ref{lemma:1.1}.
+
+Let me first verify that
+\begin{equation}
+\begin{array}{cc}
+&\int_0^{\infty} \int_{-\infty}^{\infty} \int_{-\infty}^{\infty}
+e^{-2\pi i{\sqrt{mn}\over{c}}(u-u')}\tilde{k}\big(u+i{c\lambda\over{\sqrt{mn}}},
+{-1\over{u+i{c\lambda\over{\sqrt{mn}}}}}\big)\ dudu'{d\lambda\over{\lambda}}\\
+&= \int_{-\infty}^{\infty} \int_{-\infty}^{\infty}
+e^{-2\pi i{\sqrt{mn}\over{c}}(u-u')}
+\int_0^{\infty}\tilde{k}\big(u+i{c\lambda\over{\sqrt{mn}}},
+{-1\over{u+i{c\lambda\over{\sqrt{mn}}}}}\big)\ {d\lambda\over{\lambda}}dudu',
+\end{array}
+\label{eq:A.7}
+\end{equation}
+assuming $k$ is as above. 
+By the positivity of the kernel $\tilde{k}$, we have
+\begin{equation}
+\begin{array}{cc}
+&\int_0^{\infty} \int_{-\infty}^{\infty}
+\tilde{k}\big( u+t+iv,{-1\over{u+iv}}\big)
+\ du{dv\over{v}}\\
+&= \int_{-\infty}^{\infty} \int_0^{\infty}
+\tilde{k}\big(u+t+iv,{-1\over{u+iv}}\big)\ {dv\over{v}}du\\
+&=Zk(t).
+\end{array}
+\label{eq:A.8}
+\end{equation}
+By our assumption on $\phi_H,\ \hat{Zk}$ is smooth, so (integrating by parts,
+as usual) $Zk(t) << t^{-2}$ as t goes to infinity. In particular, the following
+integrals are absolutely convergent:
+$$
+\int_{-\infty}^{\infty}Zk(t)e^{ixt}\ dt =
+ \int_{-\infty}^{\infty} \int_0^{\infty}\int_{-\infty}^{\infty}
+\tilde{k}\big(u+t+iv,{-1\over{u+iv}}\big)\ dt{dv\over{v}}du.
+$$
+This verifies (\ref{eq:A.7}). Weil's bound for S(n,m,c) along with 
+(\ref{eq:A.7}), (\ref{eq:A.1}), and Lemma \ref{lemma:1.1} yields 
+(\ref{eq:A.6}).
+
+It should be remarked that, by using truncation operators, 
+Ye \cite{Ye}
+verifies interchange orders of integration. However, his ``relative
+trace formula'' appears to be somewhat different than ours.
+
+\input tr2_new.tex
+\input tr3_new.tex
+\input tr4_new.tex
+\input tr5_new.tex
+\input tr6_new.tex
+\input trr_new.tex
+
+\end{document}

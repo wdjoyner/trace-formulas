@@ -1,0 +1,683 @@
+
+\section{The method of Poincar\'e series and applications}
+
+\subsection{Introduction}
+
+This section briefly sketches the real quadratic analog of some of the
+parts of \cite{Kuz}.
+
+The purpose of this section is to discuss applications 
+to estimating eigenvalues
+of Maass wave forms for $SL(2,{\cal O}_K )$ and
+sums of Kloosterman sums. In 5.1, we compute the Fourier
+coefficients of the Poincar\'e series; in 5.2, we state the
+Petersson formula for the inner product of two Poincar\'e series, 
+involving ``real quadratic'' Kloosterman sums; in section 5.3, we 
+use the Selberg--Parseval equality (derived from the Selberg spectral
+decomposition) to obtain another inner product formula, involving
+Fourier coefficients of Eisenstein series and an orthonormal basis
+of cusp forms of weight zero; in 5.4, we obtain the estimate 
+\begin{equation}
+\begin{array}{cc}
+\sum_{r_{1j} \leq T_1}\sum_{r_{2j} \leq T_2}
+{{|\rho_j(\nu )|^2} \over{\cosh(\pi r_{1j})\cosh(\pi r_{2j})}}
+&= cD^{-1/2}T_1^2T_2^2 + O_{\epsilon,D}((T_1 T_2)^{1+\epsilon})+\\
+&\ \ \ \ \ \ \ \ \ \ +O_{\epsilon,D}(T_1 T_2 N(\nu )^{\epsilon} + N(\nu )^{1/2 + \epsilon}),
+\end{array}
+\label{eq:4.1}
+\end{equation}
+for $\nu$ totally positive, where $c>0$ is an absolute constant.
+This has the corollary
+\begin{equation}
+|\rho_j(\nu )| <<_{\epsilon,D} 
+\exp[\pi (r_{1j}+r_{2j})/2]\cdot N(\nu )^{1/4 +\epsilon},
+\label{eq:4.2}
+\end{equation}
+as $\nu \rightarrow \infty$ runs through totally positive elements. We 
+state the real quadratic Kuznetsov-Bruggeman trace formula 
+as Lemma \ref{lemma:4.22}, 
+in the form presented in \cite{Kuz} pp. 327-328. This 
+(untwisted) formula is, of course, exactly the same as that 
+obtained in the previous section
+by Zagier's method. In 5.5, we apply our trace formula to prove the
+following estimate:
+\begin{equation}
+\sum_{\tiny{\begin{array}{c} 
+0<c \leq T_1 \\ 0 < \overline{c} \leq T_2 \end{array}}}
+S(\nu ,\nu ', c)N(c)^{-1} 
+<<_{\epsilon,D,\nu ,\nu '} (T_1T_2)^{1/6 + \epsilon}+
+\sum_{\tiny{\begin{array}{c}  0<\lambda_j^{(1)}<1/4,\\
+0<\lambda_j^{(2)}<1/4\end{array}}}
+[(T_1T_2)^{2|r_{1j}|+\epsilon}+(T_1T_2)^{2|r_{2j}|+\epsilon}],
+\label{eq:4.3}
+\end{equation}
+where $\nu,\ \nu '$ are fixed and totally positive, and $T_1 \approx
+T_2 \approx T \rightarrow \infty$ are both of the same order of 
+magnitude.
+
+\subsection{ Fourier expansion of Poincar\'e series}
+
+The notation of the previous section is preserved. 
+Fix $\nu \in \hat{{\cal O}_K},
+\ z= (z_1,z_2) \in H^2$, 
+$s=(s_1,s_2) \in {{\Bbb{C}}}^2, {\rm Im}(s_i) > 1.$
+Let us denote the $\nu^{th}$ 
+{\bf non--holomorphic Poincar\'e series} by
+\begin{equation}
+U_{\nu}(z,s) := \sum_{\Gamma_{\infty}\setminus\Gamma}
+({\rm Im}\,\gamma z_1)^{s_1}({\rm Im}\,\overline{\gamma}z_2)^{s_2}
+e_{\nu}(\gamma z_1,\overline{\gamma}z_2),
+\label{eq:4.4}
+\end{equation}
+and let
+$$
+f_{\nu}(z,s,c) := \sum_{\mu \in {\cal O}_K} 
+|z_1 + \mu |^{-2s_1}|z_2 + \overline{\mu}|^{-2s_2}
+e_{\nu}\big({-1/c^2 \over{z_1 + \mu}}, {-1/\overline{c}^2 
+\over{z_2 + \overline{\mu}}}\big).
+$$
+We have then that
+\begin{equation}
+\begin{array}{c}
+U_{\nu}(z,s) = y_1^{s_1}y_2^{s_2}e_{\nu}(z) +\\
+ \ \ \ \ \ \ \ \ \ \ +
+\sum_{\tiny{\begin{array}{c}  
+c\not= 0,\\ c \in {\cal O}_K \end{array}}} 
+\big({y_1 \over{|c|^2}}\big)^{s_1}
+\big({y_2 \over{|\overline{c}|^2}}\big)^{s_2}
+\sum_{\tiny{\begin{array}{c}  
+c,\ d \pmod{c},\\ (c,d)=1,\\ c \in {\cal O}_K 
+\end{array}}}
+e_{\nu}(a/c,\overline{a}/\overline{c})
+f_{\nu}(z_1+d/c,z_2+\overline{d}/\overline{c},c,s).
+\end{array}
+\label{eq:4.5}
+\end{equation}
+Clearly $f_{\nu}(z)$ is ${\cal O}_K$--periodic in 
+$x = {\rm Re}(z)$, so it has a Fourier expansion,
+$$
+f_{\nu}(z,s,c) = \sum_{\alpha \in \hat{{\cal O}_K}}
+b_{\nu}(\alpha ,y,s,c)e_{\alpha }(x),
+$$
+where
+$$
+\begin{array}{cc}
+b_{\nu }(\alpha ,y,s,c) &:= \int \int_{\cal D} 
+f_{\nu }(x+iy,s,c)\overline{e_{\alpha }(x)}\ dx\\
+&= \int \int_{{\rrr}^2} |z_1|^{-2s_1}|z_2|^{-2s_2}
+e_{\nu }({-1/c^2 \over{z_1}},{-1/\overline{c}^2 \over{z_2}})
+\overline{e_{\alpha } (x)}\ dx.
+\end{array}
+$$
+Let
+$$
+J_{\nu,\alpha}(y_1,s_1,c) := y^{1-2s_1}\int_{{\rrr}}
+\exp i\pi [-\alpha \xi y_1 -{\nu /c^2 \over{(i+\xi)y_1}}]
+{d\xi \over{(1+\xi^2)^{s_1}}},
+$$
+and similarly for 
+$J_{\overline{\nu},\overline{\alpha}}(y_2,s_2,\overline{c})$.
+Then we have, after a simple change of variables,
+\begin{equation}
+\begin{array}{cc}
+b_{\nu}(\alpha ,y,s,c) 
+&= J_{\nu ,\alpha }(y_1,s_1,c)
+J_{\overline{\nu},\overline{\alpha}}(y_2,s_2,\overline{c}),\\
+U_{\nu}(z,s) 
+&= \sum_{\mu \in \hat{{\cal O}_K}}
+B_{\nu}(\nu,y,s)e_{\mu}(x),\\
+B_{\nu}(\mu,y,s)
+&= y_1^{s_1}y_2^{s_2}+\\
+&\ \ \ \ \ \ \ \ 
++\sum_{\tiny{\begin{array}{c}  
+c\not= 0 \\ c \in {\cal O}_K \end{array}}}
+S(\nu,\mu,c)|c|^{-2s_1}|\overline{c}|^{-2s_2}
+J_{\nu ,\mu }(y_1,s_1,c)
+J_{\overline{\nu},\overline{\mu}}(y_2,s_2,\overline{c}).
+\end{array}
+\label{eq:4.6}
+\end{equation}
+
+\subsection{Petersson inner product formula}
+
+For $\nu,\ \nu '$ totally positive, we will now compute the Petersson 
+inner product of two non-holomorphic Poincar\'e series, using the
+``unfolding--of--the--integral'' trick. Let ${\cal F}$ denote a 
+fundamental domain for $\Gamma \setminus H^2$.
+
+We have
+\begin{equation}
+\begin{array}{cc}
+&\int_{\Gamma\setminus H^2} U_{\nu}(z,s)
+\overline{U_{\nu '}(z,\overline{s'})}\ dz\\
+&= \sum_{\gamma \in \Gamma_{\infty}\setminus \Gamma}\int_{\cal F}
+U_{\nu}(z,s)({\rm Im}\,\gamma z_1)^{s'_1}
+({\rm Im}\,\overline{\gamma}z_2)^{s'_2}
+\overline{e_{\nu '}(\gamma z_1,\overline{\gamma} z_2)}\ dz\\
+&= \delta_{\nu,\nu '}\cdot \int_0^{\infty} \int_0^{\infty}
+y_1^{s_1+s'_1}y_2^{s_2+s'_2}\exp[-\pi (\nu 'y_1+\overline{\nu '}y_2)]
+{dy_1dy_2 \over{y_1^2y_2^2}}+\\
+&\ \ \ \ \ \ \ \ \ +
+\sum_{\tiny{\begin{array}{c}  c \not= 0 \\ c \in {\cal O}_K 
+\end{array}}}
+S(\nu ',\nu ,c)|c|^{-2s_1}|\overline{c}|^{-2s_2}
+\int_0^{\infty} \int_0^{\infty}
+y_1^{s'_1}J_{\nu,\nu '}(y_1,s_1,c)y_2^{s'_2}\times\\
+&\quad\quad\quad\quad\quad\quad\quad\quad\quad\quad\quad\quad\times
+J_{\overline{\nu},\overline{\nu '}}(y_2,s_2,\overline{c})
+\exp[-\pi (\nu 'y_1+\overline{\nu '}y_2)]
+{dy_1dy_2 \over{y_1^2y_2^2}}.
+\end{array}
+\label{eq:4.7}
+\end{equation}
+
+The first expression is of the form
+$$
+\delta_{\nu,\nu '}\pi^{2-s_1-s'_1-s_2-s'_2}
+\nu '^{1-s_1-s'_1}\overline{\nu '}^{1-s_2-s'_2}
+\Gamma (s_1+s'_1-1)\Gamma (s_2+s'_2-1),
+$$
+after a simple change of variables. The second expression is more 
+complicated and a non--trivial change of variables is required.
+Following pp. 315-320 of Kuznetsov \cite{Kuz}, let us first consider
+an integral arising in the last expression in (\ref{eq:4.7}):
+\begin{equation}
+\begin{array}{cc}
+&\int_{{\rrr}} \int_0^{\infty} 
+y_1^{s'_1-s_1-1}\exp[-i\pi (\xi y_1\nu ' 
++ {\nu /c^2\over{y_1(i+\xi )}})]
+e^{-\pi \nu 'y_1}\ dy_1{d\xi \over{(1+\xi^2)^{s_1}}}\\
+&=\int_{{\rrr}} \int_0^{\infty} 
+y_1^{s'_1-s_1-1}
+\exp[-\pi (i\xi y_1\nu ' + y_1\nu ' + {\nu /c^2\over{y_1(1-i\xi )}})]
+\ dy_1{d\xi \over{(1+\xi^2)^{s_1}}}.
+\end{array}
+\label{eq:4.8}
+\end{equation}
+Note that $y_1\nu ' (1+i\xi ) + {\nu \over{c^2(1-i\xi )y_1}} 
+={\sqrt{\nu\nu '}\over{|c|}}\sqrt{1+i\xi \over{1-i\xi}}(v_1 +1/v_1),
+$ 
+where we have changed variables: 
+$v_1:=y_1\sqrt{\nu '/\nu}|c|\sqrt{1+\xi^2},
+\ \ dy_1 = \sqrt{\nu/\nu '}|c|^{-1}(1+\xi^2)^{-1/2}dv_1.$
+
+With this change of variables, now use
+\begin{equation}
+K_s(z) = {1\over{2}}\int_0^{\infty} \exp{-{z\over{2}}(u+1/u)}
+{du\over{u^{s+1}}},\ \ \ {\rm Re}\,z>0,
+\label{eq:4.9}
+\end{equation}
+to express (\ref{eq:4.8}) 
+in terms of a K--Bessel function with a complex 
+argument. (This can then be re--expressed in terms of J--Bessel
+functions of real arguments, as in \cite{Kuz} pp. 319-320.) 
+The integral (\ref{eq:4.8}) is equal to
+$$
+2\nu^{(s'_1-s_1)/2}\nu '^{\ (s'_2-s_2)/2}|c|^{-s_1-s'_1}
+\int_{{\rrr}} (1+\xi^2)^{-(s_1+s'_1)/2}
+K_{s_1-s'_1}(2\pi {\sqrt{\nu\nu '}\over{|c|}}
+\sqrt{1+i\xi \over{1-i\xi}})
+\ d\xi.
+$$
+A similar expression holds for the term analogous to 
+(\ref{eq:4.8}) obtained by
+replacing $\nu$ by $\overline{\nu}$, etc. In terms of the function
+$\Phi$ in \cite{Kuz}, (4.9) p. 315, we have
+$$
+\begin{array}{cc}
+&2|c|^{-s_1-s'_1}\big({\nu '\over{\nu}}\big)^{(s_1-s'_1)/2}
+\int_{{\rrr}} (1+\xi^2)^{-(s_1+s'_1)/2}
+K_{s_1-s'_1}(2\pi {\sqrt{\nu\nu '}\over{|c|}}
+\sqrt{1+i\xi \over{1-i\xi}})
+\ d\xi\\
+&\quad\quad =\big({\nu '\over{\nu}}\big)^{(s_1-s'_1)/2}
+{2^{3-s_1-s'_1}\over{\sin \pi (s_1 -s'_1)}}|c|^{-s_1-s'_1}
+\Phi (s_1,s'_1;2\pi {\sqrt{\nu\nu '}\over{|c|}}).
+\end{array}
+$$
+A similar expression holds for the analogous term involving
+$\overline{\nu},\ \overline{\nu '}$, etc.. Collecting these
+computations together, we arrive at the following 
+
+\begin{theorem} {\bf Petersson inner product formula}
+\begin{equation}
+\begin{array}{cc}
+&(U_{\nu}(*,s),U_{\nu '}(*,\overline{s'}))\\
+&\quad\quad = \delta_{\nu,\nu '}\pi^{2-s_1-s'_1-s_2-s'_2}
+\nu^{1-s_1-s'_1}\overline{\nu}^{1-s_2-s'_2}
+\Gamma (s_1+s'_1-1)\Gamma (s_2+s'_2-1)+\\
+&\ \ \ \ \ \ +\big({\nu '\over{\nu}}\big)^{(s_1-s'_1)/2}
+\big({\overline{\nu '}\over{\overline{\nu}}}\big)^{(s_2-s'_2)/2}
+{2^{6-s_1-s'_1-s_2-s'_2}\over{\sin \pi (s_1 -s'_1)\sin \pi (s_2-s'_2)}}
+\times\\
+&\quad\quad\times
+\sum_{\tiny{\begin{array}{c}  
+c \not= 0 \\ c \in {\cal O}_K \end{array}}}
+{S(\nu ',\nu, c) \over{|c|^{s_1+s'_1}|\overline{c}|^{s_2+s'_2}}}
+\Phi (s_1,s'_1;2\pi {\sqrt{\nu\nu '}\over{|c|}})
+\Phi (s_2,s'_2;2\pi {\sqrt{\overline{\nu}\overline{\nu '}}
+\over{|\overline{c}|}}).
+\end{array}
+\label{eq:4.10}
+\end{equation}
+\end{theorem}
+
+\subsection{An application of the Selberg--Parseval equality}
+
+For any $f,\ g \in L^2({\cal F},dz)$, we have the {\bf Selberg--
+Parseval equality} 
+
+\begin{equation}
+(f,\, g) = \sum_{j=1}^{\infty} (f,\, \phi_j)\overline{(g,\, \phi_j)}+
+c(D)\cdot \sum_{k=-\infty}^{\infty} \int_{-\infty}^{\infty}
+(f,\, E(*,1/2 + ir,k))\overline{(g,\, E(*,1/2 + ir,k))}\ dr,
+\label{eq:4.11}
+\end{equation}
+where $c(D) := 1/(4\pi\sqrt{D}\log \epsilon )$.
+Applying this to $f(z) := U_{\nu}(z,s),\ g(z) := U_{\nu '}(z,s')$,
+we must compute, after unfolding the integral, the inner product
+\begin{equation}
+\begin{array}{cc}
+(U_{\nu}(*,s),\phi_j)
+&=\int_0^{\infty}\int_0^{\infty} y_1^{s_1-2}y_2^{s_2-2}
+   \int \int_{\cal D} e_{\nu}(z)\overline{\phi_j(z)}\ dx\ dy\\
+&=\int_0^{\infty}\int_0^{\infty} y_1^{s_1-2}y_2^{s_2-2}
+   e_{\nu}(iy_1,iy_2) \int \int_{\cal D} e_{\nu}(x)\overline{\phi_j(z)}
+   \ dx\ dy\\
+&=2\sqrt{D}(\pi \nu )^{1/2-s_1}(\pi\overline{\nu})^{1/2-s_2}
+   \overline{\rho_j(\nu )} \times \\
+&\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 
+   \times\int_0^{\infty}\int_0^{\infty}
+   e^{-y_1-y_2}\overline{K_{ir_{ij}}(y_1)K_{ir_{2j}}(y_2)}
+   y_1^{s_1-3/2}y_2^{s_2-3/2}\ dy_1dy_2.
+\end{array}
+\label{eq:4.12}
+\end{equation}
+Since (\cite{GR}, \S 4.62 pp. 712, 
+Re$(\alpha ) > |{\rm Re}(\beta)|$)
+$$
+\int_0^{\infty} x^{\alpha -1}e^{-x}K_{\beta}(x)\ dx
+= {\sqrt{\pi}\over{2^{\alpha}}}
+{\Gamma (\alpha + \beta )\Gamma (\alpha - \beta )
+\over{\Gamma (\alpha + 1/2)}},
+$$
+we obtain
+\begin{equation}
+\begin{array}{cc}
+&(U_{\nu}(*,s),\phi_j)\\
+&\quad =(2\pi )^{2-s_1-s_2}\sqrt{D}\nu^{1/2 - s_1}\overline{\nu}^{1/2-s_2}
+\times\\
+&\quad\times{{\Gamma (s_1-1/2+ir_{1j})\Gamma (s_1-1/2-ir_{1j})
+\Gamma (s_2-1/2+ir_{2j})\Gamma (s_2-1/2-ir_{2j})}
+\over{\Gamma (s_1)\Gamma (s_2)}}
+\overline{\rho_j(\nu )}.
+\end{array}
+\label{eq:4.13}
+\end{equation}
+Define the coefficients $a_{\nu}(r,y,k),\ c_{\nu}(r,k)$ by
+\begin{equation}
+\begin{array}{cc}
+a_{\nu}(r,y,k) 
+&:= {1\over{2\sqrt{D}}}\int \int_{\cal D}
+E(x+iy,1/2 + ir, k)\overline{e_{\nu}(x)}\ dx\\
+&=:c_{\nu}(r,k)\sqrt{y_1y_2}K_{\alpha-1/2}(\pi |\nu |y_1)
+K_{\beta-1/2}(\pi |\overline{\nu}|y_2),
+\end{array}
+\label{eq:4.14}
+\end{equation}
+so
+\begin{equation}
+\begin{array}{cc}
+E(z,s,k) 
+&= {\rm constant\ term } +\\
+&\ \ \ \ \ \ \ \ +\sum_{\nu \in \hat{{\cal O}_K }}
+c_{\nu}(r,k)\sqrt{y_1y_2}K_{\alpha-1/2}(\pi |\nu |y_1)
+K_{\beta-1/2}(\pi |\overline{\nu }|y_2)e_{\nu }(x)\,.
+\end{array}
+\label{eq:4.15}
+\end{equation} 
+Similarly, we obtain
+\begin{equation}
+\begin{array}{cc}
+&(U_{\nu}(*,s),E(*,1/2+ir,k))\\
+&\quad =(2\pi )^{2-s_1-s_2}\sqrt{D}\nu^{1/2 - s_1}\overline{\nu}^{1/2-s_2}
+\times\\
+&\quad\times {{\Gamma (s_1-1+\alpha )\Gamma (s_1-1-\alpha )
+\Gamma (s_2-1+\beta )\Gamma (s_2-1-\beta )}
+\over{\Gamma (s_1)\Gamma (s_2)}}
+\overline{c_{\nu}(r,k)}\,.
+\end{array}
+\label{eq:4.16}
+\end{equation}
+Putting these results together, we obtain the
+
+\begin{theorem} {\bf Selberg--Parseval inner product formula}
+\begin{equation}
+\begin{array}{cc}
+&(U_{\nu}(*,s),U_{\nu '}(*,\overline{s'}))\\
+&=2\sqrt{D}\pi^{2-s_1-s'_1-s_2-s'_2}(\nu\nu ')^{(1-s_1-s'_1)/2}
+(\overline{\nu}\overline{\nu '})^{(1-s_2-s'_2)/2}
+({\nu\over{\nu '}})^{(s'_1-s_1)/2}
+({\overline{\nu}\over{\overline{\nu '}}})^{(s'_2-s_2)/2}\times \\
+&\ \ \ \ \times\Big\{\sum_{j=1}^{\infty} \rho_j(\nu )
+\overline{\rho_j (\nu ')}\Lambda (s,r_{1j}) 
+\overline{\Lambda (s',r_{2j})} + \\
+&\ \ \ \ \ \ \ \ + \sum_{k=-\infty}^{\infty} \int_{{\rrr}}
+c_{\nu}(r,k)\overline{c_{\nu '}(r,k)}\Lambda (s,(\alpha-1/2)/i) 
+\overline{\Lambda (s',(\beta-1/2)/i)}\ dr \Big\}.
+\end{array}
+\label{eq:4.17}
+\end{equation}
+\end{theorem}
+
+Combining this inner product formula with the Petersson inner product 
+formula we will obtain a special case of the Kuznetsov trace formula
+(see Lemma \ref{lemma:4.22} below).
+
+To prepare for this, first note that
+\begin{equation}
+\Lambda (1+it,1-it,r) = 
+{\pi \sinh (\pi t) \over{t\cosh (\pi r)}}H(r,t),
+\label{eq:4.18}
+\end{equation}
+where
+$$
+H(r,t) := {\cosh (\pi r) \over{\cosh \pi (r+t) \cosh \pi (r-t)}}.
+$$
+In case $s_1 = 1+it_1 = \overline{s_1},\ s_2 = 1+it_2 
+= \overline{s_2}$,
+the Petersson inner product formula reads
+\begin{equation}
+\begin{array}{cc}
+&(U_{\nu}(*,1+it_1,1-it_2),U_{\nu '}(*,1-it_1,1+it_2))\\
+& \quad = \delta_{\nu,\nu '}\pi^{-2}
+\nu^{-1}\overline{\nu}^{-1}
+\Gamma (1)^2+
+\big({\nu '\over{\nu}}\big)^{it_1}
+\big({\overline{\nu '}\over{\overline{\nu}}}\big)^{it_2}
+{2^{2}\over{\sin \pi (it_1)\sin \pi (it_2)}}\times\\
+&\quad\quad\quad\times
+\sum_{\tiny{\begin{array}{c}  
+c \not= 0 \\ c \in {\cal O}_K \end{array}}}
+{S(\nu ',\nu, c) \over{N(c)^{2}}}
+\Phi (1+it_1,1-it_1;2\pi {\sqrt{\nu\nu '}\over{|c|}})
+\Phi (1+it_2,1-it_2;2\pi {\sqrt{\overline{\nu}\overline{\nu '}}
+\over{|\overline{c}|}}),
+\end{array}
+\label{eq:4.19}
+\end{equation}
+where
+\begin{equation}
+\Phi (1+it,1-it,x) := \pi \sin (i\pi t)
+\int_1^{\infty}[J_{2it}(xu) - J_{-2it}(xu)]{du\over{u}}.
+\label{eq:4.20}
+\end{equation}
+The inner product formula (\ref{eq:4.17}) combined with the inner
+product formula (\ref{eq:4.19}) give
+
+\begin{lemma}
+\label{lemma:4.21}
+For $\nu,\ \nu '$ totally positive, 
+$|{\rm Im}\, t_i|<{1\over 4}$, we have
+$$
+\begin{array}{cc}
+&2\sqrt{D}{\sinh (\pi t_1)\sinh (\pi t_2)\over{t_1t_2}}
+\Big\{\sum_{j=1}^{\infty} \rho_j(\nu )
+\overline{\rho_j (\nu ')}\cosh (\pi r_{1j})^{-1}\cosh (\pi r_{2j})^{-1}
+H(r_{1j},t_1)H(r_{2j},t_2) + \\
+&\ \ + \sum_{k=-\infty}^{\infty} \int_{{\rrr}}
+c_{\nu}(r,k)\overline{c_{\nu '}(r,k)}H((\alpha-1/2)/i ,t_1)
+H((\beta-1/2)/i,t_2)\ dr \Big\}\\
+& =\delta_{\nu,\nu '}\Gamma (1)^2 + 
++\pi^2N(\nu )^{1/2}N(\nu ')^{1/2}\times\\
+&\times
+\sum_{\tiny{\begin{array}{c}  
+c \not= 0 \\ c \in {\cal O}_K \end{array}}}
+{S(\nu ',\nu, c) \over{N(c)^{2}}}
+\Phi (1+it_1,1-it_1;2\pi {\sqrt{\nu\nu '}\over{|c|}})
+\Phi (1+it_2,1-it_2;2\pi {\sqrt{\overline{\nu}\overline{\nu '}}
+\over{|\overline{c}|}}).
+\end{array}
+$$
+\end{lemma}
+This is the real quadratic analog of \cite{Kuz}, Lemma 4.5 p. 323.
+
+\subsection{Mean--square estimates and the trace formula}
+
+Multiply both sides of Lemma \ref{lemma:4.21} by $t_1t_2$ 
+and then integrate over
+$0 \leq t_i \leq T_i$, for $\nu = \nu '$, or, equivalently, take
+$h(r)=\int_0^T H(r,t)\sinh (\pi t)\ dt$ in the real-quadratic formula
+of \S 5.4 above. In either case, we obtain
+
+\begin{lemma}
+\label{lemma:4.22}
+$$
+\begin{array}{cc}
+&2\sqrt{D}\sum_{j=1}^{\infty} |\rho_j(\nu )|^2
+\cosh (\pi r_{1j})^{-1}\cosh (\pi r_{2j})^{-1}
+h_{T_1}(r_{1j})h_{T_2}(r_{2j}) + \\
+&\ \ \ \ \ \ \ \ + \sum_{k=-\infty}^{\infty} \int_{{\rrr}}
+|c_{\nu}(r,k)|^2 h_{T_1}(\alpha-1/2)/i)
+h_{T_2}(\beta-1/2)/i)\ dr\\
+&\quad ={1\over{4}}\Gamma (1)^2T_1^2T_2^2+\\
+&\ \ \ \ \ \ \ \ +\sum_{\tiny{\begin{array}{c}  
+c \not= 0 \\ c \in {\cal O}_K \end{array}}}
+{S(\nu ',\nu, c) \over{N(c)}}\int_0^{T_1} \int_0^{T_2}
+{t_1t_2\over{\cosh (\pi t_1)\cosh (\pi t_2)}}
+\Phi^* (2\pi {\sqrt{\nu\nu '}\over{|c|}},t_1)
+\Phi^* (2\pi {\sqrt{\overline{\nu}\overline{\nu '}}
+\over{|\overline{c}|}},t_2),
+\end{array}
+$$
+where
+$$
+\begin{array}{cc}
+h_T(r)
+&:= \int_0^T H(r,t)\sinh (\pi t)\ dt,\\
+\Phi^* (x,t) &:=x\Phi (1+it,1-it,x).
+\end{array}
+$$
+\end{lemma}
+
+Following \cite{Kuz} p. 324, we obtain
+
+\begin{lemma}
+\label{lemma:4.23}
+For $\nu \in \hat{{\cal O}_K}$ totally positive,
+$$
+\begin{array}{cc}
+\sum_{r_{1j} \leq T_1}\sum_{r_{2j} \leq T_2}
+{{|\rho_j(\nu )|^2} \over{\cosh(\pi r_{1j})\cosh(\pi r_{2j})}}
+&= {\pi\over{2\sqrt{D}}}T_1^2T_2^2 
++ O_{\epsilon,D}((T_1 T_2)^{1+\epsilon})+\\
+&\ \ \ \ \ \ \ \ \ \ 
++O_{\epsilon,D}(T_1 T_2 N(\nu )^{\epsilon} + N(\nu )^{1/2 + \epsilon}).
+\end{array}
+$$
+\end{lemma}
+
+\begin{corollary}
+\label{cor:4.24} (\cite{Kuz} p. 327)
+As $\nu \rightarrow \infty$ 
+runs through totally positive elements, we have
+$$
+|\rho_j(\nu )| <<_{\epsilon,D} 
+e^{\pi (r_{1j}+r_{2j})/2}N(\nu )^{1/4 + \epsilon}.
+$$
+\end{corollary}
+
+\subsection{Estimating sums of Kloostermann sums}
+
+From section 3, we recall the real quadratic
+version of the Kuznetsov-Bruggeman formula:
+
+\begin{theorem}
+\label{theorem:4.25}
+Let $h(r_1,r_2)=h_1(r_1)h_2(r_2)$, with each $h_i$
+as in Theorem \ref{theorem:1.9}. 
+For $\nu,\ \nu ' \in \hat{{\cal O}_K}$ totally positive,
+we have
+$$
+\begin{array}{cc}
+&\sum_{j=1}^{\infty} \rho_j(\nu )\overline{\rho_j(\nu ')}
+\cosh (\pi r_{1j})^{-1}\cosh (\pi r_{2j})^{-1}
+h(r_{1j},r_{2j}) + \\
+&\ \ \ \ \ \ \ \ + c\sum_{k=-\infty}^{\infty} \int_{{\rrr}}
+c_{\nu}(r,k)\overline{c_{\nu '}(r,k)}
+h(\alpha-1/2)/i),(\beta-1/2)/i)\ dr\\
+&\quad\quad =\delta_{\nu,\nu '}c'\int_{-\infty}^{\infty} \int_{-\infty}^{\infty}
+\tanh (\pi t_1)\tanh (\pi t_2)t_1t_2h_1(t_1)h_2(t_2)\ dt_1dt_2+\\
+&\ \ \ \ \ \ \ \ +
+c''\sum_{\tiny{\begin{array}{c}  
+c \not= 0 \\ c \in {\cal O}_K 
+\end{array}}}
+{S(\nu ',\nu, c) \over{N(c)}}
+k^* (2\pi {\sqrt{\nu\nu '}\over{|c|}},
+2\pi {\sqrt{\overline{\nu}\overline{\nu '}}
+\over{|\overline{c}|}}),
+\end{array}
+$$
+where
+$$
+k^* (x_1,x_2):=
+{2i\over \pi}^2
+\int_{{\rrr}} \int_{{\rrr}}J_{2it_1}(x_1)J_{2it_2}(x_2)
+{t_1t_2h(t_1,t_2)\over{\cosh (\pi t_1)\cosh (\pi t_2)}}\ dt_1dt_2,
+$$
+and the $c,\ c',\ c''$ are certain constants, depending at most on $D$. The
+values of these constants are given in section 3 above. (Their values won't be 
+needed for the application below.)
+\end{theorem}
+
+For estimates on Kloostermann sums
+\footnote{The estimates given in the original version of
+the paper contain a gap and are valid only under the assumption
+that either both $\lambda_j^{(1)}$ and
+$\lambda_j^{(2)}$ are exceptional or both are not
+(i.e., ``mixed'' type eigenvalues don't exist)
+I am grateful to Professors Bruggemann and
+Miatello for pointing this out.}
+, see
+Bruggemann and Miatello,
+``Sum formula for $SL_2$ over a number field
+and Selberg type estimates for exceptional
+eigenvalues,'' Geometric and Functional Analysis,
+\underbar{8}(1998).
+
+We apply this to prove the following estimate:
+\begin{lemma}
+Assume that either both $\lambda_j^{(1)}$ and
+$\lambda_j^{(2)}$ are exceptional or both are not
+(i.e., ``mixed'' type eigenvalues don't exist).
+\label{lemma:4.26}
+$$
+\sum_{\tiny{\begin{array}{c}  
+0<c \leq T_1 \\ 0 < \overline{c} \leq T_2 \end{array}}}
+S(\nu ,\nu ', c)N(c)^{-1} <<_{\epsilon,D,\nu ,\nu '} 
+(T_1T_2)^{1/6 + \epsilon}+
+\sum_{\tiny{\begin{array}{c}  
+0<\lambda_j^{(1)}<1/4,\\
+0<\lambda_j^{(2)}<1/4\end{array}}}
+[(T_1T_2)^{2|r_{1j}|+\epsilon}+(T_1T_2)^{2|r_{2j}|+\epsilon}],
+$$
+where $\nu,\ \nu '$ are fixed and totally positive, and $T_1 \approx
+T_2 \approx T \rightarrow \infty$ are both of the same order of 
+magnitude.
+\end{lemma}
+
+\noindent
+{\bf proof} Write $\phi=k^*$ and $\hat{\phi}=h$ in 
+Theorem \ref{theorem:4.25}.
+Pick two bump functions $\phi_1,\ \phi_2$ on ${\rrr}_+$ obtained
+by taking, in the
+notation of \cite{Kuz} p. 333, $a = a_1 := 2\pi \sqrt{\nu \nu '},
+\ T = T_1$ for $\phi_1$ and taking 
+$a = a_2 := 2\pi \sqrt{\overline{\nu}\overline{\nu '}},\ T = T_2$
+for $\phi_2$. Now consider the bump function on ${\rrr}_+^2$ defined by
+$\phi (x_1,x_2) := \phi_1(x_1)\phi_2(x_2)$. Fix, for now, a
+$T_0 << T^{2/3+\epsilon}$ and consider the ``diamond''
+$$
+D(T_1,T_2):=\{c \in {\cal O}_K \ |\ T_1 < c < T_1+T_0,
+\ T_2 < \overline{c} < T_2+T_0\}.
+$$
+Using Weil's bound for $S(\nu, \nu ',c)$, on easily finds that
+\begin{equation}
+\sum_{c \in D(T_1,T_2)}
+|S(\nu ,\nu ', c)|N(c)^{-1} <<_{\epsilon ,D,\nu ,\nu '} 
+T_0^2(T_1T_2)^{-1/2 + \epsilon}.
+\label{eq:4.27}
+\end{equation}
+Set
+$$
+Z_{\nu ,\nu '}(\phi ) :=
+\sum_{\tiny{\begin{array}{c}  
+c \not= 0 \\ c \in {\cal O}_K \end{array}}}
+{S(\nu ,\nu ',c)\over{N(c)}}\phi \Big({2\pi \sqrt{\nu\nu '}\over{|c|}},
+{2\pi \sqrt{\overline{\nu}\overline{\nu '}}\over{|\overline{c}|}}\Big),
+$$
+and
+$$
+S_{\nu ,\nu '}(T_1,T_2) := 
+\sum_{\tiny{\begin{array}{c}  
+0<c \leq T_1 \\ 0 < \overline{c} \leq T_2 \end{array}}}
+S(\nu ,\nu ', c)N(c)^{-1}.
+$$
+From (\ref{eq:4.27}), we obtain
+\begin{equation}
+|Z_{\nu ,\nu '}(\phi ) - S_{\nu ,\nu '}(T_1,T_2)|
+<<_{\epsilon ,D,\nu ,\nu '} T_0(T_1T_2)^{-1/2 + \epsilon}.
+\label{eq:4.28}
+\end{equation}
+By definition of $\phi$ and $\phi_H$, Kuznetsov's argument 
+\cite{Kuz} p. 333,
+gives
+\begin{equation}
+|Z_{\nu ,\nu '}(\phi ) - Z_{\nu ,\nu '}(\phi_H)|
+<< \sqrt{\nu\nu '}.
+\label{eq:4.29}
+\end{equation}
+(The key point is to keep in mind that the variables of $\phi$ are
+separated.) Fix, for the moment, any $M_1,\ M_2 > 1$. The definitions 
+of $\phi$ and $h$ along with the two--variable
+version of Kuznetsov's argument \cite{Kuz} p. 334, gives
+\begin{equation}
+\sum_{\tiny{\begin{array}{c}  
+r_{1j} \leq M_1 \\ r_{2j} \leq M_2 \end{array}}}
+|{\rho_j(\nu )\overline{\rho_j(\nu ')}\over{\cosh (\pi r_{1j})
+\cosh (\pi r_{2j})}}
+h(r_{1j},r_{2j})|
+<<\sqrt{M_1M_2}+
+\sum_{\tiny{\begin{array}{c}  0<\lambda_j^{(1)}<1/4,\\
+0<\lambda_j^{(2)}<1/4\end{array}}}
+[(T_1T_2)^{2|r_{1j}|+\epsilon}+(T_1T_2)^{2|r_{2j}|+\epsilon}],
+\label{eq:4.30}
+\end{equation}
+and
+\begin{equation}
+\sum_{\tiny{\begin{array}{c}  
+r_{1j} \geq M_1 \\ r_{2j} \geq M_2 \end{array}}}
+|{\rho_j(\nu )\overline{\rho_j(\nu ')}\over{\cosh (\pi r_{1j})^{-1}
+\cosh (\pi r_{2j})^{-1}}}
+h(r_{1j},r_{2j})|
+<<{T_1T_2\over{T_0^2\sqrt{M_1M_2}}}.
+\label{eq:4.31}
+\end{equation}
+By putting together Theorem \ref{theorem:4.25}, 
+(\ref{eq:4.31}), we obtain
+\[
+\begin{array}{c}
+S_{\nu ,\nu '}(T_1,T_2)
+<<_{D,\epsilon ,\nu ,\nu '} T_0^2(T_1T_2)^{-1/2 + \epsilon}+ \\
+\sqrt{M_1M_2}+
+{T_1T_2\over{T_0^2\sqrt{M_1M_2}}}
++\sum_{\tiny{\begin{array}{c}  
+0<\lambda_j^{(1)}<1/4,\\
+0<\lambda_j^{(2)}<1/4\end{array}}}
+[(T_1T_2)^{2|r_{1j}|+\epsilon}+(T_1T_2)^{2|r_{2j}|+\epsilon}].
+\end{array}
+\]
+Taking $M_1 = M_2 = T/T_0,\ T_0 = T^{2/3 + \epsilon}$ gives the result
+stated in Lemma \ref{lemma:4.26}. $\Box$ 
+
+

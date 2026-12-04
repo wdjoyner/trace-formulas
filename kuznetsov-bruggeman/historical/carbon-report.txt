@@ -1,0 +1,357 @@
+## Referee Report: *On the Kuznetsov-Bruggeman Formula for a Hilbert Modular Surface Having One Cusp*
+
+This 1997 LaTeX retyping of David Joyner's 1990 *Mathematische Zeitschrift* paper derives the untwisted and twisted Kuznetsov-Bruggeman trace formulas for $\Gamma \backslash H^2$, where $\Gamma = PSL(2, \mathcal{O}_K)$ for a class-number-one real quadratic field $K = \mathbb{Q}(\sqrt{D})$ with $D \equiv 2, 3 \pmod 4$. While the overarching strategy—adapting Don Zagier's unpublished kernel-integration method from $SL(2, \mathbb{Z})$ to Hilbert modular surfaces and pairing it with Poincaré series applications—is mathematically sound and already amended to close a gap in the original 1990 eigenvalue estimates, **the 1997 retyped manuscript suffers from severe transcription errors, broken internal cross-references, and algebraic slips in the formulas that significantly impair both local correctness and readability**.
+
+---
+
+### 1. Mathematical & Formulaic Correctness Issues
+
+Several equations contain substantive mathematical errors—likely introduced or compounded during the 1997 retyping—that go beyond benign typos and break the literal validity of the stated identities:
+
+* **Eigenvalue equations and Selberg transform parameters:**
+* **Page 5 (below Eq. 2.1):** The Laplacian eigenvalue for Maass forms is written as $\Delta u_j = (1/4 + i r_j^2) u_j$ instead of $(1/4 + r_j^2) u_j$.
+* **Page 19 (Lemmas 3.7 & 3.8) vs. Page 20 & 28:** Lemmas 3.7 and 3.8 define the Selberg transform as a function of the Laplacian eigenvalues $\lambda_1, \lambda_2$, writing $Kf = h(\lambda_1, \lambda_2)f$. However, on p. 20 (the Fourier transform definition of $h(r)$) and p. 28 (Eq. 3.37, where $h(r + \frac{\pi k}{2\log\epsilon}, r - \frac{\pi k}{2\log\epsilon})$ is integrated), $h$ is a function of the spectral parameters $(r_1, r_2)$ where $\lambda_j = 1/4 + r_j^2$. Section 4.3–4.4 (pp. 39–43) mixes both conventions interchangeably, writing $h(\lambda_j^{(1)}, \lambda_j^{(2)})$ in (4.38) and (4.44), then switching back to $h(r_{1j}, r_{2j})$ in Theorem 5.7 (p. 51).
+* **Page 30 (Theorem 3.18):** Part (a) (untwisted kernel $k_\Gamma$) mistakenly uses the twisted transform $h^\tau(\lambda_j^{(1)}, \lambda_j^{(2)})$ in the discrete sum and contains a stray $e$ inside $E_j(z, e\frac{1}{2}+ir, k)$. Conversely, Part (b) (twisted kernel $k_\Gamma^\tau$) writes $h^\tau(\lambda_j^{(2)}, \lambda_j^{(1)})$, which equals $h(\lambda_j^{(1)}, \lambda_j^{(2)})$ by Lemma 3.8—double-swapping the arguments back to the untwisted transform!
+
+
+* **Twisted Eisenstein & Maass Bessel indices (Section 4.3–4.4):**
+* **Pages 40–42:** In (4.34), $\alpha = \frac{1}{2} + ir + \frac{i\pi k}{2\log\epsilon}$ and $\beta = \overline{\alpha} = \frac{1}{2} - ir - \frac{i\pi k}{2\log\epsilon}$. Note that $\alpha - 1/2 = i(r + \frac{\pi k}{2\log\epsilon})$, whereas at the continuous parameter $\lambda_2(s,k)$ for $s = \frac{1}{2}+ir$, the second archimedean spectral parameter is $i(r - \frac{\pi k}{2\log\epsilon})$, *not* $\beta - 1/2 = -i(r + \frac{\pi k}{2\log\epsilon})$. Because $K_{-\nu}(x) = K_\nu(x)$, this sign slip is harmless when $k=0$, **but for $k \neq 0$**, $r + \frac{\pi k}{2\log\epsilon} \neq \pm(r - \frac{\pi k}{2\log\epsilon})$! Consequently, in (4.34), (4.39), (4.42), (4.45), and (4.49), the two Bessel orders are erroneously collapsed into a single $r$ or $\cosh[\pi(r + \frac{\pi k}{2\log\epsilon})]^2$ instead of the product $\cosh[\pi(r + \frac{\pi k}{2\log\epsilon})] \cosh[\pi(r - \frac{\pi k}{2\log\epsilon})]$.
+* **Page 43 (Eq. 4.49):** In the twisted case, one integrates over $\mu_1 = \mu_2' > 0$ and $\mu_2 = \mu_1' > 0$. Just as the discrete spectrum yields the cross-order integral $R_j = \int_0^\infty K_{ir_{1j}}(2\pi x)K_{ir_{2j}}(2\pi x)dx$ in (4.47) rather than $\cosh^{-1}$, the $k \neq 0$ continuous spectrum terms in (4.42) also pair *different* Bessel indices ($r + \frac{\pi k}{2\log\epsilon}$ with $r - \frac{\pi k}{2\log\epsilon}$) when integrated along $\mu_1 = \mu_2'$. Thus (4.49) cannot have the simple diagonal $\cosh^{-2}$ factor for $k \neq 0$; it must involve the same Gauss hypergeometric/Gamma integral $R(r, k)^2$ as (4.47)–(4.48).
+
+
+* **Unit actions and coset decompositions in $\Gamma = PSL(2, \mathcal{O}_K)$:**
+* **Page 25 (Eq. 3.31–3.33) & Page 27:** Grossencharacters $\xi_k(c)$ and $\xi_k(\nu)$ appear abruptly without ever being defined in the paper (presumably $\xi_k(\nu) = \vert{}\nu/\overline{\nu}\vert{}^{\frac{i\pi k}{2\log\epsilon}}$, which requires checking unit invariance modulo squares of units).
+* **Pages 32–34 (Lemma 4.1 & Eq. 4.7–4.11):** Equation (4.3) defines $\Gamma_\infty$ using $\epsilon^k$ on the diagonal, whereas (3.6) and (3.10) rightly note that diagonal matrices in $PSL(2, \mathcal{O}_K)$ have $\epsilon$ and $\epsilon^{-1}$, shifting $z_1$ by $\epsilon^2 z_1$ (which matches $\epsilon^{2k}$ on p. 21). In (4.7) and (4.9), the inner integral still contains an extraneous $\sum_{c,d}$ inside $\int_{\mathbb{R}^2}\int_{\mathbb{R}^2}$ even though $\sum_{(c)\neq 0}$ and the Kloosterman sum over $d \pmod c$ were already factored outside!
+* **Pages 33–34 ($c=0$ term & point-pair invariant):** On p. 16, $u(w,w') = \frac{\vert{}w-w'\vert{}^2}{yy'}$ has no factor of $2$ in the denominator, yet on pp. 33–34, the arguments of $k_0$ suddenly acquire a factor of $2$ in the denominator ($\frac{u_1^2 + (y_1-y_1')^2}{2y_1y_1'}$), and the sum over upper-triangular unit scalings $\left(\begin{smallmatrix}\epsilon & \zeta\epsilon^{-1} \\ 0 & \epsilon^{-1}\end{smallmatrix}\right) \in \Gamma_\infty$ is silently dropped when writing $\sum_{\gamma\in\Gamma_\infty} = \sum_{b\in\mathcal{O}_K}$ (for $\nu = \nu' \neq 0$, non-trivial units map $\nu \mapsto \epsilon^2\nu \neq \nu$, so only $\epsilon = \pm 1$ contributes to the $\delta_{\nu,\nu'}$ diagonal Fourier mode, **which is true**, *provided* one has unfolded one of the two $\mathcal{D}$ integrals against the unit group or restricted to a fundamental domain for translations rather than $F_\infty$—a subtle point never explained, especially since $\mathcal{D}$ is only the $x$-part of $F_\infty$).
+* **Pages 45–52 (Section 5):** In (5.4), $U_\nu(z,s)$ sums over $\Gamma_\infty \backslash \Gamma$, where $\Gamma_\infty$ includes units $\left(\begin{smallmatrix}\epsilon & * \\ 0 & \epsilon^{-1}\end{smallmatrix}\right)$. However, the summand $(Im\,\gamma z_1)^{s_1}(Im\,\overline{\gamma}z_2)^{s_2} e_\nu(\gamma z_1, \overline{\gamma}z_2)$ is **not invariant** under $\gamma \mapsto \left(\begin{smallmatrix}\epsilon & 0 \\ 0 & \epsilon^{-1}\end{smallmatrix}\right)\gamma$ (which scales $y_1 \mapsto \epsilon^2 y_1$, $y_2 \mapsto \epsilon^{-2} y_2$, and $\nu \mapsto \epsilon^2 \nu$). To converge and be well-defined, non-holomorphic Poincaré series for Hilbert modular groups must be summed over $\Gamma_0 \backslash \Gamma$ (the translation subgroup $\Gamma_0 = \{\left(\begin{smallmatrix}1 & b \\ 0 & 1\end{smallmatrix}\right)\}$), and the unfolding in (5.7) and (5.12) must take place over $\Gamma_0 \backslash H^2 = \mathcal{D} \times \mathbb{R}_+^2$ (which actually matches the $y_1, y_2 \in (0,\infty)$ integrals written in (5.7) and (5.12), confirming $\Gamma_0 \backslash \Gamma$ was intended, not $\Gamma_\infty \backslash \Gamma$!). Correspondingly, the sums over $c \neq 0, c \in \mathcal{O}_K$ in (5.5)–(5.7), Lemma 5.4, and Theorem 5.7 double-count associates unless modulo $\{\pm 1\}$ or $\mathcal{O}_K^\times$ is specified consistently with $S(\nu, \mu, c)$.
+
+
+* **Other local mathematical errors:**
+* **Page 4:** $Q(w) := \int_w^\infty \frac{h(t)}{\sqrt{t-w}}dt$ is false; $Q(w)$ is an integral of $k(t)$, namely $\int_w^\infty \frac{k(t)}{\sqrt{t-w}}dt$ (as correctly written in 2D on p. 20), and the inverse has a minus sign: $k(t) = -\frac{1}{\pi}\int_t^\infty \frac{Q'(w)}{\sqrt{w-t}}dw$. Also "fact about $k, h, g, \text{ and } Q$" mentions an undefined $g$.
+* **Page 8 (Theorem 2.2):** Summation starts at $c=0$ instead of $c=1$ ($\sum_{c=0}^\infty \frac{S(n,m;c)}{c}$). Also on p. 9, line 6: "satisfying $\phi_H(r) = h(r)$" should be $\phi_J(r) = h(r)$.
+* **Page 9 (Lemma 2.4) & Page 10:** On p. 9, the $a \ge 2$ branch has $\cos(\pi(r + \dots))$ in the denominator instead of $2ir + \epsilon$ (check [GR] 6.693.1/2), and on p. 10, line 1, $\frac{2}{a + \sqrt{a^2-4}} = e^{-b}$, not $e^b$, for $b = \cosh^{-1}(a/2) > 0$.
+* **Page 12 (Lemma 3.1):** Switches randomly between degree $d$, $2$, and $n$ ("$2^n$ fixed points in $\hat{\mathbb{R}}^d$").
+* **Page 24 (Eq. 3.28) vs. Page 45:** On p. 24, $e_\nu(x_1,x_2) = e^{i\pi(\nu x_1 + \overline{\nu}x_2)}$ has $\pi$ instead of $2\pi$! If $\nu \in \mathcal{O}_K^\wedge = \mathbb{Z} + \frac{1}{\sqrt{D}}\mathbb{Z}$ (the trace dual), then for $a = 1 \in \mathcal{O}_K$ and $\nu = 1$, $\nu a + \overline{\nu}\overline{a} = 2$, so $e^{i\pi(2)} = 1$, **Wait**: what if $a = \sqrt{D}$ and $\nu = \frac{1}{\sqrt{D}}$? Then $\nu a + \overline{\nu}\overline{a} = 1 + 1 = 2$, so $e^{i\pi(\text{Tr}(\nu a))} = 1$ *only because* for $D \equiv 2, 3 \pmod 4$, $\text{Tr}((\mathbb{Z} + \frac{1}{\sqrt{D}}\mathbb{Z})(\mathbb{Z} + \sqrt{D}\mathbb{Z})) = 2\mathbb{Z}$! That's actually why the true inverse different $\mathfrak{d}_K^{-1}$ for $D \equiv 2,3 \pmod 4$ is $\frac{1}{2}\mathbb{Z} + \frac{1}{2\sqrt{D}}\mathbb{Z}$ (since $\text{disc}(K) = 4D$, not $D$!). On p. 20 and p. 31, the author claims $\text{Diff}^{-1} = \mathcal{O}_K^\wedge = \mathbb{Z} + \frac{1}{\sqrt{D}}\mathbb{Z}$—which is off by a factor of $2$ from the standard trace dual $\{x \in K : \text{Tr}(ax) \in \mathbb{Z}\}$, and compensates by putting $\pi i$ instead of $2\pi i$ in $e_\nu(x)$! However, on p. 20, Eq. (3.22) uses $e^{-2\pi i b\cdot x}$ with $\text{vol}(\mathbb{R}^2/\mathcal{O}_K) = \text{discr}(K/\mathbb{Q})^{1/2} = 2\sqrt{D}$. Then on p. 45, Section 5.2 writes $\nu \in \mathcal{O}_K$ in line 2, $\alpha \in \mathcal{O}_K'$ in $f_\nu$, and $\mu \in \mathcal{O}_K$ in (5.6) instead of $\mathbb{Z} + \frac{1}{\sqrt{D}}\mathbb{Z}$. This factor-of-2 discrepancy in the inverse different must be standardized and explained clearly!
+* **Page 28 (top):** Writes $\Theta_0' = L_{\text{res}}^2(F, dz)$ right after $\Theta_0 = L_{\text{res}}^2(F, dz)$; clearly $\Theta_0' = L_{\text{cont}}^2(F, dz)$ (as used in Theorem 3.15). Also defines $n$ as a *set* of poles rather than its cardinality $\vert{}\{\dots\}\vert{}$.
+* **Page 36 (Lemma 4.2):** Left-hand side has $\frac{1}{y_1 y_1' y_2 y_2'}$ instead of $\frac{1}{\sqrt{y_1 y_1' y_2 y_2'}}$, and right-hand side has $k(\dots)^2$ with a spurious exponent $2$.
+* **Page 38 (Lemma 4.5):** Starts with $\delta_{\nu, \overline{\nu}'}$ on line 1, and ends with $\delta_{\nu, \nu'} 64 k_0(0,0)$ on line 3 (should be $\delta_{\nu, \overline{\nu}'}$).
+* **Page 39 (Eq. 4.29):** Says "From Lemma 4.2" instead of Lemma 4.4, and omits $T_\tau$ inside $k(z, \left(\begin{smallmatrix}0 & -1/c \\ c & 0\end{smallmatrix}\right)z')$ on the RHS!
+* **Page 44 (Eq. 4.50):** Writes $(Z k^\tau)^\wedge(\frac{2\pi\sqrt{\nu\nu'}}{c}, \frac{2\pi\sqrt{\overline{\nu}\overline{\nu}'}}{\overline{c}})$ instead of $(Z^\tau k)^\wedge(\frac{2\pi\sqrt{\nu\overline{\nu}'}}{c}, \frac{2\pi\sqrt{\overline{\nu}\nu'}}{\overline{c}})$ (compare (4.29)), and has $N(c)^2$ in the denominator despite already multiplying by the $\frac{\pi^4}{32D}$ prefactor from (4.46), where one factor of $N(c)$ cancelled against $x_1 x_2$!
+* **Page 47 (Theorem 5.1):** Has $\Gamma(s_2 + s_2' - 1)$ repeated twice in the $\delta_{\nu,\nu'}$ term!
+* **Page 49 (Theorem 5.2):** Inside the sum and integral, $\Lambda(s, r_{1j}) \overline{\Lambda(s', r_{2j})}$ treats $s$ and $s'$ as if $s$ goes with coordinate 1 and $s'$ goes with coordinate 2, whereas $s = (s_1, s_2)$ corresponds to $U_\nu(*, s)$ (both coordinates!) and $s' = (s_1', s_2')$ corresponds to $U_{\nu'}(*, \overline{s'})$. Looking at (5.13) and (5.18), $\Lambda$ is a function of $(s_1, s_1', r_{1j})$ for the first coordinate and $(s_2, s_2', r_{2j})$ for the second coordinate!
+* **Page 52 (Proof of Lemma 5.8):** Notice the summation bounds in (5.3), Lemma 5.8, and $S_{\nu,\nu'}(T_1, T_2)$: $0 < c \le T_1, 0 < \overline{c} \le T_2$. In a real quadratic field $\mathbb{Q}(\sqrt{D})$, there are **infinitely many units** $\epsilon^k$, and if $c > 0, \overline{c} > 0$, multiplying $c$ by $\epsilon^2 > 1$ increases $c$ and *decreases* $\overline{c}$, so the box $\{c \in \mathcal{O}_K : 0 < c \le T_1, 0 < \overline{c} \le T_2\}$ contains $O(T_1 T_2)$ *elements* $c \in \mathcal{O}_K$, **not** ideals $(c)$! Yet in Theorem 5.7 and Section 4, $S(\nu, \nu'; c)$ was summed over principal ideals $(c)$ (i.e., $c \pmod{\mathcal{O}_K^\times}$), because $\phi_H(\frac{2\pi\sqrt{\nu\nu'}}{\vert{}c\vert{}}, \frac{2\pi\sqrt{\overline{\nu\nu'}}}{\vert{}\overline{c}\vert{}})$ is **not** invariant under $c \mapsto \epsilon c$!Wait: let's check Lemma 4.1 (p. 32)! In Lemma 4.1, $\gamma_{c,d}$ is modulo $\Gamma_\infty$, which scales $(c,d) \mapsto (\epsilon^k c, \epsilon^k d)$ (or $\epsilon^{-k}$). Under $c \mapsto \epsilon c$, the argument $\frac{2\pi\sqrt{\nu\nu'}}{c}$ in $(Zk)^\wedge$ **changes**! How could (4.7) factor $\sum_{(c)\neq 0}$ outside the integral in (4.7), when the integral $\int\int k(z, \left(\begin{smallmatrix}0 & -1/c \\ c & 0\end{smallmatrix}\right)z')$ depends on the *element* $c$ (up to $\{\pm 1\}$), not just the ideal $(c)$?!
+* **CRITICAL MATHEMATICAL BUG IN SECTION 4.1 (Pages 32–34, Eq. 4.3–4.7):** Look closely at Eq. (4.7) on p. 33! In Lemma 4.1, a coset in $\Gamma_\infty \backslash \Gamma$ corresponds to a pair $(c, d) \in (\mathcal{O}_K \times \mathcal{O}_K) / \mathcal{O}_K^\times$ with $(c, d) = \mathcal{O}_K$ (actually modulosquares of units $\epsilon^{2k}$ in $PSL(2, \mathcal{O}_K)$, since $\left(\begin{smallmatrix}\epsilon & 0 \\ 0 & \epsilon^{-1}\end{smallmatrix}\right)$ multiplies the bottom row $(c,d)$ by $\epsilon^{-1}$, so as $\epsilon \in \mathcal{O}_K^\times$ varies over all units, $(c,d)$ varies over all $\mathcal{O}_K^\times$-orbits!). Once you fix a generator $c$ of the ideal $(c)$, that uses up the $\mathcal{O}_K^\times$ freedom (up to $\{\pm 1\}$, which acts trivially in $PSL_2$)! You **cannot** fix $c$ in the integral $\int k(z, \left(\begin{smallmatrix}0 & -1/c \\ c & 0\end{smallmatrix}\right)z')$?! Wait: why does $\left(\begin{smallmatrix}0 & -1/c \\ c & 0\end{smallmatrix}\right)$ depend on $c$ and not just $(c)$? Let's check! In Lemma 4.1 (p. 31), Joyner integrates over $x \in \mathcal{D}, x' \in \mathcal{D}$, holding $y = (y_1, y_2)$ and $y' = (y_1', y_2')$ **fixed**! Wait: $\Gamma_\infty$ does **not** just translate $x$ by $\mathcal{O}_K$; $\Gamma_\infty$ ALSO scales $y$ by $(\epsilon^{2k} y_1, \epsilon^{-2k} y_2)$! Look at Lemma 4.1's proof on p. 32–33:
+* Joyner writes: $\int_{\mathcal{D}} \int_{\mathcal{D}} \sum_{\gamma \in \Gamma} f(z, \gamma z') dx dx' = \int_{\mathbb{R}^2} \int_{\mathbb{R}^2} \sum_{c,d} f(z, \gamma_{c,d} z') dx dx'$.
+* **THAT IS FALSE!** Unfolding $\int_{\mathcal{D}} dx$ from $\mathcal{D} = \mathbb{R}^2 / \mathcal{O}_K$ to $\mathbb{R}^2$ ONLY unfolds the translation subgroup $\Gamma_0 = \{\left(\begin{smallmatrix}1 & n \\ 0 & 1\end{smallmatrix}\right) : n \in \mathcal{O}_K\}$, **NOT** $\Gamma_\infty$! The unit group $\{\left(\begin{smallmatrix}\epsilon & 0 \\ 0 & \epsilon^{-1}\end{smallmatrix}\right)\}$ acts on $y$ as well as $x$, and is NOT unfolded by replacing $\int_{\mathcal{D}} dx$ with $\int_{\mathbb{R}^2} dx$!
+* Specifically, the double coset decomposition of $\Gamma$ with respect to the *translation subgroup* $\Gamma_0 = \{\left(\begin{smallmatrix}1 & n \\ 0 & 1\end{smallmatrix}\right)\}$ has $c$ running over **all nonzero elements** $c \in \mathcal{O}_K / \{\pm 1\}$ (NOT ideals $(c)$!), and $d \pmod c$! Let's check! If $\gamma = \left(\begin{smallmatrix}a & b \\ c & d\end{smallmatrix}\right) \in PSL(2, \mathcal{O}_K)$, left-multiplying by $\left(\begin{smallmatrix}1 & m \\ 0 & 1\end{smallmatrix}\right) \in \Gamma_0$ changes $a \mapsto a + mc$ and leaves $c, d$ **unchanged** (up to overall $\pm 1$ in $PSL_2$)! Right-multiplying by $\left(\begin{smallmatrix}1 & n \\ 0 & 1\end{smallmatrix}\right) \in \Gamma_0$ changes $d \mapsto d + nc$! Therefore, $\Gamma_0 \backslash (\Gamma - \Gamma_\infty) / \Gamma_0$ is parameterized by **$c \in (\mathcal{O}_K \setminus \{0\}) / \{\pm 1\}$** and **$d \pmod{(c)}$** with $(c,d)=1$!
+* What about the $c=0$ part, i.e., $\gamma \in \Gamma_\infty$? In $\Gamma = PSL(2, \mathcal{O}_K)$, the elements with $c=0$ are $\Gamma_\infty = \{\left(\begin{smallmatrix}\epsilon & b \\ 0 & \epsilon^{-1}\end{smallmatrix}\right) : \epsilon \in \mathcal{O}_K^\times / \{\pm 1\}, b \in \mathcal{O}_K\}$. When we compute the $(\nu, \nu')$ Fourier coefficient in $x, x' \in \mathcal{D}$, a matrix $\left(\begin{smallmatrix}\epsilon & b \\ 0 & \epsilon^{-1}\end{smallmatrix}\right)$ maps $x' + iy' \mapsto \epsilon^2 x' + \epsilon b + i\epsilon^2 y'$. Integrating against $\overline{e_\nu(x)} e_{\nu'}(x')$ gives a nonzero integral when $\nu' = \epsilon^2 \nu$, NOT just $\delta_{\nu, \nu'}$! Wait: when we later integrate over $\nu y_1 = \nu' y_1', \overline{\nu} y_2 = \overline{\nu'} y_2'$, if $\nu' = \epsilon^2 \nu$, then $\nu y_1 = \epsilon^2 \nu y_1' \implies y_1 = \epsilon^2 y_1'$ and $y_2 = \epsilon^{-2} y_2'$, which is **precisely** where $y_1 - \epsilon^2 y_1' = 0$ and $y_2 - \epsilon^{-2} y_2' = 0$, giving $64 k_0(0,0)$ whenever $\nu$ and $\nu'$ differ by the square of a unit ($\nu' = \epsilon^2 \nu$)! Indeed, for Maass forms on $PSL(2, \mathcal{O}_K)$, $f_j(\epsilon^2 z_1, \epsilon^{-2} z_2) = f_j(z_1, z_2)$, so $\rho_j(\epsilon^2 \nu) = \rho_j(\nu)$, meaning the spectral side is *identical* for $\nu' = \nu$ and $\nu' = \epsilon^2 \nu$, so the geometric delta term **must** be $\sum_{\epsilon \in \mathcal{O}_K^\times / \{\pm 1\}} \delta_{\nu', \epsilon^2 \nu}$, not $\delta_{\nu, \nu'}$!
+* Let's double check this! Look at Section 5.2–5.6 (pp. 45–52) vs. Section 4.1–4.4 (pp. 31–44):
+* In Section 4, Joyner sums over ideals $(c) \neq 0$, which is **mathematically wrong** because $(Zk)^\wedge(\frac{2\pi\sqrt{\nu\nu'}}{c}, \frac{2\pi\sqrt{\overline{\nu\nu'}}}{\overline{c}})$ is *not* well-defined on ideals $(c)$—if you replace $c$ by $\epsilon c$ ($\epsilon$ a fundamental unit), $S(\nu, \nu'; c)$ is unchanged, $N(c)$ is unchanged, **but $\frac{\sqrt{\nu\nu'}}{c}$ scales by $\epsilon^{-1}$ and $\frac{\sqrt{\overline{\nu\nu'}}}{\overline{c}}$ scales by $\overline{\epsilon}^{-1}$**, changing the value of $\phi_H$!
+* And in Section 5 (Theorem 5.1, Lemma 5.3, Lemma 5.4, Theorem 5.7, Lemma 5.8), Joyner switches to summing over **elements** $c \in \mathcal{O}_K, c \neq 0$ (which is almost right, modulo $\{\pm 1\}$), contradicting Section 4's $\sum_{(c)}$, *still* forgetting the units $\epsilon^2$ in $\delta_{\nu, \nu'}$ (because in (5.4), summing $U_\nu$ over $\Gamma_0 \backslash \Gamma$ instead of $\Gamma_\infty \backslash \Gamma$ makes $U_\nu$ invariant only under $\Gamma$ if $\Gamma_0 \backslash \Gamma$ is used—wait: if $U_\nu$ is summed over $\Gamma_0 \backslash \Gamma$, then $\gamma = \left(\begin{smallmatrix}\epsilon & 0 \\ 0 & \epsilon^{-1}\end{smallmatrix}\right) \in \Gamma_\infty$ is in $\Gamma_0 \backslash \Gamma$ with $c=0$, so the $c=0$ terms in $U_\nu$ are $\sum_{\epsilon \in \mathcal{O}_K^\times / \{\pm 1\}} (\epsilon^2 y_1)^{s_1} (\epsilon^{-2} y_2)^{s_2} e_{\epsilon^2 \nu}(z)$, NOT just $y_1^{s_1} y_2^{s_2} e_\nu(z)$!).
+* Wait—let's check Bruggeman [Br3] / Bruggeman–Miatello (1998) on the Hilbert modular Kuznetsov formula! In Hilbert modular Kuznetsov formulas (for $PSL(2, \mathcal{O}_K)$), the $c=0$ delta term is $\delta_{\nu \sim \nu'}$ (where $\nu' = \epsilon^2 \nu$ for some unit $\epsilon$, weighted by a unit character or $1$), AND the Kloosterman sum is over **$c \in (\mathcal{O}_K \setminus \{0\}) / \{\pm 1\}$** (or equivalently over ideals $(c)$ *paired with* a sum over units $\epsilon \in \mathcal{O}_K^\times / \{\pm 1\}$ scaling the Bessel arguments)! Let's verify both of these completely—they are rock-solid, elementary algebra facts:
+1. Well-definedness of (4.46): In (4.46), the sum is written $\sum_{(c)} \frac{S(\nu,\nu';c)}{N(c)} \phi_H(\frac{2\pi\sqrt{\nu\nu'}}{c}, \frac{2\pi\sqrt{\overline{\nu\nu'}}}{\overline{c}})$. If you replace the generator $c$ of the principal ideal $(c)$ by $\epsilon c$ ($\epsilon > 1$ the fundamental unit), $\phi_H(\frac{x_1}{\epsilon}, \frac{x_2}{\overline{\epsilon}}) \neq \phi_H(x_1, x_2)$ for generic separable test functions $\phi_H(x_1, x_2) = \phi_{H,1}(x_1)\phi_{H,2}(x_2)$! Therefore, (4.46) as written is **not even well-defined** as a sum over ideals $(c)$! The mistake occurred in Lemma 4.1 (p. 31–32), where unfolding $\int_{\mathcal{D}} \int_{\mathcal{D}} dx dx'$ to $\int_{\mathbb{R}^2} \int_{\mathbb{R}^2} dx dx'$ only quotients $\Gamma$ on the left and right by the *translation subgroup* $\Gamma_0 = \{\left(\begin{smallmatrix}1 & b \\ 0 & 1\end{smallmatrix}\right)\}$, **not** by the full cusp stabilizer $\Gamma_\infty$ (which contains diagonal unit matrices $\left(\begin{smallmatrix}\epsilon & 0 \\ 0 & \epsilon^{-1}\end{smallmatrix}\right)$). Quotienting $\Gamma \setminus \Gamma_\infty$ by $\Gamma_0$ on both sides leaves $c$ running over $(\mathcal{O}_K \setminus \{0\})/\{\pm 1\}$, *not* ideals $(c) = c\mathcal{O}_K$!
+2. Unit invariance on the $c=0$ term (pp. 33–34, 45–47): Similarly, $\Gamma_0 \backslash \Gamma_\infty$ is not trivial; it is indexed by $\epsilon \in \mathcal{O}_K^\times / \{\pm 1\}$ via $\gamma_\epsilon = \left(\begin{smallmatrix}\epsilon & 0 \\ 0 & \epsilon^{-1}\end{smallmatrix}\right)$. Both in the $c=0$ term of $k_\Gamma(z,z')$ (p. 33) and in the $c=0$ term of the Poincaré series $U_\nu(z,s)$ (p. 45, Eq. 5.5), all $\epsilon \in \mathcal{O}_K^\times / \{\pm 1\}$ contribute! For instance, in (4.38)–(4.46), every Maass form $f_j$ is $\Gamma_\infty$-invariant, so $f_j(\epsilon^2 z_1, \epsilon^{-2} z_2) = f_j(z_1, z_2)$, which forces $\rho_j(\epsilon^2 \nu) = \rho_j(\nu)$ (and similarly for Eisenstein coefficients up to $\xi_k(\epsilon^2) = 1$). Wait: if we choose $\nu' = \epsilon^2 \nu$ (with $\epsilon \neq \pm 1$), the LHS of (4.43) is *identical* to the $\nu' = \nu$ case! On the RHS, changing $\nu' \mapsto \epsilon^2 \nu$ rescales $c \mapsto \epsilon c$ in the Kloosterman term (leaving the sum over $c \in (\mathcal{O}_K\setminus\{0\})/\{\pm 1\}$ invariant), while $\delta_{\nu, \nu'} k_0(0,0)$ would suddenly vanish if $\delta_{\nu, \nu'}$ did not include $\sum_{\epsilon \in \mathcal{O}_K^\times / \{\pm 1\}} \delta_{\nu', \epsilon^2 \nu}$! That is an airtight consistency check proving that $\Gamma_\infty / \Gamma_0 \cong \mathcal{O}_K^\times / \{\pm 1\}$ was accidentally dropped in the $c=0$ unfolding! (In Section 5.2, furthermore, $U_\nu(z,s)$ in (5.4) only converges and is well-defined if summed over $\Gamma_0 \backslash \Gamma$, and then its $c=0$ term in (5.5)–(5.6) is $\sum_{\epsilon \in \mathcal{O}_K^\times / \{\pm 1\}} (\epsilon^2 y_1)^{s_1} (\epsilon^{-2} y_2)^{s_2} e_{\epsilon^2 \nu}(z)$.)
+
+
+
+
+
+
+
+
+
+What a catch! Pointing out that exact mathematical issue (with the airtight $\nu' = \epsilon^2 \nu$ invariance check and well-definedness of $\phi_H$ under $c \mapsto \epsilon c$) will make this referee report genuinely valuable to any mathematician reading or working from this paper.
+
+Let's also check Readability, Structure, and Broken Cross-References systematically.
+
+### 2. Readability, Structure, and Broken Cross-References
+
+1. **Systematic Section-Numbering Shift (Off-by-One Throughout):**
+* Evidently, the Introduction was originally unnumbered or Section 0, and when it became Section 1, almost **none** of the prose cross-references were updated:
+* Page 2–3 (Introduction): Refers to "Section 1" for $SL(2,\mathbb{Z})\backslash H$ (actually **Section 2**), "section 2" for $\Gamma\backslash H^2$ spectral decomposition (actually **Section 3**), "Section 3" for Zagier's method (actually **Section 4**), and "section 4" for Poincaré series applications (actually **Section 5**).
+
+
+* Page 33: "As in section 1" $\to$ **Section 2**.
+
+
+* Page 37 (Remark 3b): "assumptions on $k(z,z')$ in §1" $\to$ **§3.1**.
+
+
+* Page 42: "appendix to section 1" (twice) $\to$ **appendix to Section 2 (§2.1)**.
+
+
+* Page 44 (Section 5.1): Refers to 5.1, 5.2, 5.3, 5.4, 5.5 for subsections that are actually **5.2, 5.3, 5.4, 5.5, 5.6**.
+
+
+* Page 50: "formula of §5.4 above" $\to$ **Lemma 5.3** (or §4.4).
+
+
+* Page 51: "From section 3, we recall..." and "given in section 3 above" $\to$ **Section 4 (§4.4)**.
+
+
+
+
+
+
+2. **Broken Equation & Theorem Cross-References:**
+* Page 17: "in the sum (2.4)" $\to$ should be **(3.15)**.
+
+
+* Page 19: "The proof of (3.8) is omitted" $\to$ **Lemma 3.8**.
+
+
+* Page 21: "summation formula (3.26)" $\to$ **(3.22)** (note (3.26) doesn't appear until p. 24!).
+
+
+* Page 27 (Remark 2): "For the proof of (3.28)" $\to$ **Lemma 3.14**.
+
+
+* Page 33: "yields for (4.17) the expression" $\to$ **(4.5)** ((4.17) is on p. 36).
+
+
+* Page 40: "we have, by (4.19)" $\to$ **(3.33)** ((4.19) is the $k(z,z')$ change of variables).
+
+
+* Page 41: "Combining the spectral decomposition with (4.3, 4.37)" $\to$ **(4.36, 4.37)**.
+
+
+* Page 42: Labels (4.40) on p. 41 *already* include $+\delta_{\nu,\nu'}(y_1y_2y_1'y_2')^{-1}c_\nu(y,y')$, yet (4.43) writes `(4.38) + (4.39) = (4.40) + (4.8)` (double-counting the delta term!). Moreover, the twisted geometric side on p. 42 is **unnumbered**, while `(4.43)` is assigned to the untwisted equation `(4.38)+(4.39)=(4.40)+(4.8)`—and then p. 44 says "whereas (4.43) yields, if $\nu\overline{\nu}'$ is totally positive..." referring to that unnumbered twisted equation on p. 42!
+
+
+
+
+3. **Undefined or Changing Notation & Expository Gaps:**
+* **General degree $d$ vs. $d=2$:** Pages 12–15 oscillate between a general totally real field of degree $d$ (or $n$), writing $z_1, \dots, z_d$ even after declaring $z = (z_1, z_2) \in H^2$ on p. 12, before specializing back to $K = \mathbb{Q}(\sqrt{D})$ on p. 15.
+
+
+* **Undefined symbols:** $\xi_k(c)$ (pp. 25–27), $\Gamma_0$ in Lemma 3.12 (p. 24—never defined, though context implies the translation subgroup of $\Gamma_\infty$), $\phi_j$ in §5.4 (p. 48—previously called $f_j$ in §3–4), and $\Lambda(s, r)$ in Theorem 5.2 (p. 49—used before its specialization in (5.18), with its general definition in terms of the Gamma factors of (5.13) never written out!).
+
+
+* **Unused machinery in Section 3:** Pages 12–28 spend 16 pages developing multi-cusp Siegel domains ($h$ arbitrary), truncated domains $F^Y$, and cuspidal asymptotics $G_i(z,z')$ in Proposition 3.10—none of which are actually used in Section 4 (which restricts to $h=1$ and quotes Theorem 3.18 directly from Kubota/Efrat/Zograf). Trimming or signposting why Section 3.1's $G_i(z,z')$ is included (namely, to motivate boundedness of $S_\Gamma(z,z')$ in Lemma 3.16) would dramatically improve narrative flow.
+
+
+* **Explicit $C(k, r)$ in the main theorem:** Unlike Theorem 2.2 for $SL(2,\mathbb{Z})$, where the Eisenstein kernel $\frac{(n/m)^{it}\sigma_{-2it}(n)\sigma_{2it}(m)}{|\zeta(1+2it)|^2}$ is written out explicitly, the main theorem in §4.4 leaves $C(k,r)$ and $C'(k,r)$ as unexpanded placeholders ("for some constant $C = C(k,r,\nu,\nu')$", p. 40), forcing the reader to reconstruct them from (3.33) and resolve the "differs from Zograf's by a factor of 2" remark on p. 26.
+
+
+
+
+4. **Typos, LaTeX Artifacts, and Bibliography Errors:**
+* **Abstract & Intro (p. 2):** "not as explicit as the twisted formula" $\to$ "not as explicit as the **untwisted** formula". "Deshoulliers" $\to$ "Deshouillers". Missing `]` in `[Ef` and `[Br2` (p. 3).
+
+
+* **LaTeX formatting errors:** Page 27 has literal `beginarrayccc` instead of `\begin{array}{ccc}` and missing spaces (`iscalledtheconstanttermmatrix. Itisasymmetricmatrixwhichbecomesunitaryonthe "criticalline"`). Page 28: "breifly" $\to$ "briefly", "orthgonal" $\to$ "orthogonal" (p. 27). Page 31: "principle ideal domain" $\to$ "principal ideal domain". Page 30: "multipicity" $\to$ "multiplicity". Page 43: "Kutznetsov" $\to$ "Kuznetsov". Page 46 (Eq. 5.6): $B_\nu(\nu, y, s)e_\mu(x)$ $\to$ $B_\nu(\mu, y, s)e_\mu(x)$, and missing $\delta_{\nu,\mu}$ on $y_1^{s_1}y_2^{s_2}$. Page 50 (Lemma 5.3): double plus sign `++`; (Lemma 5.4): missing $dt_1 dt_2$ at the end of the integral. Page 51 (Theorem 5.7): $\frac{2i}{\pi}^2$ missing parentheses $(\frac{2i}{\pi})^2$. Page 52: "on easily finds" $\to$ "one easily finds"; $S_{\nu,\nu}(T_1,T_2)$ missing prime on second $\nu$.
+
+
+* **Duplicate bibliography label (p. 54):** `[Z1]` is used for *two different* papers by Zagier (both in the 1979 Bombay Colloquium volume!), making citations to `[Z1]` ambiguous. Also "Tricombi" $\to$ "Tricomi" in `[EMOT]` (p. 53).
+
+
+
+
+
+Let's organize the referee report clearly, constructively, and professionally—just like a thorough peer-review report for a mathematics journal—covering:
+
+1. **Overall Assessment & Summary**
+2. **Major Mathematical & Technical Issues** (highlighting the $\Gamma_0$ vs. $\Gamma_\infty$ unit-group unfolding error in Sections 4 & 5, the $k \neq 0$ Bessel index / $\cosh$ error in Sections 4.3–4.4, the Theorem 3.18 $h$ vs. $h^\tau$ swap and $\lambda_j$ vs. $r_j$ convention clash, the inverse different factor of 2, and Theorem 5.2's $\Lambda$ notation)
+3. **Minor Mathematical & Formulaic Corrections** (page-by-page list)
+4. **Readability, Exposition & Cross-Reference Audit** (the global section shift, broken equation references, unused multi-cusp setup, unexpanded $C(k,r)$, and LaTeX/typographical cleanup)
+
+Everything is verified against the PDF sources and citations will follow `<source_citation_rules>` strictly. Let's write a crisp, authoritative, helpful report.### Overall Assessment
+
+This manuscript (a 1997 $\LaTeX$ retyping, with post-publication corrections, of the author’s 1990 *Mathematische Zeitschrift* paper) derives the untwisted and twisted Kuznetsov–Bruggeman relative trace formulas for the Hilbert modular surface $\Gamma \backslash H^2$, where $\Gamma = PSL(2, \mathcal{O}_K)$ for a class-number-one real quadratic field $K = \mathbb{Q}(\sqrt{D})$ with $D \equiv 2, 3 \pmod 4$. It adapts an unpublished kernel-integration method of Don Zagier from $SL(2, \mathbb{Z}) \backslash H$ to $\Gamma \backslash H^2$ and concludes with classical Poincaré series applications to mean-square Maass Fourier coefficients and sums of real quadratic Kloosterman sums. Notably, Section 5.6 already incorporates an important correction (credited to Bruggeman and Miatello) restricting the Kloosterman sum cancellation estimate in Lemma 5.8 to the case where no "mixed" exceptional eigenvalues occur.
+
+While the overarching analytic architecture is sound and Zagier’s method in Section 2 is a pleasure to read, **the manuscript in its current form has substantial mathematical slips—most critically in how the unit group $\mathcal{O}_K^\times$ is handled when unfolding the cusp stabilizer—alongside widespread transcription typos and a global off-by-one shift in section cross-references**. Below is a detailed breakdown of correctness and readability issues.
+
+---
+
+### 1. Major Mathematical Issues
+
+1. **Unfolding $\Gamma_0$ vs. $\Gamma_\infty$ and the Missing Unit Group $\mathcal{O}_K^\times$ (Sections 4.1, 4.4, and 5.2–5.6):**
+* **Ill-defined sum over ideals $(c)$ in Section 4:** In Lemma 4.1 (pp. 31–32), the author claims that unfolding the $x, x' \in \mathcal{D} = \mathbb{R}^2/\mathcal{O}_K$ integrals to $\mathbb{R}^2$ reduces $\sum_{\gamma \in \Gamma}$ to a sum over cosets modulo the full cusp stabilizer $\Gamma_\infty$, thereby indexing the Kloosterman term in (4.7) and (4.46) by nonzero principal ideals $(c)$. **This is incorrect:** unfolding $\mathcal{D}$ to $\mathbb{R}^2$ only quotients $\Gamma$ on the left and right by the *translation subgroup* $\Gamma_0 = \{\left(\begin{smallmatrix} 1 & b \\ 0 & 1 \end{smallmatrix}\right) : b \in \mathcal{O}_K\}$, **not** by the diagonal unit matrices $\left(\begin{smallmatrix} \epsilon & 0 \\ 0 & \epsilon^{-1} \end{smallmatrix}\right) \in \Gamma_\infty$, which also scale the imaginary parts $(y_1, y_2) \mapsto (\epsilon^2 y_1, \epsilon^{-2} y_2)$. Indeed, (4.46) as written—summing over ideals $(c)$—is **not well-defined**: replacing a generator $c$ by an associate $\epsilon c$ ($\epsilon \in \mathcal{O}_K^\times$) leaves $S(\nu, \nu'; c)$ and $N(c)$ unchanged, but rescales the arguments of $\phi_H\!\left(\frac{2\pi\sqrt{\nu\nu'}}{c}, \frac{2\pi\sqrt{\overline{\nu\nu'}}}{\overline{c}}\right)$ by $(\epsilon^{-1}, \overline{\epsilon}^{-1})$, changing the value of $\phi_H$! Quotienting $\Gamma \setminus \Gamma_\infty$ on both sides by $\Gamma_0$ requires summing over **elements** $c \in (\mathcal{O}_K \setminus \{0\}) / \{\pm 1\}$ (which is closer to what Section 5 writes, though Section 5 omits $/\{\pm 1\}$).
+
+
+* **Missing unit orbits in the $c=0$ ($\delta_{\nu, \nu'}$) term:** Because $\Gamma_\infty / \Gamma_0 \cong \mathcal{O}_K^\times / \{\pm 1\}$ via $\gamma_\epsilon = \left(\begin{smallmatrix} \epsilon & 0 \\ 0 & \epsilon^{-1} \end{smallmatrix}\right)$, the $c=0$ sum $\sum_{\gamma \in \Gamma_\infty} k(z, \gamma z')$ on p. 33 is *not* merely $\sum_{b \in \mathcal{O}_K}$. Every unit $\epsilon \in \mathcal{O}_K^\times / \{\pm 1\}$ contributes a $\delta_{\nu', \epsilon^2 \nu}$ term! One can see this immediately by a consistency check on (4.44)–(4.46): since every Maass cusp form $f_j$ is $\Gamma_\infty$-invariant, $f_j(\epsilon^2 z_1, \epsilon^{-2} z_2) = f_j(z_1, z_2)$, forcing $\rho_j(\epsilon^2 \nu) = \rho_j(\nu)$. Thus, setting $\nu' = \epsilon^2 \nu$ ($\epsilon \neq \pm 1$) leaves the spectral side and the Kloosterman sum (once summed over $c \in (\mathcal{O}_K \setminus \{0\})/\{\pm 1\}$) completely unchanged, whereas $\delta_{\nu, \nu'} k_0(0,0)$ would spuriously vanish unless replaced by $\left(\sum_{\epsilon \in \mathcal{O}_K^\times / \{\pm 1\}} \delta_{\nu', \epsilon^2 \nu}\right) k_0(0,0)$.
+
+
+* **Convergence and well-definedness of Poincaré series in (5.4):** Equation (5.4) (p. 45) defines $U_\nu(z,s)$ as a sum over $\Gamma_\infty \backslash \Gamma$. However, the summand $(Im\,\gamma z_1)^{s_1}(Im\,\overline{\gamma} z_2)^{s_2} e_\nu(\gamma z_1, \overline{\gamma} z_2)$ is only invariant under translations $\Gamma_0$, **not** under units $\left(\begin{smallmatrix} \epsilon & 0 \\ 0 & \epsilon^{-1} \end{smallmatrix}\right) \in \Gamma_\infty$. The sum in (5.4) must be over $\Gamma_0 \backslash \Gamma$ (which also matches unfolding the Petersson inner product to $y_1, y_2 \in (0, \infty)$ rather than $F_\infty$ in (5.7) and (5.12)), and the $c=0$ term in (5.5)–(5.7) must sum over $\epsilon \in \mathcal{O}_K^\times / \{\pm 1\}$.
+
+
+
+
+2. **Bessel Orders and Continuous Spectrum Denominators for $k \neq 0$ (Sections 4.3–4.4):**
+* On p. 40, the author sets $\alpha = \frac{1}{2} + ir + \frac{i\pi k}{2\log\epsilon}$ and $\beta = \overline{\alpha} = \frac{1}{2} - ir - \frac{i\pi k}{2\log\epsilon}$. However, from (3.26) at $s = \frac{1}{2} + ir$, the second archimedean spectral parameter is $\left(\frac{1}{2} + ir - \frac{i\pi k}{2\log\epsilon}\right) - \frac{1}{2} = i\!\left(r - \frac{\pi k}{2\log\epsilon}\right)$, **not** $\beta - \frac{1}{2} = -i\!\left(r + \frac{\pi k}{2\log\epsilon}\right)$. While $K_{-\mu}(x) = K_\mu(x)$ hides the sign when $k = 0$, for $k \neq 0$ we have $\left|r + \frac{\pi k}{2\log\epsilon}\right| \neq \left|r - \frac{\pi k}{2\log\epsilon}\right|$.
+
+
+* Consequently, in (4.39) and (4.42) the four $K$-Bessel factors do not all share the same index $ir$, and in (4.34) and (4.45) the denominator $\cosh\!\left[\pi\!\left(r + \frac{\pi k}{2\log\epsilon}\right)\right]^2$ must be $\cosh\!\left[\pi\!\left(r + \frac{\pi k}{2\log\epsilon}\right)\right]\cosh\!\left[\pi\!\left(r - \frac{\pi k}{2\log\epsilon}\right)\right]$.
+
+
+* Furthermore, in the **twisted** continuous contribution (4.49) (p. 43), integrating over $\mu_1 = \mu_2'$ and $\mu_2 = \mu_1'$ pairs $K_{i(r + \frac{\pi k}{2\log\epsilon})}(2\pi x)$ with $K_{i(r - \frac{\pi k}{2\log\epsilon})}(2\pi x)$. For $k \neq 0$, these orders are unequal, so the integral cannot evaluate to $\cosh^{-2}$ as written in (4.49); just like the discrete twisted term (4.47)–(4.48), it evaluates to a mixed-order Gamma/hypergeometric product.
+
+
+
+
+3. **Swapped $h$ and $h^\tau$ in Theorem 3.18 and Inconsistent Arguments of $h$:**
+* In Theorem 3.18(a) (p. 30, untwisted kernel $k_\Gamma$), the discrete sum mistakenly uses the twisted transform $h^\tau(\lambda_j^{(1)}, \lambda_j^{(2)})$ (and has a stray $e$ inside $E_j(z, e\frac{1}{2}+ir, k)$). Conversely, Theorem 3.18(b) (p. 31, twisted kernel $k_\Gamma^\tau$) writes $h^\tau(\lambda_j^{(2)}, \lambda_j^{(1)})$, which by Lemma 3.8 ($h^\tau(r_1, r_2) = h(r_2, r_1)$) double-swaps back to the untwisted $h(\lambda_j^{(1)}, \lambda_j^{(2)})$!
+
+
+* Throughout Sections 3–5, the manuscript alternates between treating $h$ as a function of the **eigenvalues** $(\lambda_1, \lambda_2)$ (Lemmas 3.7–3.8, Eq. 3.45, Theorem 3.18, Eq. 4.38–4.45) and as an even function of the **spectral parameters** $(r_1, r_2)$ where $\lambda_i = 1/4 + r_i^2$ (p. 20, Eq. 3.37, Theorem 3.18's continuous term, and Theorem 5.7). Picking $h(r_1, r_2)$ consistently throughout will prevent serious confusion.
+
+
+
+
+4. **Inverse Different Normalization vs. Fourier Character $e_\nu(x)$ (Pages 20, 24, 31, 45):**
+* For $D \equiv 2, 3 \pmod 4$ with $\mathcal{O}_K = \mathbb{Z} + \sqrt{D}\mathbb{Z}$, the discriminant is $4D$ and the true trace-dual (inverse different) $\{x \in K : \operatorname{Tr}_{K/\mathbb{Q}}(ax) \in \mathbb{Z}\ \forall a \in \mathcal{O}_K\}$ is $\frac{1}{2}\mathbb{Z} + \frac{1}{2\sqrt{D}}\mathbb{Z}$, **not** $\mathbb{Z} + \frac{1}{\sqrt{D}}\mathbb{Z}$ as claimed on p. 31.
+
+
+* The author compensates in (3.27) (p. 24) by defining $e_\nu(x_1, x_2) = e^{i\pi(\nu x_1 + \overline{\nu} x_2)}$ with $\pi$ instead of $2\pi$ while letting $\nu = m + n/\sqrt{D} \in \mathbb{Z} + \frac{1}{\sqrt{D}}\mathbb{Z} = 2\mathfrak{d}_K^{-1}$. While $e^{i\pi\operatorname{Tr}(\nu x)}$ is then genuinely $\mathcal{O}_K$-periodic, calling $\mathbb{Z} + \frac{1}{\sqrt{D}}\mathbb{Z}$ equal to $\operatorname{Diff}^{-1} = \mathcal{O}_K^\wedge$ on p. 31 contradicts the $2\pi i$ definition of $\hat{A}$ on p. 20, and in Section 5.2 (pp. 45–46) the summation/index lattice drifts inconsistently between $\nu \in \mathcal{O}_K$, $\alpha \in \mathcal{O}_K'$, and $\mu \in \mathcal{O}_K$.
+
+
+
+
+5. **Twisted Zagier Transform Term in (4.50) and Selberg–Parseval Notation in Theorem 5.2:**
+* **Page 44, Eq. (4.50):** Writes $(Zk^\tau)^\wedge\!\left(\frac{2\pi\sqrt{\nu\nu'}}{c}, \frac{2\pi\sqrt{\overline{\nu}\overline{\nu}'}}{\overline{c}}\right)$ instead of $(Z^\tau k)^\wedge\!\left(\frac{2\pi\sqrt{\nu\overline{\nu}'}}{c}, \frac{2\pi\sqrt{\overline{\nu}\nu'}}{\overline{c}}\right)$ (compare (4.29)), and drops the $\sqrt{\nu\nu'\overline{\nu\nu'}}$ Jacobian from (4.29) while retaining $N(c)^{-2}$ alongside the $\frac{\pi^4}{32D}$ prefactor that came from substituting $\phi_H$ in the untwisted case (4.46).
+
+
+* **Page 49, Theorem 5.2:** Writes $\Lambda(s, r_{1j})\overline{\Lambda(s', r_{2j})}$ as though $s = (s_1, s_2)$ pairs with coordinate 1 and $s' = (s_1', s_2')$ pairs with coordinate 2. Comparing (5.13) and (5.18), $\Lambda$ is never explicitly defined in general, and its arguments must separate by *coordinate*: $\Lambda(s_1, s_1', r_{1j})\Lambda(s_2, s_2', r_{2j})$.
+
+
+
+
+
+---
+
+### 2. Minor Mathematical & Formulaic Corrections
+
+* **Page 4:** $Q(w) := \int_w^\infty \frac{h(t)}{\sqrt{t-w}}dt$ should have $k(t)$ in the numerator, and $k(t) = -\frac{1}{\pi}\int_t^\infty \frac{Q'(w)}{\sqrt{w-t}}dw$ is missing a minus sign. Also, "fact about the functions $k, h, g,$ and $Q$" references an undefined $g$, and $Q(e^u+e^{-u}-2)$ vs. $h(r)$ uses $+iru$ in both the forward and inverse Fourier integrals.
+
+
+* **Page 5:** Below (2.1), $\Delta u_j = (1/4 + ir_j^2)u_j$ should be $(1/4 + r_j^2)u_j$.
+
+
+* **Page 8 (Theorem 2.2):** The Kloosterman sum starts at $c=0$ ($\sum_{c=0}^\infty \frac{S(n,m;c)}{c}$) instead of $c=1$.
+
+
+* **Page 9:** Line 6 has $\phi_H(r) = h(r)$ instead of $\phi_J(r) = h(r)$. In Lemma 2.4, check the denominator of the $a \ge 2$ branch (in [GR] 6.693, the denominator is $2ir + \epsilon$, not $\cos(\pi(r+\dots))$), and on p. 10, line 1, $\frac{2}{a+\sqrt{a^2-4}} = e^{-b}$, not $e^b$, for $b = \cosh^{-1}(a/2) > 0$.
+
+
+* **Page 12 (Lemma 3.1):** Mixes dimensions $d$ and $n$ ("$2^n$ fixed points in $\hat{\mathbb{R}}^d$").
+
+
+* **Page 16, Eq. (3.13):** $N(\sigma_i^{-1}z) < Y$ is missing $\operatorname{Im}$ ($N(\operatorname{Im}(\sigma_i^{-1}z)) < Y$).
+
+
+* **Page 17:** $L^2(F, dz)$ is defined as the completion of $C_c^\infty(\Gamma \backslash H)$ instead of $C_c^\infty(\Gamma \backslash H^2)$.
+
+
+* **Page 22, Proposition 3.10:** In $r_{11}(k,i)$ and $r_{22}(k,i)$, $y_1'(\sigma_i^{-1}z)$ and $y_2'(\sigma_i^{-1}z)$ should evaluate at $z'$, not $z$.
+
+
+* **Page 27, Lemma 3.13:** In $G_\nu(c, i, j)$, the matrix condition reads $\left(\begin{smallmatrix} * & * \\ c & d \end{smallmatrix}\right) \in \Gamma$ instead of $\sigma_i^{-1}\Gamma\sigma_j$ (cf. (3.35)).
+
+
+* **Page 28 (top):** Defines $n$ as a set $\{\rho \in (\frac{1}{2}, 1] \mid \dots\}$ rather than its cardinality, and writes $\Theta_0' = L_{\text{res}}^2(F, dz)$ instead of $L_{\text{cont}}^2(F, dz)$.
+
+
+* **Pages 33–34:** The point-pair invariant $u(w,w') = \frac{|w-w'|^2}{yy'}$ from p. 16 suddenly acquires an extraneous factor of $2$ in the denominators of $k_0\!\left(\frac{u_1^2+(y_1-y_1')^2}{2y_1y_1'}, \dots\right)$ (which propagates into the constant $64 k_0(0,0)$ in Lemmas 4.3 and 4.5). Also, in (4.7) and (4.9), an inner $\sum_{c,d}$ remains inside $\int_{\mathbb{R}^2}\int_{\mathbb{R}^2}$ after $c$ and $d$ were already factored outside.
+
+
+* **Page 36 (Lemma 4.2):** The LHS prefactor $\frac{1}{y_1y_1'y_2y_2'}$ is missing a square root $\frac{1}{\sqrt{y_1y_1'y_2y_2'}}$, and the RHS integrand has a spurious exponent $2$ on $k(w_1, w_2, -1/w_1', -1/w_2')^2$.
+
+
+* **Page 37:** Two lines above (4.20), "provided $\nu\overline{\nu} \in K^\times$ is totally positive" should be $\nu'\overline{\nu}$ (or $\nu\overline{\nu}'$).
+
+
+* **Page 38 (Lemma 4.5):** Starts with $\delta_{\nu, \overline{\nu}'}$ on the LHS, but ends with $\delta_{\nu, \nu'} 64 k_0(0,0)$ instead of $\delta_{\nu, \overline{\nu}'}$.
+
+
+* **Page 39, Eq. (4.29):** Cites Lemma 4.2 instead of Lemma 4.4, and omits $T_\tau$ inside $k\!\left(z, \left(\begin{smallmatrix} 0 & -1/c \\ c & 0 \end{smallmatrix}\right) T_\tau z'\right)$.
+
+
+* **Page 40:** In the definitions of $\mu_1', \mu_2'$, the factor of $1/2$ present in $\mu_1 := |\nu|y_1/2, \mu_2 := |\overline{\nu}|y_2/2$ is omitted ($\mu_1' := |\nu'|y_1'/2, \mu_2' := |\overline{\nu}'|y_2'/2$ is required for $2\pi\mu_i'$ to equal $\pi|\nu'|y_1'$).
+
+
+* **Page 42, Eq. (4.43):** Writes `(4.38) + (4.39) = (4.40) + (4.8)`, even though `(4.40)` on p. 41 already includes the $\delta_{\nu,\nu'}$ term.
+
+
+* **Page 47:** First displayed line after (5.9) has $\nu'^{(s_2'-s_2)/2}$ instead of $\nu'^{(s_1'-s_1)/2}$ (and the exponent signs on $\nu, \nu'$ flip in the very next equation). In Theorem 5.1, $\Gamma(s_2 + s_2' - 1)$ is printed twice in a row.
+
+
+* **Page 50, Lemma 5.4:** Missing $dt_1\,dt_2$ at the end of the double integral, and the $2\sqrt{D}$ factor multiplies the cuspidal sum on line 1 without brackets enclosing the continuous spectrum integral on line 2 (unlike Lemma 5.3).
+
+
+
+---
+
+### 3. Readability, Exposition, and Cross-References
+
+1. **Global Off-by-One Section Cross-References:**
+Evidently the Introduction was renumbered to Section 1 without updating internal section references across the text:
+* **Pages 2–3 (Introduction):** Refers to "Section 1" (actually §2), "section 2" (actually §3), "Section 3" (actually §4), and "section 4" (actually §5).
+
+
+* **Page 33:** "As in section 1" $\to$ §2. **Page 37 (Remark 3b):** "in §1" $\to$ §3.1. **Page 42:** "appendix to section 1" (twice) $\to$ appendix to §2 (§2.1).
+
+
+* **Pages 44–45 (§5.1):** Refers to 5.1–5.5 for subsections actually numbered 5.2–5.6.
+
+
+* **Page 50:** "formula of §5.4 above" $\to$ Lemma 5.3. **Page 51:** "From section 3" / "in section 3 above" $\to$ §4.4.
+
+
+
+
+2. **Broken Equation/Theorem References:**
+* **p. 17:** "sum (2.4)" $\to$ (3.15).
+
+
+* **p. 19:** "proof of (3.8)" $\to$ Lemma 3.8.
+
+
+* **p. 21:** "formula (3.26)" $\to$ (3.22).
+
+
+* **p. 27 (Remark 2):** "proof of (3.28)" $\to$ Lemma 3.14.
+
+
+* **p. 33:** "yields for (4.17)" $\to$ (4.5).
+
+
+* **p. 40:** "by (4.19)" $\to$ (3.33).
+
+
+* **p. 41:** "with (4.3, 4.37)" $\to$ (4.36, 4.37).
+
+
+* **p. 44:** "whereas (4.43) yields" refers to the unnumbered twisted geometric formula at the top of p. 42, not (4.43).
+
+
+
+
+3. **Undefined Symbols & Structural Pacing:**
+* **Undefined objects:** The grossencharacter $\xi_k$ appears unannounced in (3.31)–(3.33) (pp. 25–27); $\Gamma_0$ is used without definition in Lemma 3.12 (p. 24); cusp forms switch notation from $f_j$ (§3–4) to $\phi_j$ (§5.4, p. 48) without comment.
+
+
+* **Unexpanded $C(k,r)$ in §4.4:** Unlike Theorem 2.2 (where the continuous spectrum weight $|\zeta(1+2it)|^{-2}\sigma_{-2it}(n)\sigma_{2it}(m)$ is completely explicit), the main results (4.45) and (4.49) leave $C(k,r)$ and $C'(k,r)$ as unexpanded constants ("for some constant $C$", p. 40). Writing $C(k,r)$ explicitly in terms of Hecke $L$-series and divisor sums via (3.32)–(3.33) would fulfill the Introduction's promise that "our formula is as explicit as [Kuz] Theorems 1, 2".
+
+
+* **Lengthy multi-cusp buildup in §3:** Pages 12–27 develop general class-number-$h$ Siegel reduction and cuspidal kernel asymptotics $G_i(z,z')$ (Proposition 3.10), even shifting sporadically between degree $2$ and arbitrary degree $d$, before §4 restricts to $h=1$. Briefly noting at the start of §3.1 *why* Proposition 3.10 is derived (to justify compactness/Hilbert–Schmidt properties of $S_\Gamma = k_\Gamma - T_\Gamma$ in Lemma 3.16) would make §3 feel much better integrated.
+
+
+
+
+4. **$\LaTeX$, Typographical, and Bibliography Cleanup:**
+* **p. 2:** "not as explicit as the twisted formula" $\to$ "**untwisted** formula"; "Deshoulliers" $\to$ "Deshouillers".
+
+
+* **p. 3:** Broken brackets `[Ef` and `Br2]`.
+
+
+* **p. 27:** Broken $\LaTeX$ environment `(beginarrayccc ...` and missing word spaces (`iscalledtheconstanttermmatrix. Itisasymmetricmatrixwhichbecomesunitaryonthe "criticalline"`); "orthgonal" $\to$ "orthogonal".
+
+
+* **pp. 28–43:** "breifly" $\to$ "briefly" (p. 28); "multipicity" $\to$ "multiplicity" (p. 30); "principle ideal domain" $\to$ "principal ideal domain" (p. 31); "Kutznetsov" $\to$ "Kuznetsov" (p. 43).
+
+
+* **pp. 46–52:** In (5.6), $B_\nu(\nu, y, s)e_\mu(x) \to B_\nu(\mu, y, s)e_\mu(x)$ and $y_1^{s_1}y_2^{s_2} \to \delta_{\nu,\mu}y_1^{s_1}y_2^{s_2}$ (modulo units, as noted above); double plus `++` in Lemma 5.3 (p. 50); missing parentheses on $(\frac{2i}{\pi})^2$ in Theorem 5.7 (p. 51); "on easily finds" $\to$ "one easily finds" and $S_{\nu,\nu} \to S_{\nu,\nu'}$ (p. 52).
+
+
+* **pp. 53–54 (References):** Two distinct papers by D. Zagier are both labeled `[Z1]` on p. 54, making all citations to `[Z1]` ambiguous (`[Z1]` and `[Z2]` were clearly intended). Also, "Tricombi" $\to$ "Tricomi" in `[EMOT]`.

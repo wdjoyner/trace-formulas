@@ -1,0 +1,389 @@
+
+
+\subsection{The cuspidal contribution}
+
+This material is also well--known (see Kubota \cite{Kub}
+and Zograf \cite{Zo}).
+
+Take $K := {\Bbb{Q}} (\sqrt{D}),\ D > 1$ 
+squarefree, let $\epsilon > 1$ be a fixed
+fundamental unit, and let
+$G({\rrr}) := PSL(2,{\rrr})^2$. Consider
+$$
+dz := dz_1dz_2,\ \ dz_j := {dx_jdy_j\over{y_j^2}}\, ,
+$$
+and $u(w,w') := |w-w'|^2/({\rm Im} \, w \cdot {\rm Im} \, w')\ ,
+\ \ \ (w,w' \in H)\, ,$ so that $u(gw,gw') = u(w,w')\, ,$
+for all $g \in PSL(2,{\rrr})$. 
+Let ${\cal S}({\rrr}^2)$ denote the Schwartz space.
+Fix two $k_1,k_2 \in {\cal S}({\rrr}^2)$,
+write (abusing notation)
+$$
+k_j(z,z') := k_j(u(z_1,z'_1),u(z_2,z'_2))\, ;
+$$
+such functions are sometimes called {\bf point--pair invariants},
+since $k_{_j}(gz,gz') = k_{_j}(z,z')$, for all $g \in G({\rrr})$.
+Let me assume that there is a $k_0 \in {\cal S}({\rrr}^2)$ such that
+$k_0(u(z_1,z'_1),u(z_2,z'_2)) = k(z,z')\, ,$
+where
+\[
+\begin{array}{cc}
+k(z,z') &:= (k_1*k_2)(z,z') \\
+&= \int_{H^2} k_1(z,z'')k_2(z'',z')\, dz''\, .
+\end{array}
+\]
+This is a $G({\rrr})$--invariant function on $H^2$.
+Let me also assume that the integral function
+\begin{equation}
+Kf(z) := \int_{H^2} k(z,z')f(z')\, dz',\ \ \ f \in C_c^{\infty}(H^2)\, ,
+\label{eq:2.8}
+\end{equation}
+is positive--definite. These assumptions can be weakened considerably
+(see, e.g., \cite{Zo} p. 1651).
+
+Let $F$ denote our fundamental domain for $\Gamma$ and define
+$L^2(F,dz)$ to be the completion of the space
+$C_c^{\infty}(\Gamma\setminus H)$ of smooth $\Gamma$--invariant functions
+with respect to the inner product
+$$
+(f_1,f_2) := \int_F f_1(z)\overline{f_2(z)} \, dz\, .
+$$
+The positive--definite differential operators
+$$
+D_j := -y_j^2\Big({\partial^2\over{\partial x_j^2}}+
+{\partial^2\over{\partial y_j^2}}\Big)\ \ , \ \ j = 1,2\, ,
+$$
+on $C_c^{\infty }(\Gamma \setminus H^2)$ extend to unbounded 
+densely--defined
+self--adjoint operators on $L^2(F,dz)$.
+Furthermore, they generate the (commutative) algebra of 
+$G({\rrr})$--invariant differential operators on $H^2$\, . Let
+\begin{equation}
+k_{\Gamma}(z,z') := \sum_{\gamma \in \Gamma } k(z,\gamma z')\, ,
+\ \ \ (z,z' \in F)\, ,
+\label{eq:2.9}
+\end{equation}
+and let
+\begin{equation}
+K_{\Gamma}f(z) := \int_F k_{\Gamma}(z,z')f(z')\, dz'\, ,
+\label{eq:2.10}
+\end{equation}
+for $f \in C_c^{\infty }(\Gamma \setminus H^2)$.
+Clearly, for all such $f$,
+\[
+\begin{array}{cc}
+&K_{\Gamma}f(z) = Kf(z)\, ,\\
+&D_j K_{\Gamma}f(z) = K_{\Gamma}D_j f(z)\, ,
+\end{array} 
+\]
+since
+$$
+\int_F k_{\Gamma}(z,z')f(z')\, dz'
+= \int_{H^2} k(z,z')f(z')\, dz'\, ,
+$$
+and since $D_j$ is self--adjoint. 
+
+Our first goal is to obtain a spectral decomposition for
+$k_{\Gamma}(z,z')$. The
+first step is to isolate the part of $k_{\Gamma}$ in the sum
+(2.4) which arises, in a sense to be made precise later, from
+the cusps, i.e., the boundary of $F$. The following is well-known.
+
+\begin{proposition}
+\label{prop:2.11} 
+For any two cusps $\zeta_i,\zeta_j$, we have
+$$
+k_{\Gamma}(z,z') - \sum_{i=1}^h \sum_{\gamma \in {\Gamma_i}}
+k(z,\gamma z') =o(1)\, ,
+$$
+as $z \rightarrow \zeta_i,\ z' \rightarrow \zeta_j$ in $F$.
+\end{proposition}
+
+In other words, the contribution of the cusps to the kernel of
+$k_{_{\Gamma}}$ is
+\begin{equation}
+\sum_{i=1}^h \sum_{\gamma \in {\Gamma_i}} k(z,\gamma z')
+= \sum_{i=1}^h \sum_{\gamma \in {\Gamma_{\infty}}}
+k(\sigma_i^{-1}z,\gamma\sigma_i^{-1}z')\, ,
+\label{eq:2.12}
+\end{equation}
+since $\sigma_i^{-1}\Gamma_i\sigma_i = \Gamma_{\infty}$. In order
+to compare this expression for the cuspidal contribution with another
+more intricate expression introduced later, we need to derive a
+simple approximate formula for (\ref{eq:2.12}). 
+This is easy, but the details
+will require more formulas, especially in the twisted case.
+
+Let $\tau : a \longmapsto \overline{a}$ denote the non--trivial
+automorphism of $K/{\Bbb{Q}}$ and let
+
+\begin{equation}
+T_{\tau}(z_1,z_2) := (z_2,z_1),\ \ T_{\tau} : H^2 \rightarrow H^2\, .
+\label{eq:2.13}
+\end{equation}
+Clearly, $T_{\tau}^{-1} = T_{\tau}$.
+Note that $T_{\tau}$ doesn't commute with the action of 
+$SL(2,K)$, in fact
+$$
+T_{\tau}\circ\gamma = \tau(\gamma)\circ T_{\tau} =
+\overline{\gamma}\circ T_{\tau}\, .
+$$
+On the other hand, $T_{\tau}$ sends cusp forms on $\Gamma\setminus H^2$
+to cusp forms and automorphic forms to automorphic forms under
+$$
+T_{\tau} : f(z) \longmapsto f(T_{\tau}z)\, ,
+$$
+see H. Saito \cite{Sa}.
+The fact that $T_{\tau}$ sends automorphic forms to themselves follows
+immediately from (\ref{eq:2.13}) and the fact 
+that the automorphy factors of
+$\gamma$ and of $\overline{\gamma}$ coincide. The fact that
+$T_{\tau}$ also preserves cusp forms follows from Siegel's
+Taylor expansion \cite{Si}, Theorem 17 p. 275. (This action does 
+\underbar{not} commute with the Hecke operators. Indeed, the 
+subspace of the space of cusp forms on
+which $T_{\tau}$ \underbar{does} commute with the Hecke operators is
+precisely the image of a base change lift; see H. Saito \cite{Sa}.)
+
+Just as in the untwisted case, where there is the kernel
+\begin{equation}
+k_{\Gamma}(z,z') := \sum_{\gamma \in \Gamma} k(z,\gamma z')\, ,
+\label{eq:2.14}
+\end{equation}
+in the twisted case there is the {\bf twisted kernel}
+\begin{equation}
+k^{\tau}_{\Gamma}(z,z') := \sum_{\gamma \in \Gamma}
+k(z,\gamma T_{\tau}z')\, .
+\label{eq:2.15a}
+\end{equation}
+For $f \in C^{\infty}(\Gamma\setminus H^2)$, we have
+\begin{equation}
+K^{\tau}_{\Gamma}f(z) := \int_F k_{\Gamma}^{\tau}(z,z')f(z')\ dz'
+= K^{\tau}f(z)\, ,
+\label{eq:2.15b}
+\end{equation}
+where
+$$
+K^{\tau}f(z) := \int_{H^2} k(z,T_{\tau}z')f(z')\, dz'.
+$$
+As operators on $C^{\infty}(\Gamma\setminus H^2)$, neither $k_{\Gamma}$
+nor $k_{\Gamma}^{\tau}$ are invariant; however, $K$ and $K^{\tau}$
+\underbar{are} invariant. From
+$$
+T_{\tau}D_1f(z) = D_2T_{\tau}f(z),\ \ T_{\tau}D_2f(z) = D_1T_{\tau}f(z)\, ,
+$$
+it follows that if $f$ is a simultaneous eigenfunction of both
+$D_1,\ D_2$ then $T_{\tau}f$ is also a simultaneous eigenfunction of the
+$D_j$. The theory invariant operators \cite{Kub}, Theorem 1.3.2,
+gives us the following
+
+\begin{lemma}
+\label{lemma:2.17}
+There are functions $h(r_1,r_2),\ h^{\tau}(r_1,r_2)$
+such that if $f$ is a smooth function on $H$ with $D_jf = \lambda_jf,\
+j=1,2$ then
+\[
+\begin{array}{cc}
+&Kf(z) = h(\lambda_1,\lambda_2)f(z)\, ,\\
+&K^{\tau}f(z) = h^{\tau}(\lambda_1,\lambda_2)f(z)\, .
+\end{array}
+\]
+\end{lemma}
+
+\begin{lemma}
+\label{lemma:2.18} 
+We have
+$$
+h^{\tau}(r_1,r_2) = h(r_2,r_1)\, ,
+$$
+and, for any simultaneous eigenfunction (of the $D_j$)
+$f \in C^{\infty}(\Gamma\setminus H^2)$\, ,
+$$
+k_{\Gamma}f = h(\lambda_1,\lambda_2)f\, ,\ \
+k_{\Gamma}^{\tau}f = h^{\tau}(\lambda_1,\lambda_2)f\, .
+$$
+\end{lemma}
+
+The proof of (\ref{lemma:2.18}) is omitted.
+
+The function $h$ is called the {\bf Selberg} or {\bf Harish--Chandra
+transform} of $k_0$ (or of $k$) in (\ref{eq:2.8}). 
+We may regard $h^{\tau}$ as the
+{\bf twisted Selberg/Harish--Chandra transform} of $k_0$. If
+$k_0 \in {\cal S}({\rrr}^2)$ then $h$ is 
+determined from the following integral formulas:
+\[
+\begin{array}{c}
+Q(w_1,w_2) := \int_{w_2}^{\infty}\int_{w_1}^{\infty}
+ {{k_0(t_1,t_2)}\over{[(t_1-w_1)(t_2-w_2)]^{1/2}}}
+\ dt_1 dt_2\, ,\\ \\
+k_0(t_1,t_2) = \pi^{-2}\int_{t_2}^{\infty}\int_{t_1}^{\infty}
+  {{{\partial^2 Q(w_1,w_2)}\over{\partial w_1\partial w_2}}\over
+  {[(w_1-t_1) (w_2-t_2)]^{1/2}}}\ dw_1 dw_2\, ,\\ \\
+h(r) = \int_{{\rrr}^2} Q(e^{u_1}+e^{-u_1} -2,e^{u_2}+e^{-u_2}-2)
+e^{ir\cdot u}\, du\, ,\\
+Q(e^{u_1}+e^{-u_1} -2,e^{u_2}+e^{-u_2}-2)
+= (2\pi )^{-2}\int_{{\rrr}^2} h(r)e^{-ir\cdot u}\ dr,
+\end{array}
+\]
+where $u := (u_1,u_2),\ r:=(r_1,r_2),\
+r\cdot u := r_1u_1+r_2u_2$. (See, for example, \cite{Kub},
+\cite{Ef}, or \cite{Z2}). The behavior at infinity of these functions
+is known, thanks to a Paley--Wiener type theorem (see Lemma 
+\ref{lemma:1.1} above).
+
+Let $A$ be any integral ideal of ${\cal O}_K$ and let 
+$Diff$ denote the
+different of $K/{\Bbb{Q}}$, so that $\hat{A} = A/Diff$, where
+\[
+\hat{A} := \{x \in K\ |\ Tr_{K/{\Bbb{Q}}}(ax) \in {\cal O}_K, 
+{\rm for\ all }
+a \in A\}
+\]
+is the dual lattice of $A$ with respect to the trace form.
+Also, the norm of the different is the discriminant 
+and this is related
+to the volume of the torus ${\rrr}^2 /A$ as follows:
+$$
+{\rm vol}({\rrr}^2/A) = N(A)\cdot {\rm discr}(K/{\Bbb{Q}})^{1/2}\, .
+$$
+Regarding $x \in K$ as $(x,\overline{x}) \in {\rrr}^2$, we find that
+$$
+\hat{A} = \{ x \in K \ |\ a\cdot x \in {\cal O}_K, \forall a \in A\},
+$$
+where $a\cdot x$ denotes the inner product of $(x,\overline{x})$
+and $(a,\overline{a})$. The {\bf Poisson summation formula} for the
+lattice $A$ is, for $x \in {\rrr}^2$,
+
+\begin{equation}
+\sum_{a \in A} f(x+a) = 
+({\rm vol}({\rrr}^2 /A))^{-1}\sum_{b \in \hat{A}}
+  \hat{f}(b)\exp (2\pi ib\cdot x)\, ,
+\label{eq:2.19}
+\end{equation}
+regarding $b$ as $(b,\overline{b}) \in {\rrr}^2$, and
+$$
+\hat{f}(b) := \int_{{\rrr}^2} f(x)e^{-2\pi ib\cdot x}\, dx.
+$$
+As a first step towards computing the cuspidal contribution, take 
+$A = {\cal O}_K$
+in the summation formula (\ref{eq:2.26}) and choose 
+\[
+\begin{array}{cc}
+&r_{11}
+:= {{(y_1 - y^\prime _1)^2}\over{y_1 y^\prime _1}} = 
+e^{u_{11}} + e^{-u_{11}} - 2,
+\ \ \ u_{11} := \log\big({y_1 \over y^\prime _1}\big)\\
+&r_{22}
+:= {{(y_2 - y^\prime _2)^2}\over{y_2 y^\prime _2}} = 
+e^{u_{22}} + e^{-u_{22}} - 2,
+\ \ \ u_{22} := \log\big({y_2 \over y^\prime _2}\big)\\
+&r_{12}
+:= {{(y_1 - y^\prime _2)^2}\over{y_1 y^\prime _2}} = 
+e^{u_{12}} + e^{-u_{12}} - 2,
+\ \ \ u_{12} := \log\big({y_1 \over y^\prime _2}\big)\\
+&r_{21}
+:= {{(y_2 - y^\prime _1)^2}\over{y_2 y^\prime _1}} = 
+e^{u_{21}} + e^{-u_{21}} - 2,
+\ \ \ u_{21} := \log\big({y_2 \over y^\prime _1}\big).
+\end{array}
+\]
+
+\begin{lemma}
+\label{lemma:2.20}
+As $z,z' \rightarrow i\infty$, we have
+$$
+\sum_{a \in {\cal O}_K} k\big(z,{\left(\begin{array}{cc} 1&a \\ 0&1 \end{array}\right)}
+z' \big)
+={1\over{2\sqrt{D}}}{\sqrt{y_1y_2y'_1y'_2}}\cdot
+Q(r_{11},r_{22}) + o(1)
+$$
+and
+$$
+\sum_{a \in {\cal O}_K} 
+k\big(z,{\left(\begin{array}{cc} 1&a\\0&1\end{array}\right)}T_{\tau}z'\big)
+={1\over{2\sqrt{D}}}{\sqrt{y_1y_2y'_1y'_2}}\cdot
+Q(r_{12},r_{21}) + o(1)\, .
+$$
+\end{lemma}
+
+Since we need approximate formulas for
+$$
+\sum_{\gamma \in {\Gamma_i}} k(z,\gamma z'),\ \ {\rm and }
+\sum_{\gamma \in {\Gamma_i}} k(z,\gamma T_{\tau}z')\, ,
+$$
+this lemma isn't sufficient. However, it implies both
+$$
+\sum_{\gamma \in \Gamma_{\infty}} k(z,\gamma z') =
+{1\over{2\sqrt{D}}}{\sqrt{y_1y_2y'_1y'_2}}\cdot\sum_{k=-\infty}^{\infty}
+Q(r_{11}(k),r_{22}(k)) + o(1)\, ,
+$$
+and
+$$
+\sum_{\gamma \in \Gamma_{\infty}} k(z,\gamma T_{\tau}z') =
+{1\over{2\sqrt{D}}}{\sqrt{y_1y_2y'_1y'_2}}\cdot\sum_{k=-\infty}^{\infty}
+Q(r_{12}(k),r_{21}(k)) + o(1)\, ,
+$$
+as $z,z' \rightarrow \infty$. Here
+\[
+\begin{array}{cc}
+&r_{11}(k)
+:= {{(\epsilon^{2k}y_1 - y^\prime _1)^2}\over{\epsilon^{2k}y_1 y^\prime _1}} = 
+e^{u_{11}} + e^{-u_{11}} - 2
+   \ \ \ , \ \ \ u_{11} := \log\big({\epsilon^{2k}y_1 \over y^\prime _1}\big)\\
+&r_{22}
+:= {{(\epsilon^{-2k}y_2 - y^\prime _2)^2}\over{\epsilon^{-2k}y_2 y^\prime _2}} = 
+e^{u_{22}} + e^{-u_{22}} - 2
+   \ \ \ , \ \ \ u_{22} := \log\big({\epsilon^{-2k}y_2 \over y^\prime _2}\big)\\
+&r_{12}
+:= {{(\epsilon^{2k}y_1 - y^\prime _2)^2}\over{\epsilon^{2k}y_1 y^\prime _2}} = 
+e^{u_{12}} + e^{-u_{12}} - 2
+   \ \ \ , \ \ \ u_{12} := \log\big({\epsilon^{2k}y_1 \over y^\prime _2}\big)\\
+&r_{21}
+:= {{(\epsilon^{-2k}y_2 - y^\prime _1)^2}\over{\epsilon^{-2k}y_2 y^\prime _1}} = 
+e^{u_{21}} + e^{-u_{21}} - 2
+   \ \ \ , \ \ \ u_{21} := \log\big({\epsilon^{-2k}y_2 \over y^\prime _1}\big).
+\end{array}
+\]
+From these we (finally)
+obtain the desired approximate formula describing the cuspidal
+contribution:
+
+\begin{proposition}
+\label{prop:2.21}
+As $z,z' \rightarrow \infty$,
+$$
+\sum_{i=1}^h \sum_{\gamma \in {\Gamma_i}} k(z,\gamma z')
+= {1\over{2\sqrt{D}}}\sum_{i=1}^h G_i(z,z') + o(1)\, ,
+$$
+and
+$$
+\sum_{i=1}^h \sum_{\gamma \in {\Gamma_i}} k(z,\gamma T_{\tau}z')
+= {1\over{2\sqrt{D}}}\sum_{i=1}^h G_i(z,T_{\tau}z') + o(1)\, ,
+$$
+where $G_i(z,z')$ equals
+
+\[
+\sqrt{{y_1(\sigma_i^{-1}z)y_2(\sigma_i^{-1}z) 
+y'_1(\sigma_i^{-1}z')y'_2(\sigma_i^{-1}z')}}
+\sum_{k=-\infty}^{\infty} Q\big(r_{11}(k,i),
+r_{22}(k,i)\big),
+\]
+and where
+\[
+\begin{array}{cc}
+&r_{11}(k,i)
+:= {{(\epsilon^{2k}y_1(\sigma^{-1}_iz) - y^\prime _1(\sigma^{-1}_iz))^2}
+\over{\epsilon^{2k}y_1(\sigma^{-1}_iz) y^\prime _1(\sigma^{-1}_iz)}} = 
+e^{u_{11}} + e^{-u_{11}} - 2, \ \ \ u_{11} := 
+\log\big({\epsilon^{2k}y_1(\sigma^{-1}_iz) \over y^\prime _1(\sigma^{-1}_iz)}\big)\\
+&r_{22}(k,i)
+:= {{(\epsilon^{-2k}y_2(\sigma^{-1}_iz) - y^\prime _2(\sigma^{-1}_iz))^2}
+\over{\epsilon^{-2k}y_2(\sigma^{-1}_iz) y^\prime _2(\sigma^{-1}_iz)}} = 
+e^{u_{22}} + e^{-u_{22}} - 2, \ \ \ u_{22} := 
+\log\big({\epsilon^{-2k}y_2(\sigma^{-1}_iz) \over y^\prime _2(\sigma^{-1}_iz)}\big)
+\end{array}
+\]
+\end{proposition}
+
+

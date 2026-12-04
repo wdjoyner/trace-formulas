@@ -1,0 +1,625 @@
+
+\subsection{Eisenstein series and the continuous spectrum}
+
+Thoughout $K/{\qqq}$ denotes a real quadratic extension 
+${\qqq} (\sqrt{D}),\ D \equiv 2,3 \pmod{4}$ square--free,
+and $\epsilon > 1$ denotes a fixed fundamental unit. 
+In this section, the class
+number $h = h(D)$ of $K$ is arbitrary.
+
+Again, the results of this subsection are known (see \cite{Ef},
+\cite{Kub}, or \cite{Zo}). 
+A {\bf Poincar\'e series} is a sum of the form
+\begin{equation}
+E_{\psi ,n,j}(z) := \sum_{\gamma \in {\Gamma_j}\setminus\Gamma}
+\psi (y_1(\sigma_j^{-1}\gamma z)y_2(\sigma_j^{-1}\gamma z))
+\Big[{y_1(\sigma_j^{-1}\gamma z)\over y_2(\sigma_j^{-1}\gamma z)}\Big]
+^{{i\pi n}\over{2log\epsilon}},
+\label{eq:2.22}
+\end{equation}
+for $1 \leq j \leq h,\ z \in H^2,\ n \in {\Bbb{Z}}$, and
+$\psi \in C_c^{\infty}({\Bbb{R}})$. These are also known
+as incomplete theta series. 
+
+It is easy to see that
+$E_{\psi,n,j} \in L^2 (F,dz).$
+In Kubota's notation, let $\Theta$ denote the $L^2$--closure of the
+subspace of all mock--Eisenstein series and denote by ${\cal H}_0$
+its orthogonal complement. $\Theta$ turns out to be the continuous
+\underbar{plus} residual part of $L^2$ (see subsection 4.3 below).
+It is not hard to see that these spaces $\Theta$ and ${\cal H}_0$
+are preserved by the action of $T_{\tau}$.
+
+\begin{lemma}
+\label{eq:2.23} 
+Let $f \in C^{\infty}(\Gamma\setminus H^2)$.
+Then $f \in {\cal H}_0$ if and only if
+$$
+\int_{\cal D} f(\sigma_i z) dx = 0\ ,\ \ dx := dx_1dx_2\, ,
+$$
+for all $1 \leq i \leq h$, where
+$$
+{\Bbb{D}}= \big\{ (x_1,x_2) \in {\rrr}^2 \ |\
+-{1\over{2}} \leq {{x_1+x_2}\over{2}} \leq {1\over{2}},\
+-{1\over{2}} \leq {{x_1-x_2}\over{2\sqrt{D}}} \leq {1\over{2}}
+\big\}
+$$
+is the ``x--part'' of $F_{\infty}$.
+\end{lemma}
+
+Thanks to this lemma, it can be shown that
+\begin{equation}
+{\cal H}_0 = L^2_{{\rm cusp}}(F,dz) 
+\label{eq:2.24}
+\end{equation}
+is the completion of the space spanned by all cusp forms. From the
+symmetry of ${\Bbb{D}}$ 
+under $T_{\tau}$, one can verify that the projections
+$$
+L^2(F,dz) \rightarrow L^2_{{\rm cusp}}(F,dz)\, ,
+$$
+and
+$$
+L^2(F,dz) \rightarrow \Theta\, ,
+$$
+commute with $K_{\Gamma},\ T_{\tau}$, and hence also 
+$K_{\Gamma}^{\tau}$. To investigate $\Theta$ further we must 
+introduce Eisenstein series.
+
+Let
+\begin{equation}
+E_{j}(z,s,k) := \sum_{\gamma \in \Gamma_j \setminus\Gamma}
+(y_1(\sigma_j^{-1}\gamma z)y_2(\sigma_j^{-1}\gamma z))^s
+\Big[{y_1(\sigma_j^{-1}\gamma z)\over y_2(\sigma_j^{-1}\gamma z)}\Big]
+^{{i\pi k}\over{2log\epsilon}}\, ,
+\label{eq:2.25}
+\end{equation}
+for $s \in {\Bbb{C}},\ z \in H^2,\ 1 \leq j \leq h$. Since $D_j$
+commutes with
+$$
+y_i(z) \longmapsto y_i(\sigma_j^{-1}\gamma z)\, ,
+$$
+it is easily seen that each $E_j(z,s,k)$ is a common eigenfunction of
+$D_1,\ D_2$ with eigenvalues
+\begin{equation}
+\begin{array}{cc}
+&\lambda_1 = \lambda_1(s,k) :=
+-\big(s+{{i\pi k}\over{2\log\epsilon}}\big)
+\big(s+{{i\pi k}\over{2\log\epsilon}} - 1 \big)\, ,\\
+&\lambda_2 = \lambda_2(s,k) :=
+-\big(s -{{i\pi k}\over{2\log\epsilon}}\big)
+\big(s - {{i\pi k}\over{2\log\epsilon}} - 1 \big)\, .
+\end{array}
+\label{eq:2.26}
+\end{equation}
+Observe that $T_{\tau}E_j(z,s,k) = E_j(T_{\tau}z,s,k) = E_j(z,s,-k)$.
+
+Let me derive a few basic properties of these Eisenstein series
+needed to investigate $\Theta$ and hence 
+$K_{\Gamma},\ K_{\Gamma}^{\tau}$. For this we need 
+Fourier series. Let
+\begin{equation}
+e_{\nu}(x) = e_{\nu}(x_1,x_2) =
+e^{i\pi [(x_1+x_2)m +(x_1 -x_2)n/\sqrt{D}]}
+= e^{i\pi(\nu x_1+\overline{\nu}x_2)}, 
+\label{eq:2.27}
+\end{equation}
+where
+$$
+\nu = m+n/\sqrt{D}.
+$$
+A function $f(x_1,x_2)$ is called $\bold{{\cal O}_K}${\bf --periodic} if
+$$
+f(x_1+a,x_2+\overline{a}) = f(x_1,x_2)\, ,
+$$
+for all $a \in {\cal O}_K$. In this case, it is defined on the domain
+$\cal D$ (in (\ref{eq:2.23})) and, if it is sufficiently well--behaved, it has a
+{\bf Fourier expansion}
+\begin{equation}
+f(x_1,x_2) = \sum_{\nu \in \hat{{\cal O}_K}} 
+a_{\nu}e_{\nu}(x_1,x_2)\, ,
+\label{eq:2.28}
+\end{equation}
+where
+$$
+a_{\nu} := {1\over{2\sqrt{D}}}\int_{\cal D}f(x)e_{-\nu}(x)\, dx\, .
+$$
+Of course, each $E_j(z,s,k)$ has a Fourier expansion at each of the
+$h$ cusps. Let us first obtain the Fourier expansion of $E_1(z,s,k)$
+at the cusp 
+$\zeta_1 = \infty \in \hat{K} \hookrightarrow \hat{\rrr}^2$.
+We have
+\begin{equation}
+a_{\nu}(y,s,k) := {1\over{2\sqrt{D}}}\int_{\cal D}
+E_1(z,s,k)e_{-\nu}(x)\, dx\, .
+\label{eq:2.29}
+\end{equation}
+
+We have a {\bf Bruhat decomposition}:
+\begin{lemma}
+\label{lemma:2.30}
+\begin{itemize}
+\item
+ ${\Gamma_{\infty}}\setminus \Gamma
+= {\Gamma_\infty}\cup
+\big(\bigcup_{c,d} {\Gamma_{\infty}}\gamma {\Gamma_0}\big),$
+where the union runs over representatives $\gamma$ of
+$$
+((c),d(\bmod (c))) \ \ s.t.\ \ 
+\gamma = \left(\begin{array}{cc} *&*\\c&d
+\end{array}\right)
+\in \Gamma\ \ (i.e., (c,d)=1)\, .
+$$
+\item
+ If $\gamma \notin  {\Gamma_\infty}$ and $\sigma_1 \not= \sigma_2$,
+with $\sigma_i \in \Gamma_0$ then
+$$
+\Gamma_{\infty}\cdot\gamma_1\sigma_1
+\not=\Gamma_{\infty}\cdot\gamma_2\sigma_2\, .
+$$
+\end{itemize}
+\end{lemma}
+
+Since $E_j(z,s,k)$ is $\Gamma_0$--invariant, it is 
+${\cal O}_K$--periodic in $x$. This implies
+\begin{equation}
+\begin{array}{cc}
+a_{\nu}(y,s,k) &=\delta_{0m}\delta_{0n}
+y_1^{s+{i\pi k\over 2\log\epsilon}}
+y_2^{s-{i\pi k\over 2\log\epsilon}}\\
+&\quad\quad+{1\over{2\sqrt{D}}}\int_{{\rrr}^2}
+\sum_{\gamma \in \Gamma_\infty \setminus \Gamma}
+(y_1(\gamma z)y_2(\gamma z))^{\rm s}
+\big[{y_1(\gamma z)\over y_2(\gamma z)}\big]
+^{{i\pi k}\over{2log\,\epsilon}}e_{-\nu}(x)\, dx\, ,
+\end{array}
+\label{eq:2.31}
+\end{equation}
+where $\gamma$ runs over representatives
+$$
+{\left(\begin{array}{cc} *&*\\c&d\end{array}\right)}
+\in {\Gamma_\infty}\setminus {\Gamma}\, ,
+$$
+with $c \not= 0$, and $\nu$ is as in (\ref{eq:2.27}). If $\nu =0$ then 
+$a_{0}(y,s,k)$ equals
+\begin{equation}
+y_1^{s+{i\pi k\over 2\log\epsilon}}
+y_2^{s-{i\pi k\over 2\log\epsilon}}
++\phi_{0}(s,k)y_1^{1-s-{i\pi k\over 2\log\epsilon}}
+y_2^{1-s+{i\pi k\over 2\log\epsilon}}
+\label{eq:2.32}
+\end{equation}
+where
+$$
+\phi_{0}(s,k) =
+{\pi \over{2\sqrt{D}}}\big(\sum_{c} \xi_{-k}(c)
+\phi (c)N(c)^{-2s} \big)
+{{\Gamma(-{1\over2}+s+{i\pi k\over 2\log\epsilon})
+\Gamma(-{1\over2}+s-{i\pi k\over 2log\epsilon})}
+\over
+{\Gamma(s+{i\pi k\over 2\log\epsilon})
+\Gamma(s-{i\pi k\over 2\log\epsilon})}}\, ,
+$$
+and
+$$
+\phi (c) := |\{d\bmod (c)\ |\ (c,d) = 1\}|\, .
+$$
+This expression was obtained by Zograf \cite{Zo}, p. 1642.
+An Euler product argument allows one to conclude that
+\begin{equation}
+\sum_c \xi_{-k}(c)\phi (c)N(c)^{-2s}
+= L(2s-1,\xi_{-k})L(2s,\xi_{-k})^{-1}\, ,
+\label{eq:2.33}
+\end{equation}
+where $L(s,\xi)$ denotes the Hecke L--series for $\xi$.
+\par
+The case $\nu \not= 0$ is not substantially different. If
+$\nu = m+n/\sqrt{D}$, then
+$$
+G_{\nu}(c) := \sum_{\tiny{\begin{array}{c} 
+(d)\pmod{(c)}\\ (c,d)=1\end{array}}}
+e_{-\nu}\big({d\over c},{{\overline d}\over{\overline c}}\big)
+$$
+is the Gauss sum attached to our real quadratic field. It
+can be calculated that
+\begin{equation}
+\begin{array}{cc}
+a_{\nu}(y,s,k) &= {4\pi^{\alpha+\beta}\over 2^{\alpha+\beta}\sqrt{D}}
+\sqrt{y_1y_2} (\nu{\overline \nu})^{s-{1\over 2}}\xi_k(\nu)\times \\
+&\ \ \ \ \times\phi_{\nu}(s,k)
+{{K_{\alpha-{1\over 2}}(\pi y_1|\nu|)K_{\beta-{1\over 2}}
+(\pi y_2 |{\overline \nu}|)}
+\over{\Gamma (\alpha)\Gamma (\beta)}}\, ,
+\end{array}
+\label{eq:2.34}
+\end{equation}
+where
+$$
+\nu:=m+n/\sqrt{D}\ \ \ \overline{\nu} := m - n/\sqrt{D}\, ,
+$$
+and
+$$
+\phi_{\nu}(s,k) := \sum_{c} \xi_{-k}(c)G_{\nu}(c)N(c)^{-2s}\, .
+$$
+(The expression (\ref{eq:2.34}) differs from Zograf's by a factor of 2.)
+
+The Fourier expansion of the Eisenstein series is given by
+\begin{equation}
+E_i(\sigma_jz,s,k) :=
+\sum_{\nu} a_{\nu}(y,s,k,i,j)e_{\nu}(x)\, ,
+\label{eq:2.35}
+\end{equation}
+where
+$$
+a_{\nu}(y,s,k,i,j) := {1\over{2\sqrt{D}}}\int_{{\cal D}}
+E_i(\sigma_jz,s,k)e_{-\nu}(x)\, dx\, .
+$$
+The computation is almost the same as when $i=j=1$, except that
+the Bruhat decomposition must be replaced by
+\begin{equation}
+{\Gamma_{\infty}}\setminus \sigma_i^{-1}\Gamma\sigma_j
+=\left\{
+\begin{array}{cc}
+ {\Gamma_\infty}\cup
+\big(\bigcup_{c,d} 
+{\Gamma_{\infty}}\gamma {\Gamma_0}\big),&{\rm for}\ i=j\\
+\bigcup_{c,d} {\Gamma_{\infty}}
+\gamma {\Gamma_0},&{\rm for}\ i\ \not= j\, ,
+\end{array}
+\right.
+\label{eq:2.36}
+\end{equation}
+where the union runs over representatives of
+$$
+((c)\, ,\, (d)\bmod (c))\ \  s.t.\ \  
+\gamma = 
+\left(
+\begin{array}{cc} *&*\\c&d
+\end{array}
+\right)
+\in \sigma_i^{-1}\Gamma\sigma_j\, .
+$$
+For this, I refer to \cite{Kub}, pp. 14-16.
+
+\begin{lemma}
+\label{lemma:2.37} 
+We have
+$$
+a_{0}(y,s,k,i,j) = \delta_{ij}y_1^{\alpha}y_2^{\beta} +
+\phi (s,k,i,j)y_1^{1-\alpha}y_2^{1-\beta}\, ,
+$$
+where
+\[
+\begin{array}{cc}
+\phi (s,k,i,j) &:= 
+\sqrt{\pi}\, \Gamma (s)^{-1}\phi_{0}(s,k,i,j)\, ,\\
+\phi_{\nu}(s,k,i,j) &:= 
+\sum_{c} \xi_{-k}(c) G_{\nu}(c,i,j)N(c)^{-2s}\, ,\\
+G_{\nu}(c,i,j) &:= \sum_{\tiny{\begin{array}{c} 
+(d) \ mod{(c)}\\ 
+{\left(\begin{array}{cc} *&*\\c&d
+\end{array}\right)
+\in \Gamma}\end{array}}}
+e_{-\nu}(d/c,\overline{d}/\overline{c})\, ,
+\end{array}
+\]
+and
+$$
+\begin{array}{cc}
+&a_{\nu}(y,s,k,i,j) =\\
+&\quad {{4\pi^{\alpha+\beta}
+\sqrt{y_1y_2}}\over{2^{\alpha+\beta}\sqrt{D}}}
+(\nu\overline{\nu})^{s-{1\over 2}}\xi_k (\nu)\phi_{\nu}(s,k,i,j)
+{{K_{\alpha-{1\over 2}}(\pi y_1|\nu|)K_{\beta-{1\over 2}}
+(\pi y_2|\overline{\nu}|)}
+\over{\Gamma (\alpha)\Gamma (\beta)}}\, ,
+\end{array}
+$$
+and where $\alpha$ and $\beta$ are as above.
+\end{lemma}
+
+The functions $\phi_{\nu}(s,k,i,j)$ are all Dirichlet series and the
+$h\times h$ matrix
+$$
+\Phi_k(s) :=
+\left(
+\begin{array}{ccc}
+\phi_{0}(s,k,1,1) & ... & \phi_{0}(s,k,1,h)\\
+\vdots & \ddots & \vdots\\
+\phi_{0}(s,k,h,1) & ... & \phi_{0}(s,k,h,h)
+\end{array}
+\right)
+$$
+is called the {\bf constant term matrix}. It is a symmetric matrix
+which becomes unitary on the 
+``critical line'' $Re \,s = {1\over 2}$ (see
+\cite{Kub}, \cite{Ef}). The diagonal entries of the constant term
+matrix are important for the following reason:
+
+\begin{lemma}
+\label{lemma:2.38} 
+$E_i(z,s,k)$ is holomorphic in $\{Re\,s>0\}$ except
+possibly for a finite number of simple poles which must all lie
+in the interval $({1\over 2},1]$ and must also 
+coincide with the (possible)
+simple poles of $\phi_{0}(s,k,i,i)$. Furthermore, $E_i(z,s,k)$
+has a unique finite limit as $s \rightarrow {1\over 2}+it$ in
+$\{Re\,s>{1\over2}\}$.
+\end{lemma}
+
+\begin{remark} 
+By Zograf \cite{Zo} p. 1643, $E_i(z,s,k)$ has no poles on
+$({1\over 2},1]$ if $k \not= 0$; see also \cite{Ef}.
+For the proof of (3.28), see \cite{Kub} Theorems 4.3-4.5.
+\end{remark}
+
+We've finally compiled enough information to return to the study
+of the space $\Theta \subset L^2(F,dx)$.
+
+Let $\Theta_{0} \subset \Theta$ be the $L^2$--closure of the subspace
+of $\Theta$ spanned by the simultaneous eigenfunctions of $D_1,\ D_2$
+in $\Theta$. It is known that $\Theta_0$ is spanned by the residues of
+$E_j(z,s,0)$ at the poles of $\phi_{0}(s,0,i,i)$ 
+(\cite{Kub}, pp. 52-53).
+Let $\Theta'_0$ denote the orthgonal complement of $\Theta_0$ in
+$\Theta$. Since the $E_j(z,s,0)$ are $T_{\tau}$--invariant, the
+decomposition $\Theta = \Theta_0\oplus\Theta'_0$
+commutes with $T_{\tau},\ K_{_\Gamma}$, and $K_{\Gamma}^{\tau}$. It can
+be shown that
+\begin{equation}
+\Theta_0 = L^2_{{\rm res}}(F,dz) = {\Bbb{C}}^n\, ,
+\label{eq:2.39}
+\end{equation}
+where
+\[
+n := \{\rho \in ({1\over 2},1]\ | \ \rho {\rm  is\ a\ pole\ of}
+ \phi_{0}(s,0,i,i),
+{\rm for\ some\ }1 \leq i \leq h\}\, .
+\]
+We also have $\Theta'_0 = L^2_{{\rm res}}(F,dz)\, .$
+Furthermore, it is known that $n = 1$ and the only
+contribution to $L^2_{{\rm res}}(F,dz)$ comes from the simple pole of
+$\phi_{0}(s,0) =\phi_{0} (s,0,1,1)$ at $s=1$ \cite{Zo} p. 1644,
+\cite{Ef} p. 64.
+
+\begin{theorem}
+\label{theorem:2.40}
+We have the following $K_{\Gamma}^{\tau}$--invariant
+and $K_{\Gamma}$--invariant decomposition:
+\[
+\begin{array}{cc}
+L^2(F,dz) &= {\cal H}_0 \oplus \Theta_0 \oplus \Theta'_0\\
+&= L_{{\rm cusp}}^2(F,dz) \oplus L_{{\rm res}}^2(F,dz) \oplus
+L_{{\rm cont}}^2(F,dz)\, .
+\end{array}
+\]
+\end{theorem}
+
+\subsection{The spectral decomposition of the kernel}
+
+The notation of the previous subsection is preserved; 
+in particular, we
+assume that $D \equiv 2,3 \ mod{4}$ is square--free.
+
+We breifly recall some results of Zograf \cite{Zo} and 
+obtain their twisted 
+analogs. In Zograf's notation, set
+\begin{equation}
+\begin{array}{cc}
+T_{\Gamma}(z,z') &:= {1\over{16\pi\sqrt{D}\log\epsilon}} 
+\sum_{j=1}^h
+\sum_{-\infty}^{\infty} \int_{-\infty}^{\infty}
+h({r+{{\pi k}\over{2\log\epsilon}}}\, ,
+{r-{{\pi k}\over{2\log\epsilon}}})\times \\
+&\quad \quad \quad \quad \times E_j(z,{1\over 2}+ir,k)
+E_j(z',{1\over 2}-ir,-k)\, dr\, ,
+\end{array}
+\label{eq:2.41}
+\end{equation}
+and in the twisted case set
+\begin{equation}
+T_{\Gamma}^{\tau}(z,z') := T_{\Gamma}(z,T_{\tau}z')
+\label{eq:2.42}
+\end{equation}
+(i.e., replace $E_j(z',{1\over 2}-ir,-k)$ by $E_j(z',
+{1\over 2}-ir,k)$ in the
+integrand). Set
+\begin{equation}
+S_{\Gamma}(z,z') := k_{\Gamma}(z,z') - T_{\Gamma}(z,z')
+\label{eq:2.43}
+\end{equation}
+and
+\begin{equation}
+S_{\Gamma}^{\tau}(z,z') := S_{\Gamma}(z,T_{\tau}z')\, .
+\label{eq:2.44}
+\end{equation}
+The following fact is essentially well-known.
+
+\begin{lemma}
+\label{lemma:2.45} 
+$S_{\Gamma}(z,z')$ and
+$S_{\Gamma}^{\tau}(z,z')$ are bounded on $F\times F$, and the integral
+operators
+\[
+\begin{array}{cc}
+S_{\Gamma}f(z) &:= \int_F S_{\Gamma}(z,z')f(z')\, dz'\, ,\\
+S_{\Gamma}^{\tau}f(z) &:= \int_F S_{\Gamma}^{\tau}(z,z')f(z')\, dz'
+= S_{\Gamma}T_{\tau}f(z)\, ,
+\end{array}
+\]
+for $f \in C_c^{\infty}(\Gamma\setminus H^2)$, are normal, compact,
+Hilbert--Schmidt operators on $L^2(F,dz)$.
+\end{lemma}
+
+
+The following corollary will be used in the spectral decomposition 
+below.
+
+\begin{lemma}
+\label{lemma:2.46}  (a) The restriction of $S_{\Gamma},\
+S_{\Gamma}^{\tau}$ to $L^2_{\rm cont}(F,dz)$ is trivial,i.e.,
+\[
+\begin{array}{cc}
+K_{\Gamma}|_{_{L^2_{\rm cont}}} 
+&= T_{\Gamma}|_{_{L^2_{\rm cont}}}\, ,\\
+K_{\Gamma}^{\tau}|_{_{L^2_{\rm cont}}} 
+&= T_{\Gamma}^{\tau}|_{_{L^2_{\rm cont}}}\, .
+\end{array}
+\]
+(b) The restriction of $T_{\Gamma}, \ T_{\Gamma}^{\tau}$ to
+$L_{\rm cusp}^2(F,dz)\oplus L_{\rm res}^2(F,dz)$ is trivial, i.e.,
+$$
+T_{\Gamma}f = T_{\Gamma}^{\tau}f = 0\, ,
+$$
+for all $f \in L_{\rm cusp}^2(F,dz)\oplus L_{\rm res}^2(F,dz)$ .
+\end{lemma}
+
+{\bf proof}: See Kubota \cite{Kub} p. 59, for example.
+$\Box$ 
+
+In $L_{\rm cusp}^2(F,dz)\oplus L_{\rm res}^2(F,dz)$ 
+we can select an orthonormal
+basis $\{f_j\}_{j \in {\Bbb{N}}}$ of common eigenfunctions of $D_1,\ D_2$.
+We denote the corresponding eigenvalues by $\lambda_j^{(i)}$:
+\begin{equation}
+D_if_j = \lambda_j^{(i)}f_j,\ \ \ \ j \in {\Bbb{N}},\ i=1,2\, .
+\label{eq:2.47}
+\end{equation}
+Using the separation of variables technique from differential equations,
+it is easy enough to obtain some information about the Fourier
+coefficients of the $f_j \in L_{\rm cusp}^2(F,dz)$. 
+Following Zagier
+\cite{Z2} p. 307, write
+\begin{equation}
+D_if_j = (1/4 + r_{ij}^2)f_j,\ f_j \in L^2_{{\rm cusp}}(F,dz)\, .
+\label{eq:2.48}
+\end{equation}
+Since $D_i$ is positive definite, one has $r_{ij}^2 \geq -1/4$.
+The Fourier expansion may be written
+\begin{equation}
+f_j(z) = \sum_{\nu} A_{\nu}(y_1,y_2,j)e_{\nu}(x)\, .
+\label{eq:2.48b}
+\end{equation}
+Since, in the notation of Lemma \ref{lemma:1.1}, (\ref{eq:1.2}),
+\[
+\begin{array}{cc}
+&D_j e_{\nu}(x) = \tau_j(\nu)^2 = {
+\left\{
+\begin{array}{cc}
+ y_1^2\pi^2 \nu^2\ ,\ \ \ j=1,\\
+y_2^2\pi^2 \overline{\nu}^2,\ \ \ j=2\, ,
+\end{array}
+\right.
+}\\
+{\rm and}
+&D_i A_{\nu}(y_1,y_2,j) = -y_i^2{\partial^2 \over{\partial y_i^2}}
+A_{\nu}(y_1,y_2,j)\, ,
+\end{array}
+\]
+it follows that $A_{\nu}(y)$ satisfies the Bessel equations, 
+for i = 1,2,
+$$
+-y_i^2{\partial^2 \over{\partial y_i^2}}A_{\nu}(y_1,y_2,j)
++\pi^2 y_i^2 \tau_i(\nu )^2 A_{\nu}(y_1,y_2,j)
+-(1/4 + r_{ij}^2)A_{\nu}(y_1,y_2,j) = 0\, .
+$$
+The bounded solutions to this are of the form
+\begin{equation}
+A_{\nu}(y_1,y_2,j) = 
+\rho_{j}(\nu)\sqrt{y_1y_2}K_{ir_{1j}}(\pi y_1|\nu|)
+K_{ir_{2j}}(\pi y_2|\overline{\nu}|)\, ,
+\label{eq:2.49}
+\end{equation}
+where $\nu := m+n/\sqrt{D},\ \overline{\nu} := m-n/\sqrt{D}.$
+This gives the {\bf Fourier coefficients} $\rho_j (\nu)$ of the
+Hilbert modular cusp forms $f_j$. This expansion 
+(\ref{eq:2.48b}) can
+also be derived as a consequence of Shalika's multipicity one
+theorem for GL(n) (see, e.g., Bump \cite{B}). A priori, the
+$r_{ij}$ are either real or pure imaginary of absolute value
+$|r_{ij}| \leq 1/2$. Whether or not the latter possibility
+occurs depends on whether or not complementary series
+contribute to the (residual) discrete spectrum.
+
+Finally, we can write down the spectral decomposition.
+
+The Selberg/Harish--Chandra transform satisfies
+\begin{equation}
+K_{\Gamma}f_j = h(\lambda_j^{(1)},\lambda_j^{(2)})f_j 
+\label{eq:2.50}
+\end{equation}
+and
+\begin{equation}
+K_{\Gamma}^{\tau}f_j = h^{\tau}(\lambda_j^{(1)},\lambda_j^{(2)})f_j
+= h(\lambda_j^{(2)},\lambda_j^{(1})f_j\, .
+\label{eq:2.51}
+\end{equation}
+Denote the operator norm of $K_{\Gamma}$ to be given by
+$$
+\parallel K_{\Gamma}\parallel := 
+\big\{ \int_{F\times F} |k_{\Gamma}(z,z')|^2
+\ dzdz'\big\}^{1/2}\, ,
+$$
+so that
+$$
+\parallel K_{\Gamma}^{\tau}\parallel =\parallel K_{\Gamma}\parallel .
+$$
+
+\begin{theorem}
+\label{theorem:2.52}
+(a) (Zograf) Considered as operators in the usual way, the
+limits
+$$
+\lim_{J \to \infty}
+\sum_{j=1}^{J} h^{\tau}(\lambda_j^{(1)},\lambda_j^{(2)})
+f_j(z)\overline{f_j(z')}\, ,
+$$
+and
+\[
+\begin{array}{cc}
+\lim_{T,T' \to \infty}
+{1\over{16\pi\sqrt{D}\log\epsilon}}& \sum_{j=1}^h \sum_{-T' < k < T'}
+\int_{-T}^{T}
+h(r+{{\pi k}\over{2\log\epsilon}},r-{{\pi k}\over{2\log\epsilon}})\times\\
+&\times E_j(z,{1\over 2}+ir,k)E_j(z',{1\over 2}-ir,-k)\, dr\, ,
+\end{array}
+\]
+exist in the operator norm and these limits satisfy
+\[
+\begin{array}{cc}
+k_{\Gamma}(z,z') = &\sum_{j=1}^{\infty} 
+h^{\tau}(\lambda_j^{(1)},\lambda_j^{(2)})
+f_j(z)\overline{f_j(z')}\\
+&+{1\over{16\pi\sqrt{D}\log\epsilon}} 
+\sum_{j=1}^h \sum_{-\infty < k < \infty}
+\int_{-\infty}^{\infty}
+h(r+{{\pi k}\over{2\log\epsilon}},
+r-{{\pi k}\over{2\log\epsilon}})\times\\
+&\times E_j(z,e{1\over 2}+ir,k)E_j(z',{1\over 2}-ir,-k)\, dr\, .
+\end{array}
+\]
+(b) In the twisted case, we have
+\[
+\begin{array}{cc}
+k_{\Gamma}^{\tau}(z,z') =
+&\sum_{j=1}^{\infty} h^{\tau}(\lambda_j^{(2)},\lambda_j^{(1)})
+f_j(z)\overline{f_j(z')}\\
+&+{1\over{16\pi\sqrt{D}\log\epsilon}} 
+\sum_{j=1}^h \sum_{-\infty < k < \infty}
+\int_{-\infty}^{\infty}
+h(r-{{\pi k}\over{2\log\epsilon}},
+r+{{\pi k}\over{2\log\epsilon}})\times\\
+&\times E_j(z,{1\over 2}+ir,k)E_j(z',{1\over 2}-ir,k)\, dr\, .
+\end{array}
+\]
+\end{theorem}
+
+{\bf proof}: This follows from the results above; for more details,
+see Kubota \cite{Kub} or Efrat \cite{Ef}. The fact that the 
+``twisting'' $T_{\tau}$ exchanges
+$E(z',{1\over 2}-ir,-k)$ with $E(z',{1\over 2}-ir,k)$
+is a trivial consequence
+of the definition of the Eisenstein series. $\Box$
+
+
+

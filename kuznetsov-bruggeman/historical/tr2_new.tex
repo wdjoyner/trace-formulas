@@ -1,0 +1,319 @@
+\section{The case of $SL(2,{\cal O}_K)\setminus H^2$}
+
+Let me review some well--known material.
+
+Some notation:
+\[
+\begin{array}{cc}
+ \ \ \ \ &K := {\rm totally\ real\ number\ field\ of\ degree\ 2}\, ,\\
+&{\cal O}_K := {\rm ring\ of\ integers\ of\ } K\, ,\\
+&{\cal O}_K^{\times} := {\rm group\ of\ units } 
+(\cong {{\Bbb{Z}}}\times {\rm finite\ group})\, ,\\
+&\epsilon = {\rm fundamental\ unit\ of\ }
+{\cal O}_K, \epsilon > 1\, , \\
+&\overline{a} = \tau(a) := {\rm conjugate\ of } \ a \in K \\
+&N(a) := a\overline{a} {\rm (= the\ norm\ of } a)\, ,\\
+&\Gamma := PSL(2,{\cal O}_K)\, ,\\
+&\Gamma_{\gamma} := {\rm Cent}(\gamma, \Gamma)
+{\rm (the\ centralizer)}\, ,\\
+&\Gamma_z := \{\gamma \in \Gamma \ | \ \gamma z = z\} 
+{\rm (the\ stabilizer)}\, .
+\end{array}
+\]
+Recall that $\gamma \in \Gamma$ acts on $z = (z_1,z_2) \in H^2$ by
+\begin{equation}
+\gamma z =\Big({{az_1 + b}\over{cz_1 + d}},
+\dots,
+{{\tau(a)z_d + \tau(b)}\over{\tau(c)z_d + \tau(d)}}\Big)\, ,
+\label{eq:2a.1}
+\end{equation}
+via the embedding $\Gamma \hookrightarrow PSL(2,{\Bbb{R}})^2$ given by
+$$
+\gamma = 
+\left(
+\begin{array}{cc}
+a&b\\
+c&d
+\end{array}
+\right)
+\longmapsto \Big( \left( \begin{array}{cc} a&b\\ c&d
+\end{array}\right), 
+\left( \begin{array}{cc}
+ \tau(a)&\tau(b)\\ \tau(c)&\tau(d)
+\end{array}\right) \Big)\, .
+\label{eq:2a.2}
+$$
+The norm of $a \in K$ will be extended to a ``norm'' of
+${\Bbb{C}}^d$ as follows: $Nz :=  z_1z_2,$ for $z = (z_1,z_2)$\, . 
+
+Recall that a matrix $A \in SL(2,{\Bbb{R}}),\ A \not= \pm 1,$ is 
+{\bf hyperbolic, elliptic,} or {\bf parabolic} if 
+$| {\rm tr}\, A| > 2, | {\rm tr}\, A| < 2, 
+\ {\rm or} | {\rm tr}\ A| = 2$,
+respectively. This notion makes sense on the quotient 
+$PSL(2,{\Bbb{R}})$. A matrix
+$\gamma \in \Gamma$ will be called 
+{\bf (totally) hyperbolic, elliptic,} or
+{\bf parabolic} if both $\gamma$ and $\tau\gamma$ is. Otherwise, 
+$\gamma$ is called {\bf mixed}.
+
+Let $\hat{{\Bbb{R}}} := {\Bbb{R}}\cup\{\infty\}.$ The following is well--known
+(see \cite{Sh}).
+
+\begin{lemma}
+\label{lemma:2a.3} 
+\begin{itemize}
+\item  An elliptic $\gamma$ has exactly one fixed point in $H^d$, none
+in $\hat{{\Bbb{R}}}^d$.
+\item  A parabolic $\gamma$ has exactly one fixed point in 
+$\hat{{\Bbb{R}}}^d$,
+none in $H^d$.
+\item  A hyperbolic $\gamma$ has exactly $2^n$ fixed points in
+$\hat{{\Bbb{R}}}^d$, none in $H^d$.
+\end{itemize}
+\end{lemma}
+
+\begin{lemma}
+\label{lemma:2a.4}
+(Selberg, see \cite{Sh}, footnote p.45) For
+$\gamma \in \Gamma$ mixed, $\tau_j\gamma$ is never parabolic.
+\end{lemma}
+
+For the purposes of parameterizing conjugacy classes, 
+one may separate the
+hyperbolic elements into two classes: let's say a hyperbolic element
+$\gamma \in \Gamma$ is of {\bf compact type} if it has the property
+that none of its fixed points are cusps. 
+Recall that a {\bf cusp} is a fixed
+point in $\hat{{\Bbb{R}}}^d$ of a parabolic element. 
+If $\gamma \in \Gamma$ is
+hyperbolic and not of compact type, then it is said to be of 
+{\bf non--compact type}. 
+This terminology is suggested by the following fact: 
+
+\begin{lemma}
+\label{lemma:2a.5} 
+(Shimizu \cite{Sh}): If $\gamma \not= \pm 1$ is
+an element of $\Gamma$ which is hyperbolic and \underbar{not} of 
+non--compact type then $G({\Bbb{R}})_{\gamma}/\Gamma_{\gamma}$ 
+is compact where 
+$$
+G := PSL(2)\, ,
+$$
+and $G({\Bbb{R}})_{\gamma} := {\rm Cent}(\gamma, G({\Bbb{R}}))$. 
+If $\gamma$ is hyperbolic and of non--compact type then 
+$G({\Bbb{R}})_{\gamma}/\Gamma_{\gamma}$ is non--compact.
+\end{lemma}
+
+As for the cusps themselves, there is the following basic result:
+
+\begin{lemma}
+\label{lemma:2a.6} (Maass) There are $h$ (parabolic) cusps,
+$$
+\begin{array}{cc}
+&\zeta_1 = (i\infty,\dots,i\infty)\, ,\\
+&\zeta_2 = (\zeta_2^{(1)},\dots,\zeta_2^{(d)})\, ,\\
+&\vdots\\
+&\zeta_{_h} = (\zeta_h^{(1)},\dots,\zeta_h^{(d)})
+\end{array}
+$$
+such that no two are $\Gamma$--equivalent and any other cusp is
+$\Gamma$--equivalent to exactly one of these.
+\end{lemma}
+
+Here $h \geq 1$ denotes the class number of $K$. Each cusp
+$\lambda \in \hat{{\Bbb{R}}}^d$ of $\Gamma$ can 
+be considered as an element of
+$\hat K := K\cup\{\infty\}$, via 
+$\hat K \hookrightarrow {\Bbb{R}}^d$. Of
+the $h$ ideal classes, let us choose integral ideals $A_1,\dots,A_h$
+in such a way that each belongs to a different ideal class and each has 
+a minimum norm among all integral ideals of its class. These $A_i$
+will be fixed once and for all.
+
+For each cusp $\lambda$, Siegel \cite{Si} has given a 
+fundamental domain
+for the stabilizer $\Gamma_{\lambda}$: write 
+$\lambda = a/c,\  a,c \in {\cal O}_K$,
+with $a=1,\ c=0$ if $\lambda = \infty =(\infty,\dots,\infty) \in
+\hat{{\Bbb{R}}}^d$, Let $A=(a,c)$ be one of the ideals $A_i$ above, let
+$\alpha_1,\dots,\alpha_d$ be a basis for the ${\cal O}_K$--module
+$A^{-2}$, and fix a
+$$
+\gamma := 
+\left(
+\begin{array}{cc}
+a&b\\c&d\end{array}\right) 
+\in PSL(2,K)\, ,
+$$
+with $b,d \in A^{-1}$. Then there are local coordinates
+$X_i, Y_j, 1 \leq i \leq d, \ 1 \leq j \leq d-1,$
+depending on $z = x + iy \in {{\Bbb{C}}}^d$, such that
+
+\begin{equation}
+\sum_{j=1}^{d-1} Y_j\log |\tau_k\epsilon_j|
+= {\frac12}\log ((\gamma^{-1}y)_k/N(\gamma^{-1}y)^{1/d})\, ,
+\label{eq:2a.7}
+\end{equation}
+for $1 \leq k \leq d-1$ (where the subscript $k$ denotes the 
+$k^{th}$ coordinate) and such that
+\begin{equation}
+\sum_{i=1}^d X_i\tau_k(\alpha_i) = (\gamma^{-1}x)_k\, ,
+\label{eq:2a.8}
+\end{equation}
+for $1 \leq k \leq d$. A {\bf fundamental domain} for
+$\Gamma_{\gamma}$ in $H^d$ is
+
+\begin{equation}
+\begin{array}{cc}
+F_{\lambda} := \{ z \in H^d \ |\ & X_i 
+\in [-{\frac12},{\frac12})\, ,   
+{\rm  for}\  1 \leq i \leq d,\ {\rm and} \\
+& Y_j \in [-{\frac12},{\frac12})\, , 
+{\rm for}\ 1 \leq j \leq d-1\}\, .
+\end{array}
+\label{eq:2a.9}
+\end{equation}
+Furthermore,
+\begin{equation}
+\Gamma_{\lambda} = \gamma\cdot 
+\Big\{{\left(
+\begin{array}{cc} \epsilon &\zeta \epsilon^{-1}\\
+0 &\epsilon^{-1} 
+\end{array}\right)} \ |\ \epsilon \in {\cal O}_K^{\times}\, ,
+\ \zeta \in A^{-2} \Big\}\cdot\gamma^{-1}\, , 
+\label{eq:2a.10}
+\end{equation}
+where $\gamma = \gamma(\lambda)$ is as choosen above, and (in
+particular) if $\lambda = \infty$ then,
+\begin{equation}
+\Gamma_{\infty} = 
+\Big\{ {
+\left(\begin{array}{cc} \epsilon &\zeta\epsilon^{-1} \\
+0 &\epsilon^{-1}
+\end{array}\right)} \ |\ \epsilon \in {\cal O}_K^{\times},
+\ \zeta \in A^{-2}\Big\}\, , 
+\label{eq:2a.11}
+\end{equation}
+as in \cite{Si} pp. 249-250. In fact, in this case, 
+$A^{-2} = {\cal O}_K$.
+
+From this the fundamental domain of $\Gamma$ can be constructed, as
+follows. For a cusp $\lambda = a/c$ as above, with 
+$\gamma = \gamma(\lambda)$ as above, let
+$$
+\Delta (z,\lambda ) := N(\gamma^{-1}y)^{-1/2}\,,\ \ \ \ \ z \in H^d\, . 
+\label{eq:2a.12}
+$$
+This is the {\bf Siegel distance} from $z$ to $\lambda$. 
+Observe that the distance, with respect to the usual metric
+$$
+dz := \prod_{j=1}^d y_j^{-2}\cdot dx_j dy_j\, ,\ \ \ 
+ds^2 := \sum_{j=1}^d y_j^{-2}(dx_j^2 + dy_j^2)\, ,
+$$
+from $z$ to $\lambda$ is infinite. The Siegel distance has the 
+{\bf invariance property}
+$$
+\Delta (gz,g\lambda ) = \Delta (z,\lambda )\, ,
+$$
+for $g \in \Gamma$, and the value of $\Delta (z,\lambda )$ does
+not depend on the above choice of $\gamma = \gamma (\lambda )$. Let
+\begin{equation}
+\Delta (z) :=  {\rm inf}_{\lambda} \Delta (z,\lambda ).
+\label{eq:2a.13}
+\end{equation}
+
+\begin{lemma}
+\label{lemma:2a.14}
+(Siegel, \cite{Si} p. 257) For each
+$z \in H^d$ there is a cusp $\lambda \in \hat{K}$ such that
+$\Delta (z) = \Delta (z,\lambda )$.
+\end{lemma}
+
+The cusp mentioned in this lemma is usually unique (see \cite{Si}) and
+is the cusp with the smallest Siegel distance to $z$. If $\Delta (z)
+= \Delta (z,\lambda)$ then we say that $z$ is {\bf semi--reduced
+with respect to} $\lambda$. Let
+\begin{equation}
+H_i := \{ z \in H^d\ |\ \Delta (z) = \Delta (z,\zeta_i)\}\, ,
+\label{eq:2a.15}
+\end{equation}
+in the notation of Lemma \ref{lemma:2a.6}, and let 
+$F_i$ be a fundamental domain
+for $\zeta_i$. Define $z$ to be {\bf reduced with respect to} $\Gamma$ 
+if 
+\begin{itemize}
+\item
+$z$ is semi--reduced with respect to some $\zeta_i$, and
+\item
+$z \in \overline{F}_i$. 
+\end{itemize}
+Then
+
+\begin{equation}
+\begin{array}{cc}
+F &:= \{ z \in H^d \ |\ z\ {\rm is\ reduced\ with\ respect\ to\ }
+\Gamma\} \\
+&= \bigcup_{i=1}^h (\overline{F}_i\cap H_i) 
+\subset \bigcup_{i=1}^h \overline{F}_i
+\end{array}
+\label{eq:2a.16}
+\end{equation}
+is a {\bf fundamental domain for} $\Gamma$.
+
+If $K = {\Bbb{Q}}(\sqrt{D})$, $D$ squarefree, $D > 1$, and 
+$\lambda = \infty$,
+then equations (\ref{eq:2a.7}, \ref{eq:2a.8}, \ref{eq:2a.11}) give that
+
+\begin{equation}
+\Gamma_{\infty} = 
+\Big\{
+\left(\begin{array}{cc} 
+\epsilon&\epsilon^{-1}\zeta \\
+0 & \epsilon^{-1} 
+\end{array}
+\right) \ |\ \epsilon \in {\cal O}_K^{\times}\, ,\, 
+\zeta \in {\cal O}_K 
+\Big\} 
+\label{eq:2a.17}
+\end{equation}
+has fundamental domain
+\begin{equation}
+F_{\infty} = \Big\{ z \in H^2\ |\ 
+\epsilon_1^{-2} \leq {y_1\over{y_2}} \leq \epsilon_1^2\, ,\ 
+-{\frac12} \leq {{(x_1 + x_2)}\over{2}} 
+\leq {\frac12}\, ,\ 
+-{\frac12} \leq {{(x_1 - x_2)}\over{2\cdot \sqrt{D}}} 
+\leq {\frac12} \Big\}\, ,
+\label{eq:2a.18}
+\end{equation}
+where $ z := (x_1+iy_1,x_2+iy_2),$ and 
+$\epsilon_1$ is a fundamental unit
+$> 1$. Incidently, this notation does not seem to be 
+the same as \cite{Zo}.
+
+If $\zeta_j$ denotes the $j^{th}$ cusp, $\Gamma_j$ the stabilizer for 
+$\zeta_j$, and $\sigma_j \in SL(2,K)$ the element such that
+\begin{equation}
+\sigma_j^{-1}\Gamma_j\sigma_j = \Gamma_{\infty}\, ,
+\label{eq:2a.19}
+\end{equation}
+then consider the truncated fundamental domains
+\begin{equation}
+\begin{array}{cc}
+&F^Y_i := \{z \in F_i \ |\ N({\rm Im}(\sigma_i^{-1}z)) < Y\}\, ,\\
+&F^Y := \{z \in F\ |\ N(\sigma_i^{-1}z)) < Y\, , \forall \,
+1 \leq i \leq h\}\, .
+\end{array}
+\label{eq:2a.20}
+\end{equation}
+Later, for the purpose of estimating some error terms, it will be
+useful to know that these truncated domains satisfy the following
+property:
+$$
+F - F^Y \subset \bigcup_{i=1}^h 
+(\overline{F}_i - \overline{F}^Y_i)\, ,
+\label{eq:2a.21}
+$$
+for $Y > 1$.
+

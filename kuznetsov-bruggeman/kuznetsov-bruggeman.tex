@@ -1,25 +1,30 @@
 \documentclass[12pt,letterpaper]{article}
-\usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,newtxtext,newtxmath}
-\usepackage{hyperref,tikz}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\IfFileExists{newtxmath.sty}{\usepackage{newtxtext,newtxmath}}{\usepackage{mathptmx}}
+\usepackage{microtype,tikz}
+\usepackage[hidelinks]{hyperref}
+\numberwithin{equation}{section}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
 \newcommand{\OO}{\mathcal O_K}
 \newcommand{\HH}{\mathbb H}
-\newcommand{\Tr}{\operatorname{Tr}}
-\newcommand{\Nm}{\operatorname{N}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Nm}{N}
 \newcommand{\eps}{\varepsilon}
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
-\title{On the Kuznetsov--Bruggeman Formula for a Hilbert Modular Surface Having One Cusp\\[6pt]
-\large Corrected revisit: cusp units, Galois twisting, and kernel unfolding (Draft 2)}
-\author{David Joyner}
-\date{December 4, 2026}
+\title{On the Kuznetsov--Bruggeman Formula for a Hilbert Modular Surface Having One Cusp\thanks{Originally published in \emph{Mathematische Zeitschrift} \textbf{203} (1990), 59--104, with an addendum in \textbf{205} (1990), 163. The present revision is based on the 1997 corrected LaTeX transcription and is dated December 4, 2026.}\\[6pt]
+\large Corrected and expanded version (Draft 3)}
+\author{David Joyner\\ \small\texttt{wdjoyner@gmail.com}}
+\date{Original draft: 1990. Corrected and expanded draft: 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
+This AI-aided revision was prepared with assistance from ChatGPT and Carbon. See the Acknowledgments for details.
 We revisit Zagier's kernel-integration approach to the Kuznetsov--Bruggeman
 formula for a real quadratic field of class number one. The translation
 double cosets yield an element-indexed Kloosterman sum and a unit-square
@@ -32,13 +37,13 @@ height cutoffs for nonnegative spectral transforms and their linear span.
 An explicit reduction of the local orbital integral to a single
 $J_0$ integral leads to the classical spherical Kuznetsov Bessel transform
 with its normalization determined. The asymptotic estimates in the
-historical version remain a separate problem. This AI-aided revision
-is a working draft for mathematical review.
+historical version remain a separate problem. The new arguments are
+submitted for further mathematical review.
 \end{abstract}
 \tableofcontents
 
 \section{Introduction}
-The original paper \cite{Joy} develops an unpublished method of Don
+The original paper \cite{Jo90} develops an unpublished method of Don
 Zagier for deriving a relative trace formula from an automorphic kernel.
 The 1997 transcription contains a correction to the final estimates
 credited to Bruggeman and Miatello. The present revisit rederives the
@@ -46,7 +51,7 @@ central identities with consistent conventions. The supplied transcription
 is retained separately; we do not assert that every defect found there
 also occurs in the published article.
 
-\subsection{Summary of results}
+\subsection{Main results and motivation}
 Fourier integration at fixed heights unfolds the translation subgroup,
 not the full cusp stabilizer. The nonzero moduli are therefore elements
 modulo sign, and the diagonal is indexed by unit squares.
@@ -61,18 +66,62 @@ Bessel transform. We retain the original asymptotic applications as
 open proof obligations of this reconstruction.
 
 \subsection{Literature review}
-For the original approach see \cite{Joy}; for the classical formula
-see \cite{Kuz}. The general number-field sum formula and exceptional
-eigenvalue analysis of Bruggeman and Miatello \cite{BM,BMbook}, and
-the real quadratic estimates of Bruggeman, Miatello and Pacharoni
-\cite{BMP}, provide the appropriate comparison for further analytic
-work. We take the standard Hilbert modular spectral decomposition
-as input rather than repeat the multi-cusp reduction theory.
-For subsequent asymptotic work, the number-field Weil-type bounds
-and Kloosterman estimates in \cite{BMP01,BMP} and the weighted
-spectral density results in \cite{BMdens} are especially relevant.
+The following review separates the sources available at the time of
+the original paper from later developments.
+
+\paragraph{Work before 1990.}
+The classical Kuznetsov formula \cite{Ku81} relates Fourier
+coefficients of Maass forms to Kloosterman sums. Zagier's
+kernel-integration method, as presented in \cite{Jo90}, gives a
+geometric route to a spherical version of this relation.
+The original paper adapts that method to a real quadratic Hilbert
+modular surface. Its distinctive feature is the direct manipulation
+of the point-pair kernel, which is also the approach taken here.
+
+\paragraph{Work in 1990 and afterward.}
+The original article \cite{Jo90} and its addendum \cite{Jo90a}
+are the historical starting point. The addendum explicitly records
+a gap in the Kloosterman sum estimate (Lemma 4.26 of the published
+article).
+Bruggeman and Miatello \cite[Theorem 6.1 and discussion preceding it]{BM98}
+give a more general sum formula and an exceptional-spectrum
+estimate. Their discussion also identifies an ambiguity between
+element and ideal indexing in the original paper.
+The estimates in \cite{BMP01} and \cite[pp.~90--119]{BMP03} concern
+Kloosterman sums over totally real fields and real quadratic
+norm-aspect-ratio regions, respectively. They are pertinent to the
+remaining asymptotic applications. The monograph \cite{BM09}
+provides a general representation-theoretic framework, while
+\cite[Section 2.1]{BM10} uses a Kuznetsov-type formula to derive
+weighted cuspidal density results. The present paper does not
+attempt to replace these general treatments. It supplies a direct
+geometric derivation in the spherical real quadratic case.
+We use the standard Hilbert modular spectral decomposition as input.
+
+\subsection{Background and a running example}
+A Hilbert modular surface is obtained by quotienting a product
+of two upper half-planes by the simultaneous action of a group
+of matrices over a real quadratic ring. Each embedding of the
+field into the real numbers determines one action. An automorphic
+kernel is formed by summing an invariant point-pair function
+over this group. Integration against horizontal characters extracts
+the relative Fourier coefficients. The resulting relative trace
+identity compares a spectral expansion with a sum over arithmetic
+orbits. The underlying one-place calculation is explained in
+Section~\ref{sec:classical}.
+
+For example, take the class-number-one field
+\(\mathbb Q(\sqrt2)\), with fundamental unit
+\(\epsilon=1+\sqrt2\). The matrix
+\(\operatorname{diag}(\epsilon,\epsilon^{-1})\) multiplies the
+first height by \(\epsilon^2\) and the second by
+\(\epsilon^{-2}\). Their product stays fixed. This example
+illustrates why the full cusp stabilizer cannot be unfolded
+by a horizontal translation integral at fixed heights.
 
 \subsection{Notation and conventions}
+We fix the field, measure, and character conventions used throughout. These choices matter when comparing normalizations.
+
 Let \(K=\mathbb Q(\sqrt D)\), with \(D>1\) squarefree and
 \(D\equiv2,3\pmod4\), and assume class number one.
 Write \(\bar a\) for conjugation, \(a_1=a,\ a_2=\bar a\),
@@ -97,8 +146,14 @@ We retain the historical frequency convention
 Thus \(L\), not the inverse different, indexes characters in this
 convention. For complex \(z\) the same exponential defines \(e_\nu(z)\).
 For \(a\in K\), expressions such as \(e_\nu(a)\) use both embeddings.
+For \(D=2\), the covolume is \(2\sqrt2\).
+The value of \(e_1(x)=\exp(\pi i(x_1+x_2))\) on
+\(m+n\sqrt2\in\mathcal O_K\) is \(\exp(2\pi i m)=1\).
+The two factors of two in the lattice and character are consistent.
 
-\section{The classical kernel method}
+\section{The classical kernel method}\label{sec:classical}
+We recall the one-place point-pair and Abel transforms before applying them at both real embeddings. These are the analytic background for the orbital integrals.
+
 Put \(u(w,w')=|w-w'|^2/(\Im w\Im w')\). There is no factor of
 two in this invariant. For a smooth compactly supported radial
 profile \(p\), the classical Abel and Fourier transforms are
@@ -110,7 +165,10 @@ profile \(p\), the classical Abel and Fourier transforms are
  h(r)=\int_\R Q(e^v+e^{-v}-2)e^{irv}\,dv.
 \]
 The inverse Fourier transform uses the negative exponent and
-\(1/(2\pi)\). The two-variable transform is obtained by applying
+\(1/(2\pi)\). For example, \(p(u)=\exp(-1/(1-u))\) for \(0\le u<1\),
+extended by zero for \(u\ge1\), is a smooth compactly
+supported profile. Its Abel transform vanishes for \(w\ge1\).
+The two-variable transform is obtained by applying
 these operations separately. In the classical modular case, Fourier
 integration of the kernel separates the translation orbit from
 nonzero moduli \(c=1,2,\ldots\); the latter give the usual
@@ -139,8 +197,12 @@ coefficients
 Here the \(r_{ij}\) are real or purely imaginary, and \(K_{ir}\)
 denotes the modified Bessel function, not the kernel operator.
 
-\section{Translation double cosets}
+\section{Translation double cosets}\label{sec:cosets}
+This section separates translations from units and determines the arithmetic indexing of the relative kernel.
+
 \subsection{The cusp stabilizer}
+The stabilizer acts in two ways, only one of which preserves the individual heights.
+
 Put
 \[
  n(b)=\begin{pmatrix}1&b\\0&1\end{pmatrix},\qquad
@@ -209,6 +271,8 @@ fixed need not preserve the arithmetic sum itself. The Bessel
 arguments also change.
 
 \subsection{The normalized geometric coefficient}
+We project the kernel onto two nonzero Fourier characters to isolate the unit-square diagonal and the nonzero translation double cosets.
+
 For nonzero \(\nu,\eta\in L\), define
 \[
  F_{\nu,\eta}(y,y')=\frac1{V^2}
@@ -258,11 +322,15 @@ at fixed heights and on compact sets of heights.
 \end{proof}
 The diagonal is thus \(\eta\in\OO^{\times2}\nu\), not merely
 \(\eta=\nu\), unless representatives of unit-square orbits
-are fixed. Equivalently the nonzero moduli may be written as
+are fixed. For example, the frequencies \(1\) and
+\((1+\sqrt2)^2\) in the running field are different elements of
+the same unit-square orbit. Equivalently the nonzero moduli may be written as
 one generator of each ideal together with all unit multiples
 modulo sign, but not simply as ideals.
 
-\section{The continuous spectrum}
+\section{The continuous spectrum}\label{sec:continuous}
+We fix the Eisenstein normalization and the two archimedean spectral parameters. Keeping these parameters separate is crucial for the twisted formula.
+
 Let \(f_j\) be an orthonormal basis of simultaneous cusp eigenfunctions.
 Normalize the one-cusp Eisenstein series by
 \[
@@ -279,8 +347,12 @@ At \(s=1/2+ir\), the two spectral parameters are
  R_+=r+\kappa_k,\qquad R_-=r-\kappa_k.
 \]
 They are not equal up to sign for generic \(r,k\).
+For example, taking \(k=1\) and \(r=\kappa_1\) gives
+\(R_+=2\kappa_1\) and \(R_-=0\).
 
 \subsection{Explicit Eisenstein coefficients}
+A trace-dual Ramanujan sum gives the nonconstant Fourier coefficients and determines their scalar factors.
+
 For \(\Re s>1\), put \(\alpha=s+i\kappa_k,\ \beta=s-i\kappa_k\).
 Define a character on nonzero ideals by
 \[
@@ -336,6 +408,8 @@ prefactor rather than inheriting the historical factor-of-two
 discrepancy.
 
 \subsection{Spectral expansion}
+The cusp and Eisenstein coefficients combine to give the relative Fourier expansion, with the continuous measure in the same convention.
+
 Use the standard one-cusp spectral decomposition with incoming
 constant term normalized to \(1\). In this convention the
 continuous measure over the entire real line is
@@ -364,7 +438,9 @@ need not be Hilbert--Schmidt on the noncompact quotient. The
 historical kernel-square integral is a Hilbert--Schmidt norm,
 not a general operator norm or convergence argument.
 
-\section{The Galois-twisted kernel}
+\section{The Galois-twisted kernel}\label{sec:twist}
+The nontrivial field automorphism exchanges the two coordinates. We express its effect on the relative kernel without assuming the involution acts diagonally.
+
 Let \(T(z_1,z_2)=(z_2,z_1)\), and \(Uf=f\circ T\).
 Then \(U^2=1\), \(U\) is unitary, and
 \[
@@ -398,11 +474,18 @@ Conjugation preserves the lattice and its torus measure, and
 \end{proof}
 Hence the twisted Kloosterman sum is \(S(\nu,\bar\eta;c)\),
 and its diagonal condition is \(\bar\eta=v^2\nu\).
+For example, if \(\eta=1\) and \(y'_1=y'_2\), then
+the twisted coefficient equals the untwisted coefficient at
+these same heights and frequencies.
 No independent geometric transform is needed for this
 definition of the twisted kernel.
 
 \section{Height integration, convergence, and the local Zagier transform}\label{sec:height}
+We now integrate the fixed-height identity. The main analytic tasks are control of the infinitely many unit associates and identification of the local orbital transform.
+
 \subsection{Bessel weights}
+Matching heights makes each spectral Bessel product a square. Its integral provides the spectral weight.
+
 For totally positive \(\nu,\eta\), put
 \[
  y_i=2m_i/\nu_i,\qquad y'_i=2m_i/\eta_i,\qquad m_i>0.
@@ -415,7 +498,7 @@ For real \(r\), or imaginary \(r\) with \(|\Im r|<1/2\),
  W(r)=\int_0^\infty K_{ir}(2\pi m)^2\,dm
      =\frac{\pi}{8\cosh(\pi r)}.
 \]
-More generally the Mellin product identity (see \cite{DLMF}) gives
+More generally the Mellin product identity (see \cite{NIST26}) gives
 \[
  \int_0^\infty K_a(x)K_b(x)\,dx
  =\frac14\prod_{\sigma,\tau\in\{1,-1\}}
@@ -432,6 +515,8 @@ same order. The continuous weight in both cases is
 \(W(R_+)W(R_-)\), not a square of one of them.
 
 \subsection{Orbital weight and diagonal}
+The same height restriction determines the arithmetic weight. A positive dilation exposes the local Zagier integral.
+
 For \(c\ne0\), set \(X_i=2\pi\sqrt{\nu_i\eta_i}/|c_i|\).
 Substitute
 \[
@@ -470,6 +555,8 @@ The latter is even in each coordinate. Fourier inversion gives
 For nonzero \(\nu\) there is at most one unit class in this sum.
 
 \subsection{Geometry and absolute convergence of the local integral}
+We first study a single real place. A change of variables exposes the support and yields an estimate uniform in the height cutoff.
+
 \label{sec:local}
 Let \(p\in C_c^\infty([0,\infty))\) denote a one-variable
 profile. For a height interval \(I\subset(0,\infty)\) define
@@ -567,6 +654,8 @@ one-place bounds. In particular the untruncated orbital
 integral exists absolutely for every fixed pair of arguments.
 
 \subsection{Summation over all associates and removal of cutoffs}
+The uniform local estimate controls both tails of the unit orbit. We then sum over principal ideals using a Weil-type bound.
+
 \begin{lemma}[Unit-orbit bound]\label{lem:unit-sum}
 For \(A,B>0\), and \(\eps>1\),
 \[
@@ -634,6 +723,8 @@ is the integral of the Fourier transform of a smooth compactly
 supported function on \(\R^2\).
 
 \subsection{The integrated relative identity}
+Positivity controls the spectral side after the geometric series has been shown to converge. The resulting theorem has a specified test class.
+
 \label{sec:untruncated}
 \begin{theorem}\label{thm:untruncated}
 Let \(p\) be a smooth compactly supported bi-radial profile
@@ -708,6 +799,8 @@ question.
 \end{remark}
 
 \subsection{Exact reduction to a single Bessel integral}
+The change of variables in the local integral also gives an exact reduction to a one-dimensional integral.
+
 \label{sec:jzero}
 The local geometric calculation admits a further simplification.
 Define
@@ -772,11 +865,13 @@ normalization check
 \(Z_p(0)=\frac{\pi^2}{2}\int_0^\infty p(u)\,du\).
 
 \subsection{Identification with the spherical Kuznetsov transform}
+We compare the geometric formula with the spectral Bessel transform by Abel inversion and a regularized Fourier argument.
+
 \label{sec:classical-bessel}
 We now derive the spectral description of the same local
 transform, including its constant. In one variable use the
 Abel transform \(Q(w)\) and Selberg transform \(h_p\) from
-Section 2. Define
+Section~\ref{sec:classical}. Define
 \[
  g(v)=Q(2\cosh v-2)=\frac1{2\pi}\int_\R h_p(r)e^{-irv}\,dr.
 \]
@@ -837,7 +932,7 @@ or by dominated convergence in the \(r\)-integral.
 \begin{theorem}[Local Bessel identity]\label{thm:local-Bessel}
 In the above normalization, for \(X>0\),
 \begin{align}
- \mathscr H h_p(X)
+ \mathcal H h_p(X)
  &:=\frac{2i}{\pi}\int_\R
  J_{2ir}(X)\frac{r h_p(r)}{\cosh(\pi r)}\,dr
  \notag\\
@@ -862,7 +957,7 @@ Use the standard Laplace integral (for \(\Re z>0,\Re\nu>0\))
 \]
 It follows by integrating the Laplace transform of \(J_\nu\)
 from \(z\) to positive infinity (see the Bessel integral
-formulas in \cite{DLMF}). The branches are chosen positive
+formulas in \cite{NIST26}). The branches are chosen positive
 on the positive real axis. The interchange for fixed
 \(\lambda,\omega>0\) follows from the Poisson integral for
 \(J_{\lambda+2ir}\) and Stirling's formula: for \(X>0\),
@@ -923,10 +1018,12 @@ from Lemma~\ref{lem:local-exact}.
 \end{proof}
 
 \subsection{Product transform and normalization}
+The one-place identity determines the joint transform and its constants.
+
 Define the local normalized geometric factor
 \[
  \mathcal B_p(X)=\frac{X}{4\pi}Z_p(X)
- =\frac{\pi}{8}\mathscr H h_p(X).
+ =\frac{\pi}{8}\mathcal H h_p(X).
 \]
 For a product kernel \(p=p_1\otimes p_2\), the nonzero
 geometric part of \eqref{eq:untruncated} is precisely
@@ -959,18 +1056,22 @@ For example, multiplying \eqref{eq:untruncated} by
 \(64/\pi^2\) removes this common factor. With \(h\) as the
 spectral test, the arithmetic term then has weight
 \(V^{-2}S(\nu,\eta;c)/|\Nm(c)|\) times the two-place
-operator \(\mathscr H\otimes\mathscr H\).
+operator \(\mathcal H\otimes\mathcal H\).
 This establishes the classical spherical product Bessel
 transform directly in the manuscript's conventions.
 The detailed concordance with the Fourier-coefficient,
 Haar-measure, and test-function conventions of the more
-general Bruggeman--Miatello sum formula \cite{BM,BMbook}
+general Bruggeman--Miatello sum formula \cite{BM98,BM09}
 is reserved for subsequent work; in particular we do not
 claim its larger nonspherical or opposite-sign test classes
 from this proof.
 
-\section{Poincar\'e series and Parseval}
+\section{Poincar\'e series and Parseval}\label{sec:poincare}
+We turn from relative kernels to compact-height Poincar\'e series. This gives a second identity suited to Fourier-coefficient estimates.
+
 \subsection{Translation-invariant seeds}
+The seed must be invariant under the subgroup over which it is summed. Compact height support avoids premature analytic continuation.
+
 For totally positive \(\nu\), the seed
 \(y_1^{s_1}y_2^{s_2}e_\nu(z)\) is invariant under \(\Gamma_0\),
 not \(\Gamma_\infty\).
@@ -1016,6 +1117,8 @@ provided the integrals converge. This displays the unit weights
 and both separate Gamma factors.
 
 \subsection{Nonzero moduli}
+The nonzero translation double cosets give the remaining geometric terms.
+
 Write \(w_i=-1/(c_i^2(x_i+iy_i))\), and set
 \[
  J_{\nu,\eta;c,q}(y)=\int_{\R^2}
@@ -1042,6 +1145,8 @@ This is a normalized geometric inner-product formula for
 compact height seeds.
 
 \subsection{Spectral inner products}
+Unfolding against an eigenfunction gives its Fourier coefficient multiplied by a Mellin-type integral.
+
 Put
 \[
  M_{\nu,q}(r_1,r_2)=
@@ -1057,7 +1162,7 @@ the two \(r_i\) by \(R_+,R_-\).
 Parseval equates the geometric inner product to the sum of
 these spectral coefficients times the complex conjugates of
 the corresponding coefficients for \(\eta,q'\), using the
-same continuous measure as in Section 4.
+same continuous measure as in Section~\ref{sec:continuous}.
 For power seeds the coordinate Mellin factor is
 \[
  M_i(s,r;\nu_i)=
@@ -1071,7 +1176,9 @@ Thus the two-seed weight factors coordinate by coordinate,
 rather than by assigning \(s=(s_1,s_2)\) to the first spectral
 coordinate and \(s'=(s'_1,s'_2)\) to the second.
 
-\section{Applications and outstanding analytic work}
+\section{Applications and outstanding analytic work}\label{sec:applications}
+We distinguish the established identities from the historical asymptotic applications. The latter require uniform estimates beyond the fixed-test convergence proved here.
+
 The historical transcription asserts a mean-square estimate for
 Maass Fourier coefficients and a Kloosterman cancellation estimate
 for comparable \(T_1,T_2\), with exponent \(1/6+\delta\) in
@@ -1100,13 +1207,38 @@ and continuous terms tracked throughout.
 \item The passage from compact seeds to power seeds and from the
 compact-profile positive test class to sharply localized arithmetic
 or growing spectral tests needs estimates uniform in the test
-parameters. Compare \cite{BM,BMP01,BMP,BMdens}.
+parameters. Compare \cite{BM98,BMP01,BMP03,BM10}.
 \end{enumerate}
 Neither the mean-square asymptotic nor the cancellation exponent
 should be promoted to a proved result of this revision.
 
+\section{Summary of results}\label{sec:summary}
+The main results are the translation-double-coset identity
+(Theorem~\ref{thm:geom}), the Galois conjugation formula
+(Proposition~\ref{prop:twist}), the integrated relative
+identity (Theorem~\ref{thm:untruncated}) for the stated positive
+test class, and the normalized local Bessel identification
+(Theorem~\ref{thm:local-Bessel}). The compact-height
+Poincar\'e identity supplies a complementary method.
+
+For the running example \(K=\mathbb Q(\sqrt2)\) and
+\(\nu=\eta=1\), the diagonal is indexed by the single
+unit class fixing the frequency. The unit associates of
+nonzero moduli remain in the arithmetic sum. This is the
+distinction between a relative Fourier identity and an
+ideal-indexed expression without an associate sum.
+
+\paragraph{Remark 2026.1.}
+The full admissible-test-function comparison and the historical
+asymptotic estimates remain open proof obligations of this
+reconstruction. The proposed weighted Weyl law, norm-aspect-ratio
+estimates, and Galois-projected identities are described in the
+separate revision log. The new arguments in this paper have
+not yet been independently refereed.
+
 \section*{Glossary}
 \addcontentsline{toc}{section}{Glossary}
+The following terms summarize the conventions and concepts used in the proofs.
 \begin{description}
 \item[Abel transform.] An integral transform of a radial
 kernel converting the hyperbolic convolution calculation
@@ -1138,113 +1270,45 @@ in spectral parameters rather than eigenvalues.
 \item[Unit-square orbit.] Frequencies obtained from one
 frequency by multiplying by squares of units. Automorphy
 identifies their Fourier coefficients in our convention.
+\item[Orbital integral.] An integral of the kernel over variables associated with an arithmetic double coset. The local Zagier integral is a particular example.
+\item[Convolution square.] A product \(q*q^*\) of a kernel and its adjoint under convolution. Its spectral multiplier is nonnegative, allowing the monotone convergence argument.
+\item[Ramanujan sum.] A finite additive-character sum over the units of a residue ring. Here it converts the Eisenstein coefficient into a divisor sum.
+\item[Weil-type bound.] A square-root cancellation estimate for a finite Kloosterman sum, with a common-divisor factor and a small power loss in the modulus norm.
+\item[Weighted Weyl law.] An asymptotic count of spectral parameters with weights built from Fourier coefficients. Such a law is a goal of the applications, not a new result here.
 \end{description}
 
-\section*{Revision record}
-\addcontentsline{toc}{section}{Revision record}
-\subsection*{Draft 2 (December 4, 2026)}
-\begin{itemize}
-\item Proved the local support and uniform Fourier decay estimates,
-the associate summability lemma, and geometric dominated convergence.
-\item Proved the unrestricted integrated relative identity for
-nonnegative Selberg transforms and their finite linear span, using
-monotone convergence and Cauchy--Schwarz on the spectral side.
-\item Reduced the local orbital integral to an explicit \(J_0\)
-integral, derived the two-region Zagier formula, and identified
-the spectral \(J_{2ir}\) transform by regularized Fourier inversion.
-The product normalization is explicit.
-\item Corrected the date of the real quadratic Kloosterman reference
-and added the 2001 estimate and the later spectral density reference.
-\end{itemize}
-These are mathematical arguments supplied for further referee review;
-the historical asymptotic estimates are not proved in this draft.
-
-\subsection*{Future work and open proof obligations}
-\begin{enumerate}
-\item Match the conventions in \cite{BM,BMbook} line by line,
-including Haar measures, cusp coefficients, signs of both
-archimedean frequencies, and admissible test functions.
-Extend the current positive compact-profile test class if needed
-to handle Gaussian and sharp spectral tests. Check
-\eqref{eq:Jzero} and \eqref{eq:local-Bessel} by independent
-quadrature, e.g., for smooth bump profiles and a range of \(X\).
-\item Establish or import a weighted cuspidal Weyl law:
-for tempered parameters in \(0\le r_i\le T_i\), count
-\(|\rho_j(\nu)|^2/\prod_i\cosh(\pi r_i)\).
-For growing boxes the expected order is \(T_1^2T_2^2\).
-Gaussian tests and the spherical Plancherel density
-\(r\tanh(\pi r)\) suggest a smoothed diagonal main term;
-the continuous and Kloosterman contributions and a
-two-variable Tauberian step require uniform control.
-Compare \cite{BMdens} before claiming novelty.
-\item For the arithmetic estimates, organize moduli by
-\(n=|c_1c_2|\) and \(t=\log|c_1/c_2|\). Unit multiplication
-shifts \(t\) by \(2m\log\eps\). Use dyadic norm-aspect-ratio
-regions and the work in \cite{BMP01,BMP}.
-In comparable-norm rectangles with \(C=T_1T_2\), balance
-by a totally positive square unit before counting boundary
-strips. A relative smoothing width \(\delta\) gives the
-target lattice bound \(O_K(\delta C+C^{1/2}+1)\) and, by
-Weil, a weighted error
-\(O_{K,\nu,\eta,\theta}(\delta C^{1/2+\theta}+C^\theta)\).
-A proof of the corresponding spectral estimate for
-\(\delta=C^{-1/3}\) is needed before claiming the historical
-\(1/6+\theta\) exponent. Control all four tempered spectral
-rectangles (low--low, low--high, high--low, high--high) and
-all exceptional types separately. The mixed-exceptional
-restriction cannot simply be dropped.
-\item For symmetric \(h(r_1,r_2)=h(r_2,r_1)\), the projections
-\(P_\pm=(1\pm U)/2\) commute with \(A\). Their relative
-kernel identities are the half-sum and half-difference
-of the untwisted and twisted identities. For rational
-frequency and equal heights the Fourier functional is
-Galois invariant and vanishes on anti-invariant vectors.
-Study this and possible Hecke insertions in a later draft.
-Galois-invariant vectors alone do not characterize
-quadratic base change.
-\end{enumerate}
-
-\subsection*{Draft 1}
-Draft 1 replaces the defective unfolding and twisted spectral
-identities rather than patching their final constants.
-It retains the historical frequency scaling, derives the continuous
-coefficient, separates the fixed-height identity from its formal
-untruncated consequence, and marks the analytic applications as
-requiring further proof. The historical classical appendix and
-multi-cusp discussion remain in the archive and are not certified
-by this revision. The original bibliography input was not supplied.
-
-\paragraph{Acknowledgments.}
+\section*{Acknowledgments}
+\addcontentsline{toc}{section}{Acknowledgments}
 The historical acknowledgments to Don Zagier, Roelof Bruggeman,
 Ram Murty, Roberto Miatello, and the original referee remain in
-force. Carbon's referee report and ChatGPT's independent
-assessment assisted this working revision.
+force. Carbon supplied a referee report on the historical transcription. ChatGPT assessed that report, rederived identities, developed the new convergence and Bessel-transform arguments, and revised the exposition and typesetting. AI review is not an independent certification of the results. Further details on AI usage and open verification tasks are given in the separate revision log.
 
 \begin{thebibliography}{99}
-\bibitem{Joy} D. Joyner, On the Kuznetsov--Bruggeman formula
+\bibitem[Jo90]{Jo90} D. Joyner, On the Kuznetsov--Bruggeman formula
 for a Hilbert modular surface having one cusp,
 \emph{Math. Z.} \textbf{203} (1990), 59--104.
-\bibitem{Kuz} N. V. Kuznetsov, Petersson's conjecture for cusp
+\bibitem[Jo90a]{Jo90a} D. Joyner, Addendum: On the Kuznetsov--Bruggeman formula for a Hilbert modular surface having one cusp, \emph{Math. Z.} \textbf{205} (1990), 163.
+\bibitem[Ku81]{Ku81} N. V. Kuznetsov, Petersson's conjecture for cusp
 forms of weight zero and Linnik's conjecture. Sums of Kloosterman
 sums, \emph{Math. USSR Sbornik} \textbf{39} (1981), 299--342.
-\bibitem{BM} R. W. Bruggeman and R. J. Miatello, Sum formula
+\bibitem[BM98]{BM98} R. W. Bruggeman and R. J. Miatello, Sum formula
 for \(\mathrm{SL}_2\) over a number field and Selberg type
 estimate for exceptional eigenvalues,
-\emph{Geom. Funct. Anal.} \textbf{8} (1998).
-\bibitem{BMbook} R. W. Bruggeman and R. J. Miatello,
+\emph{Geom. Funct. Anal.} \textbf{8} (1998), 627--655.
+\bibitem[BM09]{BM09} R. W. Bruggeman and R. J. Miatello,
 \emph{Sum Formula for \(\mathrm{SL}_2\) over a Totally Real Number Field},
 Memoirs of the American Mathematical Society (2009).
-\bibitem{BMP} R. W. Bruggeman, R. J. Miatello and I. Pacharoni,
+\bibitem[BMP03]{BMP03} R. W. Bruggeman, R. J. Miatello and I. Pacharoni,
 Sums of Kloosterman sums for real quadratic number fields,
-\emph{J. Number Theory} \textbf{99} (2003).
-\bibitem{BMP01} R. W. Bruggeman, R. J. Miatello and I. Pacharoni,
+\emph{J. Number Theory} \textbf{99} (2003), 90--119.
+\bibitem[BMP01]{BMP01} R. W. Bruggeman, R. J. Miatello and I. Pacharoni,
 Estimates for Kloosterman sums for totally real number fields,
 \emph{J. Reine Angew. Math.} \textbf{535} (2001), 103--164.
-\bibitem{BMdens} R. W. Bruggeman and R. J. Miatello,
+\bibitem[BM10]{BM10} R. W. Bruggeman and R. J. Miatello,
 Density results for automorphic forms on Hilbert modular groups II,
-\emph{Trans. Amer. Math. Soc.} (2010),
+\emph{Trans. Amer. Math. Soc.} \textbf{362} (2010), 3841--3881,
 \url{https://arxiv.org/abs/0905.3247}.
-\bibitem{DLMF} NIST Digital Library of Mathematical Functions,
+\bibitem[NIST26]{NIST26} NIST Digital Library of Mathematical Functions,
 Chapter 10, especially Sections 10.9, 10.22, 10.32, and 10.43,
 \url{https://dlmf.nist.gov/10.32}.
 \end{thebibliography}

@@ -1,0 +1,41 @@
+name: Build Kuznetsov-Bruggeman PDFs
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'kuznetsov-bruggeman/*.tex'
+      - '.github/workflows/build-kuznetsov-bruggeman.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile manuscript and separate revision log with pdfLaTeX
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: |
+            kuznetsov-bruggeman.tex
+            revision_log.tex
+          working_directory: kuznetsov-bruggeman
+          args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode
+      - name: Upload compilation logs and PDFs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kuznetsov-bruggeman-build
+          path: |
+            kuznetsov-bruggeman/*.log
+            kuznetsov-bruggeman/*.pdf
+      - name: Commit generated PDFs
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add kuznetsov-bruggeman/kuznetsov-bruggeman.pdf kuznetsov-bruggeman/revision_log.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m 'Build Kuznetsov-Bruggeman PDFs'
+            git push
+          fi

@@ -1,9 +1,9 @@
-# Kuznetsov–Bruggeman formula: corrected revisit
+# Kuznetsov–Bruggeman formula: corrected and expanded version
 
-- `kuznetsov-bruggeman.tex`: Draft 2 (2026-12-04).
-- `referee-assessment.md`: independent assessment of the historical manuscript and Carbon's report (Draft 1 context).
-- `historical/`: six historical LaTeX files and Carbon's report; the original bibliography input trr_new.tex was not supplied.
+- [Manuscript (Draft 3)](kuznetsov-bruggeman.tex)
+- [Detailed revision log](revision_log.tex)
+- [Revision workflow and status](revision_log.md)
+- [Independent referee assessment](referee-assessment.md)
+- [Historical transcription and Carbon report](historical/)
 
-Draft 2 proves local orbital convergence and cutoff-uniform decay, summability over all unit associates using the number-field Weil bound, and removal of height cutoffs for nonnegative Selberg tests and their finite linear span. It derives the exact one-dimensional J0 reduction and the spherical product Bessel transform with explicit constants. The full general admissible test class, a convention-by-convention comparison with Bruggeman–Miatello, and the historical asymptotic estimates remain future work. See the revision record in the manuscript.
-
-Compile the standalone source twice with pdflatex (requires newtx and TikZ). Compilation of Draft 2 has not yet been verified in this session. The historical sources remain unchanged.
+Draft 3 preserves Draft 2's mathematics, fixes the undefined math-script command, and applies the supplied mathematical-paper style guide. The new source uses pdfLaTeX, newtx Times fonts (mathptmx fallback), section-based equation numbers, and a separate revision log. To compile both files locally, run `latexmk -pdf -halt-on-error kuznetsov-bruggeman.tex revision_log.tex` in this directory. The repository build workflow checks both PDFs. The broader admissible test class, comparison with Bruggeman–Miatello, and historical asymptotic estimates remain open.

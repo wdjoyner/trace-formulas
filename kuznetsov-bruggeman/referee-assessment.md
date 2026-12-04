@@ -1,0 +1,30 @@
+# Independent referee assessment
+
+Recommendation: major revision of the supplied historical transcription. The architecture is interesting, but the core formulas must be rederived. This assessment is not a collation against the published 1990 article.
+
+## Carbon's findings
+
+- **Translation subgroup and unit orbits:** confirmed. The unfolding in tr5_new.tex (source labels eq:3.2--3.9) is invalid as written. Nonzero translation double cosets are indexed by elements modulo sign. The diagonal is a unit-square orbit. Carbon's subsidiary claim of associate-invariance of the Kloosterman sum is incorrect: S(nu,eta;vc)=S(v^{-1}nu,v^{-1}eta;c).
+- **Frequency lattice:** confirmed. Retain the historical pi in the character and name its lattice twice the inverse different. The ordinary trace dual is half that lattice.
+- **Selberg parameters:** confirmed but insufficient. In tr3_new.tex (source lemmas 2.17--2.18) and tr4_new.tex (theorem 2.52), Galois conjugation cannot act by a scalar on an arbitrary joint eigenfunction. The operator is AU, and its eigenfunction formula contains Uf. The twisted kernel is obtained by applying T to its second argument.
+- **Continuous spectral orders:** confirmed. The orders are r plus/minus pi*k/(2 log epsilon); the weight is the product of two distinct cosh denominators.
+- **Mixed-order twisted Bessel integral:** disagree as a correction of the actual twisted identity. Carbon retains the incorrect same-basis second cusp factor. A change of second horizontal variable proves F^tau(nu,eta;y,y')=F(nu,bar eta;y,T y'). With cross-height restriction equal orders pair again. The mixed-order integral itself is corrected in the draft.
+- **Poincare series and Parseval:** confirmed. Use translation cosets, all zero-modulus units, separate coordinate Mellin factors, and real rather than imaginary parts for the domain of the power parameters.
+- **Continuous coefficient:** confirmed need for explicit formula. The new draft derives the coefficient from Fourier integrals and writes the Ramanujan divisor sum over a Hecke L-function.
+- **Twisted geometric transform:** confirmed original frequency arguments and Jacobian are inconsistent. The revisit derives the orbital transform and avoids a separate unverified twisted prefactor.
+
+## Additional issues
+
+The historical full-kernel square integral is a Hilbert--Schmidt norm, not an operator norm, and need not be finite. Use spectral testing rather than asserting full-kernel Hilbert--Schmidt convergence. In the final cancellation proof, product smoothing creates boundary strips, not just a corner. Low-high and high-low spectral regions are omitted even in the absence of mixed exceptional eigenvalues; absolute-value Bessel arguments do not isolate positive moduli. The smoothing width powers disagree. The mean-square asymptotic and cancellation bound consequently need fresh proofs.
+
+The mixed-order Bessel product is a four-Gamma product, with the real-part convergence condition and the scaling factor 1/(2 pi). Carbon's suggested classical denominator in the a >= 2 branch of Lemma 2.4 is not accepted without rederivation. The identity 2/(a+sqrt(a^2-4))=exp(-b) is confirmed.
+
+## Local corrections and readability
+
+Confirmed in the transcription: wrong Abel-transform numerator and inverse sign, imaginary unit in the Laplace eigenvalue, c=0 in a classical Kloosterman sum, doubled diagonal, inconsistent heights and factors of 1/2, wrong continuous/residual label, dropped conjugation, extraneous factor of two in the point-pair invariant, inconsistent frequency indices and unexpanded constants, duplicated Gamma factor, and prose cross-reference shifts. The text also oscillates between general degree and degree two and has spelling and formatting errors.
+
+The condensed revised manuscript consistently restricts to degree two, defines the transforms and lattice, uses numbered cross-references and a glossary, and rederives the geometric and spectral identities. The historical classical appendix and general multi-cusp discussion are not reproduced or certified.
+
+## Scope and limitations
+
+The new manuscript is a substantive condensed working revision, not a line-by-line replacement of all six files. The fixed-height geometric identity, conjugation identity, and compact-height Poincare and Parseval formulas are rederived. The untruncated integrated formula is conditional on the interchange of limits; comparison with the conventional Bessel transform and the original estimates remains open in this draft. The original published paper and its addendum have not been collated. The original master calls trr_new.tex, which was not supplied; the historical source set is incomplete. Compilation of the new repository source has not yet been verified in this session.

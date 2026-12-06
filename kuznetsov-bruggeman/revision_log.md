@@ -1,4 +1,4 @@
-# Revision log — Draft 12 (2026-12-06)
+# Revision log — Draft 13 (2026-12-06)
 
 The detailed LaTeX log is [revision_log.tex](revision_log.tex). This Markdown index records the trace-formula workflow stages.
 
@@ -29,3 +29,6 @@ Draft 11: after Claude's assessment of Carbon's amplifier remarks, Section 9.3 o
 
 
 Draft 12: ChatGPT added two introductory subsections explaining the four terms of (1.2), the absent residual contribution, and the conjectures affecting each term. Distinguished strengthened finite-function GRH from ordinary GRH, qualified the GL(2) passage and the status of the outlined asymptotic estimates, corrected the r=0 Bessel asymptotic wording, and expanded and alphabetized the glossary (80 to 108 entries). No main-formula, theorem or equation numbering changes. Existing labels retained. Full compilation and PDF inspection not performed; existing PDF unchanged. See revision_log.tex for details.
+
+
+Draft 13: Defined seed at first use and in the glossary (109 entries), explained subgroup invariance and coset summation, and distinguished Eisenstein and translation-invariant Poincaré seeds, including compact-height and power seeds. No equation or theorem numbers changed. PDF not rebuilt.

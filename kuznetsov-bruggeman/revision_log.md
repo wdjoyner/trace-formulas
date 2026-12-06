@@ -1,4 +1,4 @@
-# Revision log — Draft 11 (2026-12-06)
+# Revision log — Draft 12 (2026-12-06)
 
 The detailed LaTeX log is [revision_log.tex](revision_log.tex). This Markdown index records the trace-formula workflow stages.
 
@@ -26,3 +26,6 @@ Draft 9: added Sections 9.5–9.8 on the estimates of the 1990 article (Lemma 4.
 Draft 10: Section 8 rewritten so that Poincaré series and Parseval's identity prove the spectral expansion for convolution products (Lemma 8.1, Proposition 8.2; Remark 2026.3 narrowed). Section 9 split into Sections 9 and 10; unitary-dual classification moved to Section 2.3; summary is Section 11.
 
 Draft 11: after Claude's assessment of Carbon's amplifier remarks, Section 9.3 opens with the conclusion that GRH for the finite Rankin–Selberg L-functions excludes every exceptional term; a paragraph after Proposition 10.3 records the Blomer–Brumley bound N(ν)^{7/64+ε} for Hecke eigenforms and why a Hecke amplifier does not improve the proposition; a paragraph after step 5 of Section 10.4 shows exceptional terms are absorbed at exponent 1/6 exactly when σ ≤ 1/12; the introduction and summary state what the Ramanujan–Selberg and Ramanujan–Petersson conjectures would change. No numbering changes.
+
+
+Draft 12: ChatGPT added two introductory subsections explaining the four terms of (1.2), the absent residual contribution, and the conjectures affecting each term. Distinguished strengthened finite-function GRH from ordinary GRH, qualified the GL(2) passage and the status of the outlined asymptotic estimates, corrected the r=0 Bessel asymptotic wording, and expanded and alphabetized the glossary (80 to 108 entries). No main-formula, theorem or equation numbering changes. Existing labels retained. Full compilation and PDF inspection not performed; existing PDF unchanged. See revision_log.tex for details.

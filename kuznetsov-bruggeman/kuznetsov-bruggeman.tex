@@ -23,7 +23,7 @@
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
 \title{On the Kuznetsov--Bruggeman formula for a Hilbert modular surface, revisited\thanks{The original article, entitled \emph{On the Kuznetsov--Bruggeman formula for a Hilbert modular surface having one cusp}, appeared in \emph{Mathematische Zeitschrift} \textbf{203} (1990), 59--104, with an addendum in \textbf{205} (1990), 163. The present revision is based on the 1997 corrected LaTeX transcription and is dated December 4, 2026.}\\[6pt]
-\large Corrected and expanded version (Draft 8)}
+\large Corrected and expanded version (Draft 9)}
 \author{David Joyner, ChatGPT (OpenAI), and Claude (Anthropic)\\
 \small Correspondence: \texttt{wdjoyner@gmail.com}}
 \date{Original draft: 1990. Corrected and expanded draft: 2026}
@@ -53,8 +53,12 @@ produces no exceptional eigenvalues. An exceptional cuspidal parameter
 would force a zero of the finite Rankin--Selberg \(L\)-function inside
 the critical strip, so the generalized Riemann hypothesis for the finite
 \(L\)-functions would exclude it. We explain how such parameters would
-affect sums of Kloosterman sums. The asymptotic applications of the
-original article are not re-established here.
+affect sums of Kloosterman sums. We restate the two estimates of the
+original article and the gap in the second, prove the coefficient bound
+\(|\rho_j(\nu)|\ll_{j,\epsilon}\Nm(\nu)^{1/4+\epsilon}\), and outline
+proofs of repaired forms of the other estimates. The outline suggests
+the exponent \(1/4\) for sums of Kloosterman sums over boxes, with no
+hypothesis on mixed parameters.
 \end{abstract}
 \tableofcontents
 
@@ -184,8 +188,12 @@ information could come only from combining the two identities, for
 example through projections onto Galois-even and Galois-odd forms.
 We do not pursue this here.
 
-Section~\ref{sec:outstanding} lists the uniform estimates still
-needed for the asymptotic applications of the original article.
+Section~\ref{sec:estimates-1990} restates the two estimates of the
+original article, including the one whose proof the addendum corrected.
+Proposition~\ref{prop:coefficient} proves the bound
+\(|\rho_j(\nu)|\ll_{j,\epsilon}\Nm(\nu)^{1/4+\epsilon}\), and
+Sections~\ref{sec:weyl-plan}--\ref{sec:kloosterman-plan} outline proofs
+of repaired forms of the others.
 
 \subsection{Literature review}
 The following review separates the sources available at the time of
@@ -1826,8 +1834,13 @@ family of test functions. The exceptional spectrum is the main source of
 difficulty. Sections~\ref{sec:exceptional-L}--\ref{sec:exc-kloosterman}
 explain where exceptional parameters enter the formula, what is known
 about them, and how they relate to \(L\)-functions and to sums of
-Kloosterman sums. Section~\ref{sec:outstanding} lists the remaining
-analytic problems.
+Kloosterman sums. Section~\ref{sec:estimates-1990} restates the two
+estimates of the original article and the gap in the second.
+Section~\ref{sec:coefficient-bound} proves the bound for Fourier
+coefficients in the \(\nu\)-aspect.
+Sections~\ref{sec:weyl-plan}--\ref{sec:kloosterman-plan} outline proofs
+of repaired forms of the other estimates, and
+Section~\ref{sec:outstanding} lists the remaining problems.
 
 \subsection{Exceptional parameters in the sum formula}\label{sec:exceptional-L}
 We first classify the possible archimedean parameters and then locate
@@ -2112,38 +2125,347 @@ Kloosterman sums in norm and aspect-ratio regions of real quadratic
 fields, see \cite{BMP03}.
 \end{remarkyear}
 
-\subsection{Outstanding analytic work}\label{sec:outstanding}
-Consider moduli whose two real embeddings lie in the intervals
-\((0,T_1]\) and \((0,T_2]\), with \(T_1,T_2\) comparable. An estimate
-with main power \((T_1T_2)^{1/6+\theta}\), together with
-exceptional-spectrum terms, is a target suggested by the earlier work
-\cite{Jo90,Jo90a}. We do not establish that estimate here, even under
-the assumption that no cusp form for \(\Gamma\) has a mixed parameter.
-The following five issues must be addressed.
+\subsection{The estimates of the 1990 article}\label{sec:estimates-1990}
+The original article closes with two estimates proved by Kuznetsov's
+method of Poincar\'e series. We restate them, record the gap reported in
+the addendum and its 1997 repair, and list what the present analysis
+shows about their proofs.
+
+Let \(\nu,\nu'\) be totally positive. In the notation and normalization
+of \cite{Jo90}, the two estimates are the following.
 \begin{enumerate}
-\item The range \(0<c\le T_1,\ 0<\bar c\le T_2\) consists
-of elements, not ideals. A transform with absolute values
-also includes mixed-sign moduli. These must be isolated or
-controlled before the sum is identified with a positive box.
-\item Product smoothing produces boundary strips, not just
-the corner where both upper bounds change. A corner estimate
-alone does not bound the smoothing error. The dependence of the
-error bound on the smoothing width must be tracked explicitly.
-\item Splitting into low-low and high-high rectangles omits
-the low-high and high-low regions, even when mixed exceptional
-parameters do not occur.
-\item Exceptional and mixed parameters produce the growth terms of
-Section~\ref{sec:exc-kloosterman}. A proof must either assume that no
-mixed parameters occur, stating this as a hypothesis, or bound their
-terms in terms of the aspect ratio \(T_1/T_2\). In either case the test
-functions must stay positive at the exceptional parameters
-(Section~\ref{sec:exceptional-L}).
-\item The passage from compact seeds to power seeds, and from the
-positive compact-profile test class to sharply localized arithmetic
-or growing spectral tests, needs estimates uniform in the test
-parameters. Compare \cite{BM98,BMP01,BMP03,BM10}.
+\item \emph{Mean-square estimate} \cite[Lemma~4.23]{Jo90}:
+\[
+\begin{aligned}
+ \sum_{r_{1j}\le T_1}\sum_{r_{2j}\le T_2}
+ \frac{|\rho_j(\nu)|^2}{\cosh(\pi r_{1j})\cosh(\pi r_{2j})}
+ ={}&\frac{\pi}{2\sqrt D}T_1^2T_2^2+O_{\epsilon,D}\bigl((T_1T_2)^{1+\epsilon}\bigr)\\
+ &+O_{\epsilon,D}\bigl(T_1T_2\Nm(\nu)^{\epsilon}+\Nm(\nu)^{1/2+\epsilon}\bigr),
+\end{aligned}
+\]
+with the corollary \cite[Corollary~4.24]{Jo90}
+\(|\rho_j(\nu)|\ll_{\epsilon,D}e^{\pi(r_{1j}+r_{2j})/2}\Nm(\nu)^{1/4+\epsilon}\).
+\item \emph{Kloosterman-sum estimate} \cite[Lemma~4.26]{Jo90}: for
+\(T_1\asymp T_2\to\infty\),
+\[
+\begin{aligned}
+ S_{\nu,\nu'}(T_1,T_2)&:=
+ \sum_{0<c\le T_1,\ 0<\bar c\le T_2}\frac{S(\nu,\nu';c)}{\Nm(c)}\\
+ &\ll_{\epsilon,D,\nu,\nu'}(T_1T_2)^{1/6+\epsilon}
+ +\sum_{j\ \mathrm{doubly\ exceptional}}
+ \bigl[(T_1T_2)^{2|r_{1j}|+\epsilon}+(T_1T_2)^{2|r_{2j}|+\epsilon}\bigr].
+\end{aligned}
+\]
 \end{enumerate}
-These problems remain open within the approach developed here.
+The addendum \cite{Jo90a} reports a gap in the proof of Lemma~4.26. In
+the 1997 transcription, which credits Bruggeman and Miatello with
+finding it, Lemma~4.26 carries the added hypothesis that no cusp form
+has a mixed parameter. The mean-square estimate and its corollary were
+not changed.
+
+The analysis of this paper adds four observations.
+\begin{itemize}
+\item The proof of Lemma~4.26 bounds the spectral side only where both
+parameters are small or both are large, relative to cutoffs
+\(M_1,M_2\). The two mixed ranges, with one parameter small and the
+other large, are not estimated. This gap remains under the 1997
+hypothesis.
+\item The smoothing error in that proof is estimated on a corner region
+of side \(T_0\), giving \(T_0^2(T_1T_2)^{-1/2+\epsilon}\). The boundary
+of the box also contains two strips of width \(T_0\). By the Weil-type
+bound \eqref{eq:weil} the moduli there contribute about
+\(T_0[(T_1/T_2)^{1/2}+(T_2/T_1)^{1/2}](T_1T_2)^{\epsilon}\), which is
+larger.
+\item In the mean-square estimate, the spectral weight in a strip of
+width one along the boundary of the box is of order
+\(T_1T_2(T_1+T_2)\), against a main term of order \(T_1^2T_2^2\). The
+stated error \(O((T_1T_2)^{1+\epsilon})\) is smaller than this, so it
+would require cancellation along the boundary. We do not see how to
+obtain it, and expect an error of order \(T_1T_2(T_1+T_2)^{1+\epsilon}\).
+\item In the normalization of Theorem~\ref{thm:main}, the diagonal term
+predicts the main term \(T_1^2T_2^2/(\pi^4V)\)
+(Section~\ref{sec:weyl-plan}). Comparison with the constant
+\(\pi/(2\sqrt D)\) of \cite{Jo90} depends on the normalization of
+\(\rho_j\) there, which differs from ours, and has not been carried out.
+\end{itemize}
+
+The rest of this section proves the coefficient bound in the
+\(\nu\)-aspect and outlines proofs of repaired forms of the other two
+estimates.
+
+\subsection{Bessel bounds and a bound for Fourier coefficients}\label{sec:coefficient-bound}
+The local identification of Section~\ref{sec:local-transform} gives
+simple bounds for the Bessel transform. Together with a unit-orbit
+lemma and the Weil-type bound, they prove the coefficient bound of
+Corollary~4.24 of \cite{Jo90} in the \(\nu\)-aspect.
+
+\begin{lemma}\label{lem:bessel-bound}
+Let \(p\) be a smooth compactly supported bi-radial profile with
+Selberg transform \(h\). For \(X_1,X_2>0\),
+\[
+ (\mathcal H\otimes\mathcal H)h(X_1,X_2)
+ =X_1X_2\int_0^\infty\!\!\int_0^\infty p(u_1,u_2)
+ \prod_{i=1}^2J_0\Bigl(\frac{X_i}2\sqrt{u_i+4}\Bigr)\,du_1\,du_2,
+\]
+and
+\[
+ |(\mathcal H\otimes\mathcal H)h(X_1,X_2)|
+ \ll_p\prod_{i=1}^2\min\bigl(X_i,X_i^{-1/2}\bigr).
+\]
+\end{lemma}
+\begin{proof}
+The identity follows from \eqref{eq:joint-bessel} and \eqref{eq:Jzero2}.
+Fix \(u_2\). The integral over \(u_1\) is bounded by \(\int|p(u_1,u_2)|\,du_1\).
+It is also \(O(X_1^{-3/2})\), by the integration by parts of
+Remark~\ref{rem:three-halves}: with \(s=\sqrt{u_1+4}\), it equals
+\(-(8/X_1)p(0,u_2)J_1(X_1)\) minus \((8/X_1)\) times
+\(\int_2^\infty s^2\partial_1p(s^2-4,u_2)J_1(X_1s/2)\,ds\), and
+\(|J_1(x)|\ll x^{-1/2}\). Both bounds are uniform in \(u_2\), with
+constants depending on \(p\) and \(\partial_1p\). The result of the
+\(u_1\)-integration is a smooth compactly supported function of \(u_2\),
+so the same two bounds apply to the \(u_2\)-integral. Hence the double
+integral is \(O_p(\prod_i\min(1,X_i^{-3/2}))\), and multiplying by
+\(X_1X_2\) gives the bound.
+\end{proof}
+
+\begin{lemma}\label{lem:unit-sum-power}
+Let \(f(x)=\min(x,x^{-1/2})\) for \(x>0\). For \(A,B>0\) and \(P=AB\),
+\[
+ \sum_{m\in\Z}f(A\eps^{-m})f(B\eps^m)
+ \ll_\eps\min\bigl(P,P^{-1/2}\bigr)\bigl(1+|\log P|\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Put \(x=A\eps^{-m}\), so that \(B\eps^m=P/x\), and write
+\(F(x)=f(x)f(P/x)\). The values of \(x\) form a geometric progression
+with ratio \(\eps\). Suppose \(P\le1\). Then \(F(x)=x^{3/2}P^{-1/2}\) for
+\(x\le P\), \(F(x)=P\) for \(P\le x\le1\), and \(F(x)=Px^{-3/2}\) for
+\(x\ge1\). The middle range contains at most \(\log(1/P)/\log\eps+1\)
+points, each contributing \(P\). The two outer ranges are geometric
+series with ratio \(\eps^{-3/2}\) whose largest terms are at most \(P\).
+Suppose \(P\ge1\). Then \(F(x)=x^{3/2}P^{-1/2}\) for \(x\le1\),
+\(F(x)=P^{-1/2}\) for \(1\le x\le P\), and \(F(x)=Px^{-3/2}\) for
+\(x\ge P\), and the same counting applies.
+\end{proof}
+
+\begin{proposition}\label{prop:coefficient}
+Let \(f_j\) be a cusp form in the basis of Section~\ref{sec:bg-fourier}.
+For every totally positive \(\nu\in L\) and every \(\epsilon>0\),
+\[
+ |\rho_j(\nu)|\ll_{j,\epsilon}\Nm(\nu)^{1/4+\epsilon}.
+\]
+\end{proposition}
+\begin{proof}
+Let \(g\) be a smooth, even, nonnegative function on \(\R\) with small
+compact support and \(\int g=1\). Its Fourier transform
+\(\hat g(r)=\int g(v)\cos(rv)\,dv\) is the Selberg transform of a smooth
+compactly supported radial profile, by \eqref{eq:selberg} and Abel
+inversion. It is real for real \(r\) and for imaginary \(r\), and it is
+close to \(1\) on any fixed bounded set if the support of \(g\) is small
+enough. Choose the support so that \(\hat g(r_{1j})\ne0\) and
+\(\hat g(r_{2j})\ne0\), and put \(h(r_1,r_2)=\hat g(r_1)^2\hat g(r_2)^2\).
+A product of Selberg transforms is the Selberg transform of the
+convolution of the kernels, so \(h\) is the Selberg transform of a
+smooth compactly supported bi-radial profile. It is nonnegative on the
+unitary joint spectrum, so it is positive admissible.
+
+Apply Theorem~\ref{thm:main} with \(\eta=\nu\). Every term on the left
+side of \eqref{eq:main} is nonnegative, so
+\[
+ \frac{h(r_{1j},r_{2j})\,|\rho_j(\nu)|^2}{\cosh(\pi r_{1j})\cosh(\pi r_{2j})}
+ \le C_h+\frac1{V^2}\sum_{c}\frac{|S(\nu,\nu;c)|}{|\Nm(c)|}
+ \bigl|(\mathcal H\otimes\mathcal H)h(X_1,X_2)\bigr|,
+\]
+where \(C_h\) is the diagonal term and \(X_i=2\pi\nu_i/|c_i|\). Write
+\(c=\eps^mc_0\), with \(c_0\) a fixed generator of the ideal
+\(\mathfrak c\). Then \(X_1=A\eps^{-m}\) and \(X_2=B\eps^m\) with
+\(AB=P=4\pi^2\Nm(\nu)/\Nm(\mathfrak c)\). By \eqref{eq:weil}, which is
+uniform over associates, Lemma~\ref{lem:bessel-bound}, and
+Lemma~\ref{lem:unit-sum-power}, the sum is
+\[
+ \ll_{h,\theta}\sum_{\mathfrak c\ne0}\Nm(\mathfrak g)^{1/2}
+ \Nm(\mathfrak c)^{-1/2+\theta}\min\bigl(P,P^{-1/2}\bigr)(1+|\log P|),
+\]
+where \(\mathfrak g\) is the greatest common divisor of \(\mathfrak c\)
+and \(\mathfrak a_\nu=(\nu/2)\mathfrak d\). Split at
+\(\Nm(\mathfrak c)=\Nm(\nu)\). For \(\Nm(\mathfrak c)\le\Nm(\nu)\), the
+factor \(P^{-1/2}\) gives terms of size
+\(\Nm(\mathfrak g)^{1/2}\Nm(\mathfrak c)^{\theta}\Nm(\nu)^{-1/2}\log\Nm(\nu)\).
+For \(\Nm(\mathfrak c)>\Nm(\nu)\), the factor \(P\) gives
+\(\Nm(\nu)\Nm(\mathfrak g)^{1/2}\Nm(\mathfrak c)^{-3/2+\theta}\log\Nm(\mathfrak c)\).
+For \(Y\ge1\), sorting by \(\mathfrak b=\mathfrak g\) gives
+\(\sum_{\Nm(\mathfrak c)\le Y}\Nm(\mathfrak g)^{1/2}
+\le\sum_{\mathfrak b\mid\mathfrak a_\nu}\Nm(\mathfrak b)^{1/2}
+\cdot O(Y/\Nm(\mathfrak b))\ll\tau(\mathfrak a_\nu)Y\), where
+\(\tau\) counts divisors. Summing each range dyadically, both are
+\(\ll\tau(\mathfrak a_\nu)\Nm(\nu)^{1/2+2\theta}\). Since
+\(\Nm(\mathfrak a_\nu)\ll\Nm(\nu)\) and
+\(\tau(\mathfrak a_\nu)\ll_\theta\Nm(\nu)^\theta\), the right side is
+\(\ll_{h,\theta}\Nm(\nu)^{1/2+3\theta}\). Since \(h(r_{1j},r_{2j})>0\),
+the proposition follows.
+\end{proof}
+
+The proof uses only Theorem~\ref{thm:main}, with one positive test, and
+the Weil-type bound. It therefore rests on Remarks 2026.2 and 2026.3 and
+on nothing else. The bound of \cite{Jo90} is uniform in \(j\), with the
+factor \(e^{\pi(r_{1j}+r_{2j})/2}\). Here the implied constant depends on
+\(j\) through \(h\). Making it explicit means tracking the constants of
+Lemma~\ref{lem:bessel-bound}, which grow as the support of \(g\)
+shrinks.
+
+\subsection{Toward the weighted Weyl law}\label{sec:weyl-plan}
+We outline a proof of a repaired form of the mean-square estimate. Only
+the steps marked as such below are routine.
+
+For totally positive \(\nu\) and \(T_1,T_2\ge2\), put
+\[
+ N_\nu(T_1,T_2)=\sum_{j:\ 0\le r_{1j}\le T_1,\ 0\le r_{2j}\le T_2}
+ \frac{|\rho_j(\nu)|^2}{\cosh(\pi r_{1j})\cosh(\pi r_{2j})},
+\]
+the sum running over tempered parameters only. The expected statement is
+\[
+ N_\nu(T_1,T_2)=\frac{T_1^2T_2^2}{\pi^4V}
+ +O_\epsilon\bigl(T_1T_2(T_1+T_2)^{1+\epsilon}\bigr)+E_\nu(T_1,T_2),
+\]
+where \(E_\nu\) is the contribution of the Kloosterman terms. The
+argument of \cite{Jo90} suggests
+\(E_\nu\ll T_1T_2\Nm(\nu)^\epsilon+\Nm(\nu)^{1/2+\epsilon}\).
+
+\begin{enumerate}
+\item \emph{Tests with a positive majorant.} Extend
+Theorem~\ref{thm:main} from finite linear combinations of positive
+admissible tests to every admissible \(h\) that has a positive
+admissible majorant \(h_0\ge|h|\) on the unitary joint spectrum. In the
+proof of Theorem~\ref{thm:untruncated}, the majorant controls the
+spectral side through the Cauchy--Schwarz inequality, and
+\(0\le W_M\le W\) permits dominated convergence. For the tests below one expects to take
+as majorant a multiple of a convolution square \(\hat g^2\), with \(g\)
+of support about \(1/T_i\) in each variable. This step looks routine.
+\item \emph{Test functions.} Fix an even nonnegative function \(\psi\) on
+\(\R\) with \(\int\psi=1\), whose Fourier transform is smooth with compact
+support. For example, take \(\psi=|\hat\varphi|^2\), suitably normalized,
+for an even \(\varphi\in C_c^\infty(\R)\). Put
+\(h_T=\mathbf 1_{[-T,T]}*\psi\). Its inverse Fourier transform has
+compact support, so \(h_T\) is the Selberg transform of a compactly
+supported profile. Moreover \(h_T\ge0\) on \(\R\), and
+\(|h_T(r)-\mathbf 1_{[-T,T]}(r)|\ll_A(1+||r|-T|)^{-A}\) for every \(A\).
+\item \emph{Smoothed count and diagonal term.} Apply \eqref{eq:main},
+with \(\eta=\nu\), to \(h_{T_1}\otimes h_{T_2}\). Its diagonal term is
+\(T_1^2T_2^2/(\pi^4V)+O(T_1T_2(T_1+T_2))\), since
+\(\tanh(\pi r)=1+O(e^{-2\pi r})\). The smoothed sum differs from
+\(N_\nu(T_1,T_2)\) by the weight near the boundary of the box, plus
+rapidly decaying tails. Positive convolution-square tests give a priori
+local bounds. For example, \(g(v)\cos(Rv)\) in place of \(g\) in the
+proof of Proposition~\ref{prop:coefficient} gives a test that is
+\(\ge c>0\) on \([R-1,R+1]\) and has diagonal term \(O(R)\). They show
+that the total weight within distance \((T_1T_2)^{\epsilon}\) of the
+boundary is \(O(T_1T_2(T_1+T_2)^{1+\epsilon})\), plus Kloosterman
+terms.
+\item \emph{Exceptional and mixed parameters.} The tests are bounded on
+the segment \(|\Im r|\le7/64\), because the Fourier transform of
+\(\psi\) has compact support. So exceptional and mixed terms contribute at most a constant times
+their total weight. Bound that weight with positive convolution-square
+tests, as in Proposition~\ref{prop:coefficient}: one factor
+\(\hat g^2\) covering the segment at the exceptional place, and one
+covering \([-T_i,T_i]\) at the other place, using a \(g\) of support
+about \(1/T_i\). This gives total weight
+\(O(T_1^2+T_2^2)\) plus Kloosterman terms. That is below the main term,
+so no hypothesis on mixed parameters is needed.
+\item \emph{Continuous spectrum.} By \eqref{eq:b}, \(|b_\nu|^2\) contains
+\(1/|L(1+2ir,\chi_{-k})|^2\ll\log^2(|r|+|k|+2)\) \cite{IK04}, and its
+gamma factors cancel the hyperbolic cosines. The set of \((r,k)\) with
+\(|R_+|\le T_1\) and \(|R_-|\le T_2\) has \(d\mu\)-measure
+\(O(T_1T_2)\). So the continuous part is
+\(O_\epsilon((T_1T_2)^{1+\epsilon}\Nm(\nu)^\epsilon)\).
+\item \emph{Kloosterman terms.} This is the main step. It needs bounds
+for \(\mathcal H h_{T_i}\), uniform in \(T_i\),
+for instance through Theorem~\ref{thm:local-Bessel}, whose profile
+grows with \(T_i\). It also needs a version of
+Lemma~\ref{lem:unit-sum-power} for those bounds, and \eqref{eq:weil}.
+The outcome should be \(E_\nu\) as above.
+\end{enumerate}
+
+\subsection{Toward the Kloosterman-sum estimate}\label{sec:kloosterman-plan}
+We outline a proof of a repaired form of Lemma~4.26 of \cite{Jo90}. The
+outline indicates that the method gives the exponent \(1/4\), not
+\(1/6\), and that it then needs no hypothesis on mixed parameters.
+
+\begin{enumerate}
+\item \emph{Sign classes.} The box counts totally positive \(c\). The
+arithmetic side of \eqref{eq:main} sees only \(|c_1|,|c_2|\), so it also
+contains the moduli of mixed sign. If \(\Nm(\eps)=-1\), as for
+\(\mathbb Q(\sqrt2)\), multiplication by \(\eps\) carries mixed-sign
+moduli to totally positive ones, but by \eqref{eq:S-unit} it changes the
+frequencies to \(\eps^{-1}\nu\) and \(\eps^{-1}\nu'\), which are not
+totally positive. Separating the sign classes therefore needs the
+opposite-sign (\(K\)-Bessel) sum formula, which this paper does not
+treat.
+\item \emph{Smoothing.} Take a product test \(\phi=\phi_1\otimes\phi_2\)
+in the variables \(X_i\), equal to the indicator of the box except
+within relative distance \(T_0/T_i\) of its edges. By the remark in
+Section~\ref{sec:estimates-1990}, the smoothing error is about
+\(T_0\,(T_1T_2)^{\epsilon}\) when \(T_1\asymp T_2\).
+\item \emph{Tempered spectrum.} The spectral transform of \(\phi\) is a
+product \(h_1\otimes h_2\), and each factor satisfies Kuznetsov's
+one-place bounds \cite{Ku81}. Split the spectral side at cutoffs
+\(M_1,M_2\) into four ranges, including the two mixed ranges that
+\cite{Jo90} omits. In each range, bound the sum by the a priori weights
+of Section~\ref{sec:weyl-plan} on dyadic boxes. The expected total is
+\((T_1/T_0)^{1/2}(T_2/T_0)^{1/2}(T_1T_2)^{\epsilon}\), the product of
+the one-place bounds.
+\item \emph{Exceptional and mixed parameters.} At an exceptional place
+the transform has size about \(T_i^{2\sigma}\). A doubly exceptional form
+contributes about \(T_1^{2\sigma_1}T_2^{2\sigma_2}\). A mixed family
+contributes about \(T_1^{2\sigma_1}(T_2/T_0)^{1/2}\), using the a priori
+bound for the family's total weight from Section~\ref{sec:weyl-plan}.
+\item \emph{Balancing.} With \(T_1\asymp T_2\asymp T\), the tempered
+bound \(T/T_0\) and the smoothing error \(T_0\) balance at
+\(T_0=T^{1/2}\), giving \((T_1T_2)^{1/4+\epsilon}\). With
+\(\sigma\le7/64\), the mixed terms are at most \(T^{7/32+1/4}=T^{15/32}\)
+and the doubly exceptional terms at most \(T^{7/16}\). Both are below
+\(T^{1/2}\), so they are absorbed.
+\end{enumerate}
+The expected outcome is therefore
+\(S_{\nu,\nu'}(T_1,T_2)\ll_{\epsilon,\nu,\nu'}(T_1T_2)^{1/4+\epsilon}\)
+for \(T_1\asymp T_2\), with no hypothesis on mixed parameters. Reaching
+the exponent \(1/6\) of \cite{Jo90} would need cancellation in the sums
+over the boundary strips, for instance by a one-place Kuznetsov argument
+along each strip. For results on sums of Kloosterman sums in norm and
+aspect-ratio regions of real quadratic fields, see \cite{BMP03}.
+
+\begin{remarkyear}{6}
+Sections~\ref{sec:weyl-plan} and~\ref{sec:kloosterman-plan} are plans,
+not proofs. Only Lemmas~\ref{lem:bessel-bound} and~\ref{lem:unit-sum-power}
+and Proposition~\ref{prop:coefficient} are proved. The exponents and
+error terms in the two plans are heuristic, and the claims about the
+proofs in \cite{Jo90} refer to the 1997 transcription.
+\end{remarkyear}
+
+\subsection{Outstanding analytic work}\label{sec:outstanding}
+The following problems remain open within the approach developed here.
+Sections~\ref{sec:weyl-plan} and~\ref{sec:kloosterman-plan} indicate
+how each might be approached.
+\begin{enumerate}
+\item \emph{Sign classes.} The range \(0<c\le T_1,\ 0<\bar c\le T_2\)
+consists of totally positive elements, while the arithmetic side of
+\eqref{eq:main} also contains the moduli of mixed sign. Separating them
+needs the opposite-sign sum formula.
+\item \emph{Smoothing.} Product smoothing produces boundary strips, not
+only corners. Bounded trivially, the strips limit the method to the
+exponent \(1/4\). The exponent \(1/6\) needs cancellation along them.
+\item \emph{Mixed spectral ranges.} The spectral side must be bounded in
+all four ranges, including those where one parameter is small and the
+other large. The proof in \cite{Jo90} omits them.
+\item \emph{Exceptional and mixed parameters.} Their contributions must
+be bounded with the test functions in hand. With the Blomer--Brumley
+bound they appear to be absorbed at the exponent \(1/4\), so no
+hypothesis on mixed parameters should be needed.
+\item \emph{Uniform test classes.} Theorem~\ref{thm:main} must be
+extended to tests with a positive majorant, and uniform bounds are
+needed for the Bessel transforms of the smoothed indicators \(h_T\). The
+passage from compact seeds to power seeds in Section~\ref{sec:poincare}
+raises the same kind of question. Compare \cite{BM98,BMP01,BMP03,BM10}.
+\end{enumerate}
 
 \section{Summary of results}\label{sec:summary}
 The main result is the normalized sum formula
@@ -2162,6 +2484,12 @@ formula. It records the known bound \(\sigma\le7/64\), and shows that
 GRH for the finite Rankin--Selberg \(L\)-functions would exclude
 exceptional parameters. Proposition~\ref{prop:residual} shows that the
 continuous spectrum contributes no exceptional eigenvalues.
+Proposition~\ref{prop:coefficient} recovers the coefficient bound of the
+original article in the \(\nu\)-aspect. The other two estimates of that
+article are not re-established. Sections~\ref{sec:weyl-plan}
+and~\ref{sec:kloosterman-plan} outline how they might be, and suggest
+that the Kloosterman-sum estimate should be stated with the exponent
+\(1/4\).
 
 For the running example \(K=\mathbb Q(\sqrt2)\) and
 \(\nu=\eta=1\), the diagonal is indexed by the single
@@ -2170,7 +2498,7 @@ unit class fixing the frequency. The unit associates
 sum, with different Kloosterman sums. This is the difference between
 a relative Fourier identity and an expression indexed by ideals.
 
-\begin{remarkyear}{6}
+\begin{remarkyear}{7}
 Further applications include weighted Weyl laws, cancellation
 estimates in norm and aspect-ratio coordinates, and a study of
 the parts of the relative identity invariant or anti-invariant

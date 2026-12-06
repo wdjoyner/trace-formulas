@@ -1,6 +1,6 @@
 # On the Kuznetsov–Bruggeman formula for a Hilbert modular surface, revisited
 
-- [Manuscript (Draft 10)](kuznetsov-bruggeman.tex)
+- [Manuscript (Draft 11)](kuznetsov-bruggeman.tex)
 - [Detailed revision log](revision_log.tex)
 - [Revision workflow and status](revision_log.md)
 - [Independent referee assessments](referee-assessment.md)
@@ -22,3 +22,5 @@ Draft 8 responds to Claude's referee report on the exceptional-spectrum material
 Draft 9 restates the two estimates of the 1990 article (the mean-square estimate, Lemma 4.23 with Corollary 4.24, and the Kloosterman-sum estimate, Lemma 4.26, whose proof the addendum corrected) and adds proof strategies. It proves the Fourier-coefficient bound |ρ_j(ν)| ≪ N(ν)^{1/4+ε} (now Proposition 10.3), outlines a weighted Weyl law, and outlines a Kloosterman-sum estimate with exponent 1/4 that needs no hypothesis on mixed parameters.
 
 Draft 10 gives Section 8 a role: for convolution-product test functions, the relative coefficient is an inner product of two Poincaré series, and Parseval's identity proves the spectral expansion (Lemma 8.1, Proposition 8.2). For those tests the main theorem then rests on the L² spectral decomposition alone. The former Section 9 is split into Section 9 (exceptional eigenvalues) and Section 10 (the estimates of the 1990 article), and the classification of spherical unitary representations moved to Background (Section 2.3).
+
+Draft 11 says plainly what the conjectures would change. The Ramanujan–Selberg conjecture at the real places, which follows from GRH for the finite Rankin–Selberg L-functions, would remove all exceptional terms from Theorem 1.1 and reduce the 1990 Kloosterman-sum estimate to the conditional form (T₁T₂)^{1/6+ε}, though proving that still needs cancellation along boundary strips. The Ramanujan–Petersson conjecture would improve Proposition 10.3 to N(ν)^ε; the Blomer–Brumley bound already gives N(ν)^{7/64+ε}. A Hecke amplifier does not improve Proposition 10.3.

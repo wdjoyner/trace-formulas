@@ -23,7 +23,7 @@
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
 \title{On the Kuznetsov--Bruggeman formula for a Hilbert modular surface, revisited\thanks{The original article, entitled \emph{On the Kuznetsov--Bruggeman formula for a Hilbert modular surface having one cusp}, appeared in \emph{Mathematische Zeitschrift} \textbf{203} (1990), 59--104, with an addendum in \textbf{205} (1990), 163. The present revision is based on the 1997 corrected LaTeX transcription and is dated December 4, 2026.}\\[6pt]
-\large Corrected and expanded version (Draft 10)}
+\large Corrected and expanded version (Draft 11)}
 \author{David Joyner, ChatGPT (OpenAI), and Claude (Anthropic)\\
 \small Correspondence: \texttt{wdjoyner@gmail.com}}
 \date{Original draft: 1990. Corrected and expanded draft: 2026}
@@ -197,6 +197,32 @@ Proposition~\ref{prop:coefficient} proves the bound
 \(|\rho_j(\nu)|\ll_{j,\epsilon}\Nm(\nu)^{1/4+\epsilon}\), and
 Sections~\ref{sec:weyl-plan}--\ref{sec:kloosterman-plan} outline proofs
 of repaired forms of the others.
+
+Two conjectures would change these statements, and only in specific
+places.
+\begin{itemize}
+\item The \emph{Ramanujan--Selberg conjecture} at the real places says
+that every parameter \(r_{ij}\) is real. It follows from GRH for the
+finite Rankin--Selberg \(L\)-functions (Section~\ref{sec:exc-L}). If it
+holds, the cuspidal sum in \eqref{eq:main} has no exceptional terms, and
+a positive test need only be nonnegative at real parameters. In the
+Kloosterman-sum estimate of the original article, the sum over
+exceptional forms and the 1997 hypothesis on mixed parameters both drop
+out, leaving the conditional bound \((T_1T_2)^{1/6+\epsilon}\) for the
+box sum of Section~\ref{sec:estimates-1990}. This does not by
+itself prove that bound. The method of Section~\ref{sec:kloosterman-plan}
+reaches the exponent \(1/4\), where exceptional terms are already
+absorbed without any hypothesis, and the exponent \(1/6\) also needs
+cancellation along boundary strips.
+\item The \emph{Ramanujan--Petersson conjecture} at the finite places
+would improve Proposition~\ref{prop:coefficient} to
+\(|\rho_j(\nu)|\ll_{j,\epsilon}\Nm(\nu)^{\epsilon}\). The
+Blomer--Brumley bound already gives \(\Nm(\nu)^{7/64+\epsilon}\); the
+value of the proposition is that it uses Theorem~\ref{thm:main} alone.
+\end{itemize}
+Neither conjecture affects Theorem~\ref{thm:main} itself, which holds
+with whatever exceptional terms exist, or the main term of the
+mean-square estimate.
 
 \subsection{Literature review}
 The following review separates the sources available at the time of
@@ -2110,9 +2136,16 @@ standard accounts rather than from the original papers.
 \end{remarkyear}
 
 \subsection{Exceptional parameters and \texorpdfstring{\(L\)}{L}-functions}\label{sec:exc-L}
-An exceptional parameter forces a zero of an automorphic \(L\)-function
-inside the critical strip. We derive these zeros and then explain how
-they bear on the generalized Riemann hypothesis.
+Ruling out every exceptional term in Theorem~\ref{thm:main} follows from
+the generalized Riemann hypothesis for the finite Rankin--Selberg
+\(L\)-functions \(L(w,\pi\times\widetilde\pi)\). Indeed, suppose that
+\(r_1=i\sigma\) with \(0<\sigma<1/2\). The gamma factor of
+\(L(w,\pi\times\widetilde\pi)\) at the first real place has a pole at
+\(w=2\sigma\). The completed \(L\)-function has no pole there, so the
+finite \(L\)-function must vanish at \(w=2\sigma\). The generalized
+Riemann hypothesis would put this zero on the line \(\Re w=1/2\), so
+\(\sigma=1/4\), and the Gelbart--Jacquet bound \(\sigma<1/4\) excludes
+that. The rest of this subsection fills in the details.
 
 \paragraph{Hypotheses and gamma factors.}
 Let \(f_j\) be a joint eigenfunction of the Laplacians and the Hecke
@@ -2471,6 +2504,25 @@ factor \(e^{\pi(r_{1j}+r_{2j})/2}\). Here the implied constant depends on
 Lemma~\ref{lem:bessel-bound}, which grow as the support of \(g\)
 shrinks.
 
+The exponent \(1/4\) is far from the truth for Hecke eigenforms. If
+\(f_j\) is a Hecke eigenform, then \(\rho_j(\nu)\) is a fixed multiple,
+depending on one of finitely many reference frequencies, of the Hecke
+eigenvalue of the ideal \(\mathfrak a_\nu\). The Blomer--Brumley bound
+at the finite places \cite{BB11} then gives
+\(|\rho_j(\nu)|\ll_{j,\epsilon}\Nm(\nu)^{7/64+\epsilon}\), and the
+Ramanujan--Petersson conjecture would give \(\Nm(\nu)^{\epsilon}\). Each
+joint eigenspace of the two Laplacians is finite-dimensional and has a basis of Hecke
+eigenforms, so the bound \(\Nm(\nu)^{7/64+\epsilon}\) holds for every
+\(f_j\). The point of Proposition~\ref{prop:coefficient} is that it uses
+Theorem~\ref{thm:main} alone. A Hecke amplifier does not improve it.
+Amplifying with coefficients on the primes of norm about \(\Lambda\)
+divides the diagonal contribution by about \(\Lambda\), but the diagonal
+is already \(O(1)\) here. The size \(\Nm(\nu)^{1/2}\) comes from the
+moduli with \(\Nm(\mathfrak c)\) near \(\Nm(\nu)\), and bounding the
+shifted sums \(S(\nu\ell_1,\nu\ell_2;c)\) one at a time by
+\eqref{eq:weil} multiplies it by about \(\Lambda^{1/2}\). Going below the
+exponent \(1/4\) this way would need cancellation among those sums.
+
 \subsection{Toward the weighted Weyl law}\label{sec:weyl-plan}
 We outline a proof of a repaired form of the mean-square estimate. Only
 the steps marked as such below are routine.
@@ -2593,6 +2645,22 @@ over the boundary strips, for instance by a one-place Kuznetsov argument
 along each strip. For results on sums of Kloosterman sums in norm and
 aspect-ratio regions of real quadratic fields, see \cite{BMP03}.
 
+Exceptional parameters matter at the exponent \(1/6\). With
+\(T_1\asymp T_2\asymp T\), the target there is \(T^{1/3}\), and step 3
+then needs \(T/T_0\le T^{1/3}\). By the bookkeeping of step 4, a doubly
+exceptional form contributes up to \(T^{4\sigma}\), and a mixed family
+up to about \(T^{2\sigma+1/6}\). Both are at most \(T^{1/3}\) exactly
+when \(\sigma\le1/12\). The bound \(\sigma\le7/64\) does not reach
+this. That is why Lemma~4.26 of \cite{Jo90} carries a sum over
+exceptional forms, and why the 1997 transcription adds a hypothesis on
+mixed parameters. If there are no exceptional parameters, as GRH for the
+finite Rankin--Selberg \(L\)-functions would imply
+(Section~\ref{sec:exc-L}), step 4 is empty. The conditional form of the
+estimate is then
+\(S_{\nu,\nu'}(T_1,T_2)\ll_{\epsilon,\nu,\nu'}(T_1T_2)^{1/6+\epsilon}\),
+with neither the extra sum nor the hypothesis. Proving it would still
+need cancellation along the boundary strips.
+
 \begin{remarkyear}{6}
 Sections~\ref{sec:weyl-plan} and~\ref{sec:kloosterman-plan} are plans,
 not proofs. Only Lemmas~\ref{lem:bessel-bound} and~\ref{lem:unit-sum-power}
@@ -2653,6 +2721,20 @@ article are not re-established. Sections~\ref{sec:weyl-plan}
 and~\ref{sec:kloosterman-plan} outline how they might be, and suggest
 that the Kloosterman-sum estimate should be stated with the exponent
 \(1/4\).
+
+The conjectures of Section~\ref{sec:ramanujan} would affect these
+results as follows. Under the Ramanujan--Selberg conjecture at the real
+places, which GRH for the finite Rankin--Selberg \(L\)-functions
+implies, the formula has no exceptional terms, and the Kloosterman-sum
+estimate of the original article takes the conditional form
+\((T_1T_2)^{1/6+\epsilon}\), without its sum over exceptional forms or
+the 1997 hypothesis. At the exponent \(1/4\) of the repaired plan the
+exceptional terms are absorbed unconditionally, so the conjecture gains
+nothing there; the exponent \(1/6\) would still need cancellation along
+the boundary strips. The Ramanujan--Petersson conjecture would improve
+Proposition~\ref{prop:coefficient} from \(\Nm(\nu)^{1/4+\epsilon}\) to
+\(\Nm(\nu)^{\epsilon}\); for Hecke eigenforms the Blomer--Brumley bound
+already gives \(\Nm(\nu)^{7/64+\epsilon}\).
 
 For the running example \(K=\mathbb Q(\sqrt2)\) and
 \(\nu=\eta=1\), the diagonal is indexed by the single

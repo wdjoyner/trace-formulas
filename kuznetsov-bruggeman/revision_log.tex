@@ -8,12 +8,64 @@
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\eps}{\varepsilon}
-\title{Revision log: On the Kuznetsov--Bruggeman formula for a Hilbert modular surface, revisited\\[4pt]\large Corrected and expanded version (Draft 10)}
+\title{Revision log: On the Kuznetsov--Bruggeman formula for a Hilbert modular surface, revisited\\[4pt]\large Corrected and expanded version (Draft 11)}
 \author{David Joyner\\ \small\texttt{wdjoyner@gmail.com}}
-\date{December 4, 2026}
+\date{December 6, 2026}
 \begin{document}
 \maketitle
 \tableofcontents
+\section{Draft 11: what the conjectures would change}
+The author asked Claude to assess two remarks by Carbon (Gemini). The
+first compared Section 10 with Alp\"oge's announced proof of the Riemann
+hypothesis and proposed inserting a Hecke amplifier into Proposition
+10.3. The second attempted that computation. Claude found that Carbon's
+opening claim, an improvement of the exponent from \(1/4\) to \(5/24\),
+rested on a Hecke relation with a spurious factor \(\sqrt{\mathrm N(\ell)}\),
+and that Carbon retracted it later in the same text. With the correct
+relation \(\rho_m(\nu\varpi)=\lambda_m(\mathfrak p)\rho_m(\nu)\) for the
+normalization (2.4), the amplifier gives no gain in the \(\nu\)-aspect,
+because there the Kloosterman side, not the diagonal, carries the main
+term. The author then asked for the following changes, which Claude made.
+
+\begin{enumerate}
+\item Section 9.3 now opens with the conclusion: GRH for the finite
+Rankin--Selberg \(L\)-functions rules out every exceptional term, with a
+four-sentence reason (the gamma pole at \(w=2\sigma\), the forced zero of
+the finite function, GRH puts it on \(\Re w=1/2\), and Gelbart--Jacquet
+excludes \(\sigma=1/4\)). The detailed paragraphs follow unchanged.
+\item A paragraph after Proposition 10.3 records that for Hecke
+eigenforms the Blomer--Brumley bound gives \(\mathrm N(\nu)^{7/64+\epsilon}\),
+that this extends to every \(f_j\) by choosing a Hecke eigenbasis of each
+eigenspace, that the value of the proposition is that it uses Theorem
+1.1 alone, and why a Hecke amplifier does not improve it.
+\item A paragraph after step 5 of Section 10.4 shows that at the
+exponent \(1/6\) the exceptional terms are absorbed exactly when
+\(\sigma\le1/12\), which the bound \(7/64\) does not reach. This explains
+the exceptional sum in Lemma 4.26 of [Jo90] and the 1997 hypothesis.
+Without exceptional parameters the conditional form is
+\((T_1T_2)^{1/6+\epsilon}\), and the boundary strips remain the obstacle.
+The paragraph is covered by Remark 2026.6, since it uses the heuristic
+bookkeeping of the plan.
+\item The introduction (end of Section 1.1) and the summary (Section 11)
+now say what the Ramanujan--Selberg and Ramanujan--Petersson conjectures
+would change: no exceptional terms in Theorem 1.1, the conditional
+\(1/6\) form of the Kloosterman-sum estimate without its extra sum or
+hypothesis, and \(\mathrm N(\nu)^{\epsilon}\) in Proposition 10.3. They
+also say what would not change: Theorem 1.1 itself, the repaired
+exponent \(1/4\), and the main term of the mean-square estimate.
+\end{enumerate}
+
+\paragraph{Verification.} The Hecke relation for the normalization (2.4)
+was checked by unfolding \(T_{\mathfrak p}\) on the Fourier expansion
+(level 1). The amplifier count (signal \(\Lambda^2\), diagonal \(\Lambda\),
+termwise Kloosterman bound \(\mathrm N(\nu)^{1/2}\Lambda^{5/2}\)) and the
+threshold \(\sigma\le1/12\) are hand computations (level 1). The
+statement that \(\rho_j(\nu)\) is a multiple of a Hecke eigenvalue up to
+finitely many reference frequencies, and the finite-place form of
+[BB11], are standard and were not checked against the sources.
+
+\paragraph{Concordance, Draft 10 to Draft 11.} No numbering changes.
+
 \section{Draft 10: Section 8 put to work; Section 9 split}
 The author asked what Section 8 (Poincar\'e series and Parseval) was
 for. In Draft 9 it was not used anywhere. It was the corrected remnant of

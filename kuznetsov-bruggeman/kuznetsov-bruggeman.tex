@@ -22,8 +22,8 @@
 \newcommand{\eps}{\varepsilon}
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
-\title{On the Kuznetsov--Bruggeman formula for a Hilbert modular surface, revisited\thanks{The original article, entitled \emph{On the Kuznetsov--Bruggeman formula for a Hilbert modular surface having one cusp}, appeared in \emph{Mathematische Zeitschrift} \textbf{203} (1990), 59--104, with an addendum in \textbf{205} (1990), 163. The present revision is based on the 1997 corrected LaTeX transcription and is dated December 4, 2026.}\\[6pt]
-\large Corrected and expanded version (Draft 11)}
+\title{On the Kuznetsov--Bruggeman formula for a Hilbert modular surface, revisited\thanks{The original article, entitled \emph{On the Kuznetsov--Bruggeman formula for a Hilbert modular surface having one cusp}, appeared in \emph{Mathematische Zeitschrift} \textbf{203} (1990), 59--104, with an addendum in \textbf{205} (1990), 163. The present revision is based on the 1997 corrected LaTeX transcription and is dated December 6, 2026.}\\[6pt]
+\large Corrected and expanded version (Draft 12)}
 \author{David Joyner, ChatGPT (OpenAI), and Claude (Anthropic)\\
 \small Correspondence: \texttt{wdjoyner@gmail.com}}
 \date{Original draft: 1990. Corrected and expanded draft: 2026}
@@ -50,10 +50,11 @@ Galois-twisted relative identity turns out to be the untwisted identity
 at the conjugate frequency. Writing the relative coefficient of a
 convolution square as an inner product of Poincar\'e series, we derive
 the spectral expansion from Parseval's identity. We show that the
-continuous spectrum produces no exceptional eigenvalues. An exceptional cuspidal parameter
-would force a zero of the finite Rankin--Selberg \(L\)-function inside
-the critical strip, so the generalized Riemann hypothesis for the finite
-\(L\)-functions would exclude it. We explain how such parameters would
+continuous spectrum produces no exceptional eigenvalues. For an associated cuspidal \(\operatorname{GL}_2\) representation,
+an exceptional parameter forces a gamma-cancelling zero of its finite
+Rankin--Selberg \(L\)-function inside the critical strip. A strengthened
+finite-function version of GRH would exclude this zero. Ordinary GRH
+for the completed function alone does not suffice. We explain how such parameters would
 affect sums of Kloosterman sums. We restate the two estimates of the
 original article and the gap in the second, prove the coefficient bound
 \(|\rho_j(\nu)|\ll_{j,\epsilon}\Nm(\nu)^{1/4+\epsilon}\), and outline
@@ -160,15 +161,206 @@ convergence. For tests in the span of convolution products, the proof
 uses the spectral theory of \(\Xq\) only through its \(L^2\) spectral
 decomposition (Section~\ref{sec:poincare}).
 
-The cuspidal sum in \eqref{eq:main} includes any exceptional
-parameters, that is, parameters \(r_{ij}=i\sigma\) with
-\(0<\sigma<1/2\) and Laplace eigenvalue below \(1/4\). Such a term has
-weight \(1/\cos(\pi\sigma)\) at that place. No exceptional parameter is
-known for \(\Gamma\), and the best bound, \(\sigma\le7/64\), is due to
-Blomer and Brumley \cite{BB11}. Section~\ref{sec:applications} explains
-how these parameters relate to temperedness, to the
-Ramanujan--Selberg conjecture and the generalized Riemann hypothesis,
-and to sums of Kloosterman sums.
+\subsection{How to read the four terms of the formula}\label{sec:four-terms}
+The main formula is an equality between two different descriptions of
+the same relative Fourier coefficient. To distinguish the four
+contributions, write \eqref{eq:main} schematically as
+\[
+ \underbrace{\mathcal C_{\nu,\eta}(h)+\mathcal E_{\nu,\eta}(h)}
+ _{\text{spectral side}}
+ =
+ \underbrace{\mathcal D_{\nu,\eta}(h)+\mathcal K_{\nu,\eta}(h)}
+ _{\text{geometric side}}.
+\]
+These symbols name the four expressions in \eqref{eq:main}, in their
+displayed order. They do not change the normalization of the formula.
+
+\paragraph{The cuspidal term \(\mathcal C_{\nu,\eta}(h)\).}
+A cusp form is an automorphic form whose constant Fourier coefficient
+at every cusp vanishes. The index \(j\) runs over an orthonormal basis
+of joint Laplace eigenfunctions in the cuspidal subspace. The product
+\[
+ \rho_j(\nu)\overline{\rho_j(\eta)}
+\]
+measures the correlation between two Fourier coefficients of the same
+form. The test \(h(r_{1j},r_{2j})\) selects the spectral parameters of
+interest. The hyperbolic cosines in the denominator are spectral
+normalization factors arising from the height integration. When
+\(\nu=\eta\) and \(h\) is positive admissible, every summand is
+nonnegative. This feature lets us bound individual coefficients by
+bounding a weighted sum of their squares.
+
+At a real place the Laplace eigenvalue is
+\[
+ \lambda_{ij}=\frac14+r_{ij}^{\,2}.
+\]
+A real parameter is tempered. An exceptional parameter has the form
+\(r_{ij}=i\sigma\), where \(0<\sigma<1/2\). In that case
+\(\lambda_{ij}=1/4-\sigma^2<1/4\), and the corresponding normalization
+factor is \(1/\cos(\pi\sigma)\). The sum includes both kinds of
+parameters. A mixed parameter is exceptional at just one of the two
+real places. A doubly exceptional parameter is exceptional at both.
+See Section~\ref{sec:bg-fourier} for the classification.
+
+\paragraph{The Eisenstein term \(\mathcal E_{\nu,\eta}(h)\).}
+This is the continuous spectral contribution, also called the
+continuous or noncuspidal term of this formula. The Eisenstein series
+are generalized eigenfunctions obtained from functions on the cusp.
+They replace the discrete index \(j\) by a real parameter \(r\) and
+an integer \(k\). The integer labels a Fourier mode in the periodic
+logarithmic ratio of the two heights, imposed by the unit group.
+Their Fourier constants are \(b_\nu(1/2+ir,k)\), in place of
+\(\rho_j(\nu)\). Their two spectral parameters are
+\[
+ R_+=r+\kappa_k,\qquad R_-=r-\kappa_k,\qquad
+ \kappa_k=\frac{\pi k}{2\log\eps}.
+\]
+Both parameters are real. The measure \(d\mu(r,k)\) specifies the
+normalization of integration over the continuous spectrum.
+Section~\ref{sec:continuous} computes both the Fourier constants and
+this measure explicitly.
+
+The full \(L^2\) spectral decomposition has a third part, the residual
+spectrum, in addition to the cuspidal and continuous parts. It consists
+of square-integrable residues of Eisenstein series. Here it consists
+only of constants (Proposition~\ref{prop:residual}). Since both Fourier
+frequencies in \eqref{eq:main} are nonzero, the residual contribution
+vanishes. Thus the full spectral decomposition has three parts, but
+only two appear on the left side of the formula.
+
+\paragraph{The diagonal term \(\mathcal D_{\nu,\eta}(h)\).}
+The diagonal arises from translation double cosets whose lower-left
+matrix entry is zero. The Fourier frequencies must match up to a
+square unit:
+\[
+ \eta\in\OO^{\times2}\nu.
+\]
+The remaining integral is taken against the product of the
+one-place spherical Plancherel densities, with the normalization
+in \eqref{eq:main}. It contains no cusp-form Fourier coefficients,
+Eisenstein coefficients, or Kloosterman sums. In diagonal
+mean-square applications it supplies the candidate main term.
+Establishing an asymptotic also requires bounds for the other terms.
+
+\paragraph{The Kloosterman term \(\mathcal K_{\nu,\eta}(h)\).}
+This is the off-diagonal geometric contribution, coming from the
+translation double cosets with nonzero lower-left entry \(c\).
+Each modulus contributes the arithmetic factor
+\(S(\nu,\eta;c)/|\Nm(c)|\) multiplied by the analytic factor
+\[
+ (\mathcal H\otimes\mathcal H)h(X_1,X_2),
+ \qquad X_i=\frac{2\pi\sqrt{\nu_i\eta_i}}{|c_i|}.
+\]
+The Kloosterman sum is a finite exponential sum over invertible residue
+classes modulo \(c\). The Bessel transform weights these sums according
+to the spectral test. The local transform is derived in
+Section~\ref{sec:local-transform}. Off-diagonal here refers to
+\(c\ne0\), not to \(\nu\ne\eta\). This term is present even when
+\(\nu=\eta\).
+
+\begin{example}
+Let \(K=\mathbb Q(\sqrt2)\), \(\eps=1+\sqrt2\), and \(\nu=1\).
+For \(\eta=3+2\sqrt2=\eps^2\) the diagonal is present even though
+the two frequencies are unequal. For \(\eta=2\) it vanishes,
+because their norms differ. In both cases the Kloosterman term is
+still a sum over nonzero moduli, and both spectral contributions
+are still part of the identity. For \(\eta=\nu=1\), the spectral
+terms are nonnegative for a positive admissible test.
+\end{example}
+
+\subsection{Which conjectures affect which terms?}\label{sec:conjecture-terms}
+The identity \eqref{eq:main} does not require a conjecture. Conjectures
+enter when we seek more information about its spectral parameters,
+Fourier coefficients, scattering poles, or cancellation among the
+arithmetic sums.
+
+\paragraph{Cuspidal term: Ramanujan--Selberg at the real places.}
+The conjecture asserts that every cuspidal parameter \(r_{ij}\) is
+real. In other words, it excludes both mixed and doubly exceptional
+forms. No exceptional parameter is known here. The bound
+\(\sigma\le7/64\) is due to Blomer and Brumley \cite{BB11}.
+The conjecture would remove the exceptional part of \(\mathcal C\),
+but would not remove the tempered cuspidal spectrum. It would also
+remove the need to check positivity at exceptional cuspidal
+parameters in the spectral argument for nonzero frequencies.
+The stated sufficient test class in Theorem~\ref{thm:main} is unchanged.
+
+\paragraph{Cuspidal term: Ramanujan--Petersson at the finite places.}
+For a Hecke eigenform with unitary normalization, this conjecture
+asserts that the two Satake parameters at an unramified prime
+have absolute value one. It controls the size of the Hecke-normalized
+Fourier coefficients, rather than the locations of the Laplace
+eigenvalues. In the Hecke setting of Section~\ref{sec:coefficient-bound},
+it would give the bound
+\[
+ |\rho_j(\nu)|\ll_{j,\epsilon}\Nm(\nu)^\epsilon .
+\]
+The real-place and finite-place assertions are the two aspects
+of the generalized Ramanujan conjecture. Neither alone gives
+the other as a consequence of the sum formula.
+
+\paragraph{Cuspidal term: a strengthened GRH.}
+For an associated cuspidal \(\operatorname{GL}_2\) representation
+\(\pi\) under the hypotheses of Section~\ref{sec:exc-L}, an exceptional
+parameter \(i\sigma\) forces
+\[
+ L(2\sigma,\pi\times\widetilde\pi)=0,
+ \qquad 0<2\sigma\le 7/32<1/2.
+\]
+This is a zero of the finite Rankin--Selberg \(L\)-function
+required to cancel a gamma-factor pole. A strengthened GRH excluding
+\emph{all} finite-function zeros off the critical line within the
+critical strip would therefore exclude the exceptional parameter.
+Ordinary GRH for the nontrivial zeros of the completed \(L\)-function
+does not give this implication: a gamma-forced zero can cancel the
+pole without leaving a zero of the completion. Extending the
+conditional statement to the whole cuspidal sum uses the passage
+to associated \(\operatorname{GL}_2\) representations.
+Section~\ref{sec:exc-L} gives the local argument and its hypotheses.
+
+\paragraph{Eisenstein term: GRH for Hecke \(L\)-functions.}
+The continuous spectrum is already tempered at both real places.
+Its Fourier constants involve the reciprocal of
+\(L(1+2ir,\chi_{-k})\), so bounds for these Hecke \(L\)-functions
+are relevant to estimates of \(\mathcal E\). Their zeros in the
+critical strip also determine poles of the meromorphically
+continued scattering coefficient \(C_k(s)\). Under GRH these
+poles lie on \(\Re s=1/4\), as explained in
+Section~\ref{sec:constant-term}. They are scattering resonances,
+not exceptional cuspidal eigenvalues, and they are not extra
+terms of \eqref{eq:main}. The continuous contribution does not
+vanish under GRH.
+
+\paragraph{Diagonal term: no conjecture is needed.}
+The explicit unit-square indicator and Plancherel integral are
+unchanged by the conjectures above. In a weighted Weyl law, the
+diagonal predicts the leading asymptotic. Proving that the other
+contributions are smaller is a separate analytic problem.
+
+\paragraph{Kloosterman term: cancellation conjectures.}
+The Linnik--Selberg conjecture concerns cancellation between
+Kloosterman sums as the modulus varies. It is stronger than merely
+bounding each sum separately by a Weil-type bound.
+In the Hilbert modular setting we must specify a finite region
+in both norm and aspect ratio, or in both real embeddings, because
+unit associates have the same norm. See \cite{BMP03} and
+Section~\ref{sec:exc-kloosterman}. A real-place Ramanujan--Selberg
+hypothesis removes possible exceptional growth contributions
+from the spectral expression for arithmetic sums. It does not
+supply the missing estimates for the tempered spectrum, inversion
+of test functions, sign classes, or boundary strips. In particular
+the historical exponent \(1/6\) does not follow merely by
+assuming that conjecture.
+
+The direction in which we use \eqref{eq:main} depends on the question.
+To estimate Fourier coefficients or spectral density, we choose \(h\)
+to localize the spectral side and bound the arithmetic side.
+To estimate sums of Kloosterman sums, we instead seek a spectral test
+whose Bessel transform approximates a desired arithmetic weight.
+The latter direction requires an appropriate inversion or
+approximation argument within a justified test class.
+
+
 
 \begin{remark}[Comparison with the classical formula]\label{rem:classical}
 The same computation with one real place, \(V=1\), and frequencies
@@ -198,21 +390,22 @@ Proposition~\ref{prop:coefficient} proves the bound
 Sections~\ref{sec:weyl-plan}--\ref{sec:kloosterman-plan} outline proofs
 of repaired forms of the others.
 
-Two conjectures would change these statements, and only in specific
-places.
+The two Ramanujan conjectures discussed in
+Section~\ref{sec:conjecture-terms} would change the estimates of the
+original article in the following specific ways.
 \begin{itemize}
 \item The \emph{Ramanujan--Selberg conjecture} at the real places says
-that every parameter \(r_{ij}\) is real. It follows from GRH for the
-finite Rankin--Selberg \(L\)-functions (Section~\ref{sec:exc-L}). If it
-holds, the cuspidal sum in \eqref{eq:main} has no exceptional terms, and
-a positive test need only be nonnegative at real parameters. In the
+that every parameter \(r_{ij}\) is real. Under the hypotheses of Section~\ref{sec:exc-L}, it follows from
+the strengthened finite-function version of GRH for the
+Rankin--Selberg \(L\)-functions. If it holds, the cuspidal sum in
+\eqref{eq:main} has no exceptional terms. In the
 Kloosterman-sum estimate of the original article, the sum over
 exceptional forms and the 1997 hypothesis on mixed parameters both drop
 out, leaving the conditional bound \((T_1T_2)^{1/6+\epsilon}\) for the
 box sum of Section~\ref{sec:estimates-1990}. This does not by
-itself prove that bound. The method of Section~\ref{sec:kloosterman-plan}
-reaches the exponent \(1/4\), where exceptional terms are already
-absorbed without any hypothesis, and the exponent \(1/6\) also needs
+itself prove that bound. The outline of Section~\ref{sec:kloosterman-plan}
+suggests the exponent \(1/4\), at which the proposed bounds absorb
+the exceptional terms without an additional hypothesis, and the exponent \(1/6\) also needs
 cancellation along boundary strips.
 \item The \emph{Ramanujan--Petersson conjecture} at the finite places
 would improve Proposition~\ref{prop:coefficient} to
@@ -2087,7 +2280,8 @@ like \(e^{-t/2}\) when \(r\) is real and like \(e^{-(1/2-\sigma)t}\) in
 the complementary series. Thus exactly the principal series is tempered.
 The same dichotomy appears in the Fourier coefficients
 \eqref{eq:cusp-coeff}. As \(y\to0\), the function \(K_{ir}(y)\) stays
-bounded and oscillates when \(r\) is real, whereas
+bounded and oscillates when \(r\) is real and nonzero (at \(r=0\)
+it grows logarithmically), whereas
 \(K_\sigma(y)\sim\frac12\Gamma(\sigma)(y/2)^{-\sigma}\) grows.
 
 The \emph{Ramanujan--Selberg conjecture} for \(\Gamma\) at the real
@@ -2136,9 +2330,10 @@ standard accounts rather than from the original papers.
 \end{remarkyear}
 
 \subsection{Exceptional parameters and \texorpdfstring{\(L\)}{L}-functions}\label{sec:exc-L}
-Ruling out every exceptional term in Theorem~\ref{thm:main} follows from
-the generalized Riemann hypothesis for the finite Rankin--Selberg
-\(L\)-functions \(L(w,\pi\times\widetilde\pi)\). Indeed, suppose that
+For a cusp form with an associated \(\operatorname{GL}_2\)
+representation as specified below, a strengthened finite-function
+version of GRH for \(L(w,\pi\times\widetilde\pi)\) rules out exceptional
+parameters. Ordinary GRH for the completed function is not sufficient. Indeed, suppose that
 \(r_1=i\sigma\) with \(0<\sigma<1/2\). The gamma factor of
 \(L(w,\pi\times\widetilde\pi)\) at the first real place has a pole at
 \(w=2\sigma\). The completed \(L\)-function has no pole there, so the
@@ -2202,8 +2397,8 @@ If the exceptional place has odd type, the poles of
 \(\Gamma_\R(w+1-\sigma)\) lie at \(w=\sigma-1<0\), and no zero is forced in
 the critical strip. This is why we lead with \eqref{eq:forced-rs}.
 
-We call such zeros \emph{gamma-forced}. They lie inside the critical
-strip, unlike the trivial zeros of \(\zeta\). The completed function
+We call such zeros \emph{gamma-forced}. In the present exceptional-parameter argument they lie inside the
+critical strip, unlike the familiar trivial zeros of \(\zeta\). The completed function
 vanishes at a gamma-forced zero exactly when the order of vanishing of
 the finite function there exceeds the order of the gamma pole. If both
 real places are exceptional with the same \(\sigma\), the orders add.
@@ -2216,14 +2411,15 @@ type, \eqref{eq:forced-standard} gives \(L(1/10,\pi)=0\) as well.
 \end{example}
 
 \paragraph{Two forms of the generalized Riemann hypothesis.}
-The generalized Riemann hypothesis can be stated for the completed
-function or for the finite function, and the two statements differ
-exactly at gamma-forced zeros.
+We distinguish ordinary GRH for the nontrivial zeros of the completed
+function from a stronger, explicitly defined assertion about every
+zero of the finite function in the open critical strip. This distinction
+matters at gamma-forced zeros.
 \begin{itemize}
 \item \emph{GRH for the completed function} asserts that every zero of
-\(\Lambda(w,\pi)\) lies on \(\Re w=1/2\). It says nothing about
-\(\sigma\), because at a gamma-forced zero the completed function is
-typically finite and nonzero.
+\(\Lambda(w,\pi)\) lies on \(\Re w=1/2\). This assertion alone does not exclude \(\sigma>0\), since cancellation
+of a gamma pole by a finite-function zero can leave a nonzero
+completed value.
 \item \emph{GRH for the finite function} asserts that every zero of
 \(L(w,\pi)\) with \(0<\Re w<1\) lies on \(\Re w=1/2\). This is
 stronger, since a gamma-forced zero lies in the open strip.
@@ -2231,10 +2427,12 @@ stronger, since a gamma-forced zero lies in the open strip.
 The second form has a direct consequence. Applied to
 \(L(w,\pi\times\widetilde\pi)\), it places the zero \eqref{eq:forced-rs}
 on the critical line, so \(2\sigma=1/2\) and \(\sigma=1/4\). The
-Gelbart--Jacquet bound \(\sigma<1/4\) excludes this. Hence GRH for the
-finite Rankin--Selberg \(L\)-functions of the cusp forms on \(\Gamma\)
-implies the Ramanujan--Selberg conjecture at the real places, with no
-parity hypothesis. Conversely, if the Ramanujan--Selberg conjecture
+Gelbart--Jacquet bound \(\sigma<1/4\) excludes this. Hence the strengthened finite-function GRH for the
+Rankin--Selberg \(L\)-functions implies real-place temperedness for
+the associated cuspidal representations under consideration, with no
+parity hypothesis. The conclusion for every cusp form on \(\Gamma\)
+requires the corresponding passage to \(\operatorname{GL}_2\) for the
+whole cuspidal spectrum. Conversely, if the Ramanujan--Selberg conjecture
 holds, every gamma pole lies in \(\Re w\le0\), and the two formulations
 coincide. Compare the discussion of trivial zeros in
 \cite[Chapter~5]{IK04}.
@@ -2711,9 +2909,9 @@ product of Poincar\'e series. Parseval's identity then proves the
 spectral expansion, so that for these tests the formula rests on the
 \(L^2\) spectral decomposition alone.
 Section~\ref{sec:applications} locates the exceptional spectrum in the
-formula. It records the known bound \(\sigma\le7/64\), and shows that
-GRH for the finite Rankin--Selberg \(L\)-functions would exclude
-exceptional parameters. Proposition~\ref{prop:residual} shows that the
+formula. It records the known bound \(\sigma\le7/64\), and explains the conditional exclusion of exceptional parameters by
+strengthened finite-function GRH for the Rankin--Selberg \(L\)-functions
+under the hypotheses of Section~\ref{sec:exc-L}. Proposition~\ref{prop:residual} shows that the
 continuous spectrum contributes no exceptional eigenvalues.
 Proposition~\ref{prop:coefficient} recovers the coefficient bound of the
 original article in the \(\nu\)-aspect. The other two estimates of that
@@ -2722,16 +2920,17 @@ and~\ref{sec:kloosterman-plan} outline how they might be, and suggest
 that the Kloosterman-sum estimate should be stated with the exponent
 \(1/4\).
 
-The conjectures of Section~\ref{sec:ramanujan} would affect these
-results as follows. Under the Ramanujan--Selberg conjecture at the real
-places, which GRH for the finite Rankin--Selberg \(L\)-functions
-implies, the formula has no exceptional terms, and the Kloosterman-sum
+Section~\ref{sec:conjecture-terms} identifies the four contributions
+to the formula and the conjectures relevant to each. The conjectures
+of Section~\ref{sec:ramanujan} would affect the applications as follows. Under the Ramanujan--Selberg conjecture at the real places,
+the formula has no exceptional cuspidal terms, and the Kloosterman-sum
 estimate of the original article takes the conditional form
 \((T_1T_2)^{1/6+\epsilon}\), without its sum over exceptional forms or
-the 1997 hypothesis. At the exponent \(1/4\) of the repaired plan the
-exceptional terms are absorbed unconditionally, so the conjecture gains
-nothing there; the exponent \(1/6\) would still need cancellation along
-the boundary strips. The Ramanujan--Petersson conjecture would improve
+the 1997 hypothesis. At the exponent \(1/4\) of the repaired plan the proposed bounds
+would absorb exceptional terms without an extra hypothesis. This is
+part of the outline, not an established estimate. The exponent
+\(1/6\) would still need additional analytic work, including
+cancellation along the boundary strips. The Ramanujan--Petersson conjecture would improve
 Proposition~\ref{prop:coefficient} from \(\Nm(\nu)^{1/4+\epsilon}\) to
 \(\Nm(\nu)^{\epsilon}\); for Hecke eigenforms the Blomer--Brumley bound
 already gives \(\Nm(\nu)^{7/64+\epsilon}\).
@@ -2777,8 +2976,14 @@ The adele ring \(\mathbb A_K\) is the restricted direct product of the completio
 \item[Admissible test function.]
 An admissible test function is a function satisfying the test-function hypotheses of a specified sum formula. A positive admissible test for Theorem~\ref{thm:main} is the Selberg transform of a smooth compactly supported bi-radial profile that is nonnegative on the unitary joint spectrum. The test space of that theorem is the finite complex linear span of these positive admissible tests.
 
+\item[Archimedean gamma factor.]
+An archimedean gamma factor is a local factor in the completion of an automorphic \(L\)-function at an infinite place. For a real place it is a product of shifted copies of \(\Gamma_\R(w)=\pi^{-w/2}\Gamma(w/2)\) in the unitary normalization used here.
+
 \item[Archimedean place.]
 An archimedean place of a number field \(K\) is an equivalence class of embeddings \(K\hookrightarrow\mathbb C\), where an embedding and its complex conjugate are equivalent. A real place is an archimedean place represented by an embedding into \(\mathbb R\).
+
+\item[Arithmetic side.]
+The arithmetic side of a Kuznetsov--Bruggeman formula is the geometric side expressed in terms of an explicit diagonal contribution and Bessel-weighted exponential sums over arithmetic moduli.
 
 \item[Associate.]
 Nonzero elements \(c,c'\in\OO\) are associates if \(c'=vc\) for some unit \(v\in\OO^\times\), or equivalently if \((c')=(c)\).
@@ -2804,11 +3009,23 @@ The modified Bessel function \(K_\alpha(x)\) is the solution of \(x^2f''+xf'-(x^
 \item[Bi-radial profile.]
 A bi-radial profile is a function \(p(u_1,u_2)\) defining a kernel on \(\HH^2\) by its dependence on the two point-pair invariants. A separable bi-radial profile is one of the form \(p_1(u_1)p_2(u_2)\).
 
+\item[Boundary strip.]
+A boundary strip of a rectangular summation region is the subset within a specified width of one of its sides.
+
+\item[Cancellation.]
+Cancellation in a sum of complex numbers \(a_m\) is the reduction in the size of \(\left|\sum_m a_m\right|\) relative to \(\sum_m|a_m|\) caused by their different phases. A cancellation estimate is a bound improving on the corresponding triangle-inequality estimate.
+
 \item[Class number.]
 The class number is the cardinality of the group of nonzero fractional ideals modulo principal fractional ideals. Class number one is the condition that every fractional ideal is principal.
 
+\item[Complementary series.]
+The spherical complementary series of \(\operatorname{PSL}_2(\mathbb R)\) consists of the unitary spherical representations with parameter \(r=i\sigma\), \(0<\sigma<1/2\), and Laplace eigenvalue \(1/4-\sigma^2\in(0,1/4)\). They are unitary but not tempered.
+
 \item[Completed (L)-function.]
 A completed \(L\)-function is the finite \(L\)-function multiplied by its archimedean gamma factors and a conductor factor, in a specified normalization. Examples are \eqref{eq:standard-completion} and \eqref{eq:scattering-completed}.
+
+\item[Continuous spectral measure.]
+The continuous spectral measure is the measure used to integrate the generalized spectral coefficients in a spectral decomposition. In the incoming-normalized Eisenstein expansion here it is counting measure in \(k\in\Z\) times \(dr/(16\pi\sqrt D\log\eps)\), as in \eqref{eq:dmu}.
 
 \item[Continuous spectrum.]
 The continuous spectrum of a self-adjoint operator is the set of spectral values for which the shifted operator is injective with dense, non-surjective range. In a spectral decomposition, the continuous spectral subspace is the part with non-atomic spectral measure. The Eisenstein contribution here is the continuous part indexed by \(r\in\mathbb R\) and \(k\in\mathbb Z\).
@@ -2822,6 +3039,9 @@ For functions on a unimodular group with Haar measure \(dg\), convolution is \((
 \item[Covolume.]
 The covolume of a lattice is the Euclidean volume of a fundamental parallelepiped, equivalently the absolute determinant of a lattice basis in orthonormal coordinates. Here \(V\) denotes the covolume of the lattice \(a\mapsto(a,\bar a)\) of \(\OO\).
 
+\item[Critical line and critical strip.]
+For an \(L\)-function in unitary normalization the critical line is \(\Re w=1/2\), and the open critical strip is \(0<\Re w<1\).
+
 \item[Cusp form.]
 A cusp form is an automorphic form whose constant Fourier coefficient vanishes at every cusp. For the one-cusp quotient, the condition is \(\int_{\mathcal D} f(x+iy)\,dx=0\) at every positive pair of heights \(y\).
 
@@ -2830,6 +3050,17 @@ The cusp stabilizer \(\Gamma_\infty\) is the subgroup of \(\Gamma\) fixing \([1:
 
 \item[Cusp.]
 A cusp of the Hilbert modular quotient is a \(\Gamma\)-orbit of rational boundary points in \(\mathbb P^1(K)\). The cusp at infinity is the orbit of \([1:0]\).
+
+\item[Cuspidal spectrum.]
+The cuspidal spectrum is the part of the automorphic spectral decomposition carried by square-integrable cusp forms. The cuspidal subspace here is the closed span of the orthonormal joint eigenfunctions \(f_j\) of Section~\ref{sec:bg-fourier}.
+
+\item[Cuspidal term.]
+The cuspidal term \(\mathcal C_{\nu,\eta}(h)\) is the first contribution in \eqref{eq:main}, the weighted sum over the orthonormal cuspidal basis:
+\[
+ \mathcal C_{\nu,\eta}(h)=
+ \sum_j\frac{h(r_{1j},r_{2j})\rho_j(\nu)\overline{\rho_j(\eta)}}
+ {\cosh(\pi r_{1j})\cosh(\pi r_{2j})}.
+\]
 
 \item[Dedekind zeta function.]
 The Dedekind zeta function is the meromorphic continuation of
@@ -2840,7 +3071,13 @@ The Dedekind zeta function is the meromorphic continuation of
 where the sum is over nonzero integral ideals of \(\OO\).
 
 \item[Diagonal term.]
-The geometric diagonal term is the contribution from translation double cosets with lower-left entry zero. The diagonal index in this paper is \(\eta\in\OO^{\times2}\nu\); the integrated profile-normalized diagonal term is \(p(0,0)\mathbf1_{\eta\in\OO^{\times2}\nu}/(4V)\).
+The diagonal term \(\mathcal D_{\nu,\eta}(h)\) is the contribution of translation double cosets with lower-left entry zero. In \eqref{eq:main} it is
+\[
+ \frac{4\mathbf1_{\eta\in\OO^{\times2}\nu}}{\pi^4V}
+ \int_0^\infty\!\!\int_0^\infty h(r_1,r_2)
+ \prod_{i=1}^2r_i\tanh(\pi r_i)\,dr_1\,dr_2 .
+\]
+The diagonal indicator is one exactly when the frequencies are in the same unit-square orbit and zero otherwise.
 
 \item[Different and inverse different.]
 The inverse different is the fractional ideal
@@ -2858,6 +3095,12 @@ The dominated convergence theorem asserts convergence of integrals for pointwise
 \item[Double coset.]
 For subgroups \(H_1,H_2\) of \(G\), the double coset of \(g\in G\) is \(H_1gH_2=\{h_1gh_2:h_i\in H_i\}\). The double-coset space is denoted \(H_1\backslash G/H_2\).
 
+\item[Doubly exceptional parameter.]
+A doubly exceptional joint cuspidal parameter is a pair \((i\sigma_1,i\sigma_2)\) with \(0<\sigma_i<1/2\) at both real places.
+
+\item[Eisenstein coefficient.]
+The Eisenstein Fourier constant \(b_\nu(s,k)\) is the scalar multiplying the product of modified Bessel functions and \(\sqrt{y_1y_2}\) in the nonzero Fourier coefficient of \(E(z,s,k)\). Its explicit normalization is \eqref{eq:b}.
+
 \item[Eisenstein series.]
 The Eisenstein series at infinity is the meromorphic continuation of the coset sum
 \[
@@ -2868,8 +3111,26 @@ The Eisenstein series at infinity is the meromorphic continuation of the coset s
 \]
 initially for \(\Re s>1\).
 
+\item[Eisenstein term (continuous term).]
+The Eisenstein term \(\mathcal E_{\nu,\eta}(h)\) is the second contribution in \eqref{eq:main}:
+\[
+ \sum_{k\in\Z}\int_\R
+ \frac{h(R_+,R_-) b_\nu(1/2+ir,k)\overline{b_\eta(1/2+ir,k)}}
+ {\cosh(\pi R_+)\cosh(\pi R_-)}\,d\mu(r,k).
+\]
+It is the continuous spectral contribution associated with the cusp.
+
+\item[Exceptional contribution.]
+The exceptional contribution is the subsum of the cuspidal term indexed by joint parameters having at least one exceptional coordinate. The mixed and doubly exceptional contributions are its two disjoint parts.
+
 \item[Exceptional eigenvalue.]
 An exceptional cuspidal eigenvalue is a cuspidal eigenvalue \(\lambda_i\) of a coordinate Laplacian satisfying \(0<\lambda_i<1/4\). Its spectral parameter is \(r_i=\pm i\sigma_i\) with \(0<\sigma_i<1/2\) and \(\lambda_i=1/4-\sigma_i^2\).
+
+\item[Finite \(L\)-function.]
+The finite \(L\)-function of an automorphic representation is the Euler product over the nonarchimedean places, continued analytically from its region of absolute convergence. It omits the archimedean gamma factors and conductor factor of the completed function.
+
+\item[Finite place.]
+A finite (nonarchimedean) place of \(K\) is a place associated with a nonzero prime ideal \(\mathfrak p\) of \(\OO\). Its completion is the local field \(K_\mathfrak p\), with residue-field cardinality \(\Nm(\mathfrak p)\).
 
 \item[Fourier character and frequency lattice.]
 A Fourier character of the horizontal torus \(\mathbb R^2/\OO\) is the continuous homomorphism \(e_\nu(x)=\exp(\pi i(\nu x_1+\bar\nu x_2))\) into the unit circle. The frequency lattice in this convention is \(L=2\mathfrak d^{-1}\).
@@ -2885,6 +3146,9 @@ For \(\nu\ne0\), the Fourier constant \(\rho_j(\nu)\) is the scalar in
  \prod_{i=1}^2 K_{ir_{ij}}(\pi|\nu_i|y_i).
 \]
 
+\item[Fourier correlation.]
+The Fourier correlation at a pair of frequencies \((\nu,\eta)\) for a cusp form \(f_j\) is the product \(\rho_j(\nu)\overline{\rho_j(\eta)}\). Its diagonal specialization is the squared modulus \(|\rho_j(\nu)|^2\).
+
 \item[Fundamental unit.]
 A fundamental unit of a real quadratic field is a unit \(\eps>1\) that generates \(\OO^\times/\{\pm1\}\). The unit group is then \(\{\pm\eps^m:m\in\mathbb Z\}\).
 
@@ -2893,9 +3157,6 @@ Galois conjugation is the nonidentity \( \mathbb Q\)-automorphism \(a+b\sqrt D\m
 
 \item[Gamma-forced zero.]
 A gamma-forced zero is a zero of a finite \(L\)-function required to cancel a pole of an archimedean gamma factor at a point where the completed function is holomorphic. When temperedness at the real places fails, such a zero can lie inside the critical strip.
-
-\item[Complementary series.]
-The spherical complementary series of \(\operatorname{PSL}_2(\mathbb R)\) consists of the unitary spherical representations with parameter \(r=i\sigma\), \(0<\sigma<1/2\), and Laplace eigenvalue \(1/4-\sigma^2\in(0,1/4)\). They are unitary but not tempered.
 
 \item[Generalized Ramanujan conjecture.]
 For cuspidal automorphic representations of \(\operatorname{GL}_n\) with unitary central character, the generalized Ramanujan conjecture is the assertion of temperedness at every place. Its spherical real-place specialization for \(\operatorname{GL}_2\) asserts that the two local unitary Langlands exponents have real part zero.
@@ -2917,6 +3178,9 @@ for unitary \(\chi\), where \(\mathfrak p\) runs over nonzero prime ideals.
 \item[Hecke character.]
 A Hecke character is a continuous homomorphism \(\mathbb A_K^\times/K^\times\to\mathbb C^\times\). The unramified unitary ideal characters in this paper are \(\chi_k((c))=|c/\bar c|^{2i\kappa_k}\) with \(k\in\mathbb Z\).
 
+\item[Hecke eigenform.]
+A Hecke eigenform is an automorphic form that is an eigenfunction of the chosen commuting Hecke operators. A Hecke-normalized coefficient is a coefficient expressed in a normalization in which the Hecke eigenvalues determine the unramified local factors.
+
 \item[Height and height cutoff.]
 The height of \(z=x+iy\in\HH\) is \(y=\Im z\). A height cutoff is a restriction of a height variable, or its rescaling, to a compact interval \([\delta,M]\subset(0,\infty)\).
 
@@ -2937,6 +3201,15 @@ For \(\nu,\eta\in L\) and nonzero \(c\in\OO\), the Kloosterman sum is
 \]
 Here \(d^{-1}\) denotes the multiplicative inverse in the residue ring.
 
+\item[Kloosterman term (off-diagonal term).]
+The Kloosterman term \(\mathcal K_{\nu,\eta}(h)\) is the fourth contribution in \eqref{eq:main}:
+\[
+ \frac1{V^2}\sum_{c\in(\OO\setminus\{0\})/\{\pm1\}}
+ \frac{S(\nu,\eta;c)}{|\Nm(c)|}
+ (\mathcal H\otimes\mathcal H)h(X_1,X_2).
+\]
+Its indexing condition is \(c\ne0\), independently of whether the two frequencies agree.
+
 \item[Kuznetsov--Bruggeman formula.]
 A Kuznetsov--Bruggeman formula is a relative trace identity equating spectrally weighted products of automorphic Fourier coefficients with a diagonal term and a sum of Kloosterman sums weighted by Bessel transforms. The spherical version and normalization used here are those of Theorem~\ref{thm:main}.
 
@@ -2952,8 +3225,17 @@ A spherical Maass form on \(\Gamma\backslash\HH^2\) is a smooth \(\Gamma\)-invar
 \item[Mellin transform.]
 The Mellin transform is \(\mathcal Mf(w)=\int_0^\infty f(x)x^{w-1}\,dx\), defined in the region of convergence of the integral.
 
+\item[Mixed parameter.]
+A mixed joint cuspidal parameter is a pair having one real coordinate and one exceptional coordinate \(i\sigma\) with \(0<\sigma<1/2\).
+
 \item[Modulus, norm, and aspect ratio.]
 A modulus \(c\) in the Kloosterman sum is a nonzero element of \(\OO\) considered modulo sign. Its field norm is \(\Nm(c)=c\bar c\), its absolute norm is \(|c\bar c|\), and its aspect ratio is \(|c/\bar c|\). The norm of a nonzero integral ideal \(\mathfrak a\) is \(\Nm(\mathfrak a)=|\OO/\mathfrak a|\).
+
+\item[Noncuspidal spectrum.]
+The noncuspidal spectrum is the orthogonal complement of the cuspidal subspace in the automorphic \(L^2\) decomposition. In this setting it comprises the continuous Eisenstein subspace and the residual subspace.
+
+\item[Norm-aspect-ratio region.]
+A norm-aspect-ratio region is a set of moduli defined by simultaneous restrictions on \(|\Nm(c)|\) and \(|c/\bar c|\). A typical dyadic region is given by \(C\le|\Nm(c)|<2C\) and \(A\le|c/\bar c|<B\) for positive \(A<B\).
 
 \item[Orbital integral.]
 An orbital integral in a trace formula is an integral of a kernel associated with an orbit of the relevant group action. The relative orbital integral at a nonzero translation double coset in this paper is
@@ -2979,17 +3261,20 @@ The point-pair invariant is \(u(z,w)=|z-w|^2/(\Im z\,\Im w)\). A radial profile 
 \item[Positive spectral test.]
 A positive spectral test is a profile whose Selberg multiplier \(h(r_1,r_2)\) is real and nonnegative on the unitary joint spectrum.
 
-\item[Ramanujan--Petersson conjecture.]
-The Ramanujan--Petersson conjecture for a cuspidal Hecke eigenform asserts that its Satake parameters at every unramified finite prime have absolute value one.
-
-\item[Ramanujan--Selberg conjecture.]
-The Ramanujan--Selberg conjecture for \(\Gamma\) asserts that every cuspidal spectral parameter at every real place is real, so that every cuspidal Laplace eigenvalue is at least \(1/4\).
+\item[Principal series (unitary spherical).]
+At a real place the unitary spherical principal series consists of the spherical unitary representations with real parameter \(r\), corresponding here to Laplace eigenvalue \(1/4+r^2\).
 
 \item[Ramanujan sum.]
 The number-field Ramanujan sum used here is
 \[
  G_\nu(c)=\sum_{d\in(\OO/(c))^\times}e_{-\nu}(d/c).
 \]
+
+\item[Ramanujan--Petersson conjecture.]
+The Ramanujan--Petersson conjecture for a cuspidal Hecke eigenform asserts that its Satake parameters at every unramified finite prime have absolute value one.
+
+\item[Ramanujan--Selberg conjecture.]
+The Ramanujan--Selberg conjecture for \(\Gamma\) asserts that every cuspidal spectral parameter at every real place is real, so that every cuspidal Laplace eigenvalue is at least \(1/4\).
 
 \item[Rankin--Selberg (L)-function.]
 The Rankin--Selberg \(L\)-function \(L(w,\pi\times\pi')\) is the finite Euler product of the local tensor-product \(L\)-factors of two automorphic representations of general linear groups. At an unramified prime the factor is \(\prod_{a,b}(1-\alpha_a\beta_b\Nm(\mathfrak p)^{-w})^{-1}\), where \(\alpha_a,\beta_b\) are the two sets of Satake parameters.
@@ -3000,8 +3285,14 @@ A relative trace formula is a spectral-geometric identity for a kernel integrate
 \item[Residual spectrum.]
 The residual spectral subspace is the discrete spectral subspace generated by square-integrable residues of Eisenstein series, rather than by cusp forms.
 
+\item[Residual term.]
+The residual term of a relative Fourier trace formula is the sum of the spectral contributions of an orthonormal basis of the residual subspace, weighted by the test function and the corresponding Fourier coefficients. In \eqref{eq:main} it is identically zero, since the residual subspace is constant and the frequencies are nonzero.
+
 \item[Ring of integers.]
 The ring of integers \(\OO\) is the subring of \(K\) consisting of elements integral over \(\mathbb Z\), that is, roots of monic polynomials with integer coefficients.
+
+\item[Same-sign Bessel transform.]
+The same-sign Bessel transform is the Kuznetsov integral transform for a pair of Fourier frequencies of the same sign at a real place, expressed using \(J_{2ir}\) in \eqref{eq:HH}. Its opposite-sign counterpart uses modified Bessel functions.
 
 \item[Satake parameters.]
 The Satake parameters of an unramified local representation of \(\operatorname{GL}_n\) are the eigenvalues, counted with multiplicity, of its semisimple complex Satake conjugacy class in the dual group \(\operatorname{GL}_n(\mathbb C)\).
@@ -3025,14 +3316,26 @@ The one-place Selberg transform is the function
 \]
 where \(Q\) is the Abel transform of \(p\). The two-place Selberg transform is the application of the corresponding one-place transforms in both variables.
 
+\item[Spectral test function.]
+A spectral test function is the multiplier \(h(r_1,r_2)\) weighting joint spectral parameters in a sum formula. In Theorem~\ref{thm:main} it belongs to the stated span of positive admissible tests.
+
+\item[Spectral weight.]
+A cuspidal spectral weight at a pair of frequencies is the Fourier correlation divided by the normalization factors \(\cosh(\pi r_{1j})\cosh(\pi r_{2j})\); a test-weighted spectral contribution includes the additional multiplier \(h(r_{1j},r_{2j})\).
+
 \item[Spherical.]
 A spherical vector is a vector invariant under the chosen maximal compact subgroup. A spherical representation is one containing a nonzero spherical vector. At a real place here the subgroup is the rotation group \(\operatorname{PSO}(2)\).
 
 \item[Standard automorphic (L)-function.]
 The standard \(L\)-function \(L(w,\pi)\) of an automorphic representation of \(\operatorname{GL}_n\) is the finite Euler product of its standard local \(L\)-factors. At an unramified prime the factor is \(\prod_a(1-\alpha_a\Nm(\mathfrak p)^{-w})^{-1}\), with \(\alpha_a\) the local Satake parameters.
 
+\item[Strengthened finite-function GRH.]
+The strengthened finite-function version of GRH used here asserts that every zero of the finite \(L\)-function in the open critical strip lies on the critical line, including zeros required to cancel poles of gamma factors.
+
 \item[Tauberian argument.]
 A Tauberian argument is an inference of an unsmoothed asymptotic from a smoothed asymptotic or transform limit, under additional hypotheses on the underlying function or measure.
+
+\item[Tempered contribution.]
+The tempered cuspidal contribution is the subsum of \(\mathcal C_{\nu,\eta}(h)\) indexed by joint cuspidal parameters that are real at both places.
 
 \item[Tempered spectrum.]
 The spherical tempered spectral parameters at a real place are the real parameters \(r_i\) of the unitary principal series. A joint cuspidal parameter is tempered if both its coordinates are tempered. A tempered representation is one whose matrix coefficients lie in \(L^{2+\epsilon}\) of the group for every \(\epsilon>0\). A mixed parameter has one tempered coordinate and one exceptional coordinate.
@@ -3049,6 +3352,9 @@ The translation subgroup is
 
 \item[Unfolding.]
 Unfolding is the transformation of an integral of a coset sum over a quotient fundamental domain into an integral of its seed over the fundamental domain for the subgroup indexing the cosets.
+
+\item[Unit character.]
+A unit character in the Eisenstein spectral parametrization is a Fourier character \(e^{i\kappa_k\tau}\) of the circle \(\tau\in\R/(4\log\eps)\Z\), where \(\tau=\log(y_1/y_2)\) and \(k\in\Z\).
 
 \item[Unit-square orbit.]
 The unit-square orbit of a nonzero frequency \(\nu\) is the set \(\OO^{\times2}\nu=\{v^2\nu:v\in\OO^\times\}\).
@@ -3106,7 +3412,10 @@ convergence arguments, expands the background, and adds the worked
 examples. ChatGPT and Claude are credited as co-authors of this working
 revision at David Joyner's request. ChatGPT also prepared the
 section on exceptional eigenvalues and \(L\)-functions and revised
-the glossary definitions. Claude refereed that section and, in Draft 8,
+the glossary definitions. ChatGPT also expanded the explanations of the four terms of the
+sum formula, distinguished the roles of the conjectures, and
+expanded the glossary in Draft 12. Claude refereed the earlier
+section and, in Draft 8,
 rewrote Section~\ref{sec:applications}, moved the scattering coefficient
 to Section~\ref{sec:constant-term}, and added
 Proposition~\ref{prop:residual}. David Joyner is responsible

@@ -23,7 +23,7 @@
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
 \title{On the Kuznetsov--Bruggeman formula for a Hilbert modular surface, revisited\thanks{The original article, entitled \emph{On the Kuznetsov--Bruggeman formula for a Hilbert modular surface having one cusp}, appeared in \emph{Mathematische Zeitschrift} \textbf{203} (1990), 59--104, with an addendum in \textbf{205} (1990), 163. The present revision is based on the 1997 corrected LaTeX transcription and is dated December 6, 2026.}\\[6pt]
-\large Corrected and expanded version (Draft 12)}
+\large Corrected and expanded version (Draft 13)}
 \author{David Joyner, ChatGPT (OpenAI), and Claude (Anthropic)\\
 \small Correspondence: \texttt{wdjoyner@gmail.com}}
 \date{Original draft: 1990. Corrected and expanded draft: 2026}
@@ -914,12 +914,30 @@ We fix the Eisenstein normalization and the two archimedean spectral
 parameters. Keeping these parameters separate is crucial for the
 twisted formula.
 
-Normalize the one-cusp Eisenstein series by
+Let \(H\) be a subgroup of \(\Gamma\). A \emph{seed} is an
+\(H\)-invariant function \(\phi\) on \(\HH^2\) from which a series
+is constructed by summing over left cosets:
+\[
+ P_\phi(z)=\sum_{\gamma\in H\backslash\Gamma}\phi(\gamma z).
+\]
+The \(H\)-invariance makes the summand independent of the choice of
+coset representative. Right multiplication by an element of
+\(\Gamma\) permutes the left cosets. Thus, wherever the series is
+absolutely convergent, the resulting function is \(\Gamma\)-invariant
+on its domain of absolute convergence. The seed itself need not be
+\(\Gamma\)-invariant.
+
+For the one-cusp Eisenstein series take \(H=\Gamma_\infty\) and the
+seed
+\[
+ \phi_{s,k}(z)=y_1^{s+i\kappa_k}y_2^{s-i\kappa_k},
+ \qquad \kappa_k=\frac{\pi k}{2\log\eps}.
+\]
+Summing this seed, initially for \(\Re s>1\), gives
 \[
  E(z,s,k)=\sum_{\gamma\in\Gamma_\infty\backslash\Gamma}
  (\Im\gamma z_1)^{s+i\kappa_k}
- (\Im\bar\gamma z_2)^{s-i\kappa_k},
- \qquad \kappa_k=\frac{\pi k}{2\log\eps}.
+ (\Im\bar\gamma z_2)^{s-i\kappa_k}.
 \]
 Here \(k\in\Z\) indexes a unit character; it is unrelated to the
 point-pair kernel \(k(z,z')\). The seed is invariant under the full
@@ -1956,13 +1974,18 @@ original article for compact seeds, which give Kuznetsov's route to the
 same spectral quantities.
 
 \subsection{Translation-invariant seeds}
-The seed must be invariant under the subgroup over which it is
-summed. Compact height support avoids questions of convergence.
+We now use seeds in the sense of Section~\ref{sec:continuous},
+but with the translation subgroup \(\Gamma_0\) instead of the full
+cusp stabilizer. Compact height support gives locally finite sums.
 
 Let \(\nu\in L\) be nonzero and let \(\psi\) be a continuous compactly
 supported function on the positive quadrant. The seed
-\(\psi(y)e_\nu(x)\) is invariant under \(\Gamma_0\), but not under
-\(\Gamma_\infty\). Define
+\[
+ \phi_{\nu,\psi}(z)=\psi(y)e_\nu(x)
+\]
+is invariant under \(\Gamma_0\), but in general not under
+\(\Gamma_\infty\). The factor \(\psi\) restricts the heights, and
+the factor \(e_\nu\) selects the horizontal Fourier frequency. Define
 \[
  P_{\nu,\psi}(z)=\sum_{\gamma\in\Gamma_0\backslash\Gamma}
  \psi(\Im\gamma z)\,e_\nu(\Re\gamma z).
@@ -3302,6 +3325,21 @@ The scattering coefficient \(C_k(s)\) is the scalar multiplying the outgoing cus
 
 \item[Scattering resonance.]
 A scattering resonance is a pole of the meromorphically continued scattering coefficient \(C_k(s)\) in \(\Re s<1/2\).
+
+\item[Seed (of an Eisenstein or Poincar\'e series).]
+For a subgroup \(H\subseteq\Gamma\), a seed is an \(H\)-invariant
+function \(\phi\) on \(\HH^2\) used to form the coset sum
+\[
+ P_\phi(z)=\sum_{\gamma\in H\backslash\Gamma}\phi(\gamma z).
+\]
+The Eisenstein seed in Section~\ref{sec:continuous} has
+\(H=\Gamma_\infty\) and
+\(\phi_{s,k}(z)=y_1^{s+i\kappa_k}y_2^{s-i\kappa_k}\).
+The translation-invariant Poincar\'e seed in
+Section~\ref{sec:poincare} has \(H=\Gamma_0\) and
+\(\phi_{\nu,\psi}(z)=\psi(y)e_\nu(x)\).
+A compact-height seed has a compactly supported height factor;
+a power seed has a height factor of the form \(y_1^{s_1}y_2^{s_2}\).
 
 \item[Selberg inversion.]
 Selberg inversion is the inverse transform recovering a radial profile from its Selberg transform. Its evaluation at the origin is

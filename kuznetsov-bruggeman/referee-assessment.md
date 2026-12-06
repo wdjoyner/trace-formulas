@@ -48,3 +48,18 @@ Recommendation: minor-to-moderate revision. No mathematical error was found.
 6. Style guide: background not a section and thinner than the glossary; Sections 6–7 lack examples; error commentary belongs in the log; glossary entries point to other entries; D ≡ 2, 3 (mod 4) unexplained.
 
 All points are addressed in Draft 5; see revision_log.tex, Section 1.
+
+## Claude's referee report on Draft 7, Sections 9–10 (2026-12-06)
+
+Recommendation: rewrite Section 9.1 rather than patch it. Its calculations are mostly correct (gamma-factor and Rankin–Selberg forced zeros, scattering coefficient and its completion, pole locations), but:
+
+1. The example r₁ = i/4 (λ = 3/16) is impossible: Gelbart–Jacquet give λ > 3/16, and Blomer–Brumley give σ ≤ 7/64 over any number field.
+2. The known bounds toward the Ramanujan–Selberg conjecture are missing.
+3. The section never says where exceptional parameters sit in Theorem 1.1 (weight 1/cos πσ), what positivity of h requires there, or why mixed parameters obstruct the applications.
+4. It says the forced zeros "do not contradict" GRH, but omits the converse: GRH for the finite Rankin–Selberg L-function, together with Gelbart–Jacquet, excludes exceptional parameters.
+5. The parity hypothesis is essential for the standard-L forced zero, not a simplification; the Rankin–Selberg argument needs none.
+6. The zero-free-region bound is vacuous, since zero-free regions near Re w = 1 cannot reach 2σ ≤ 7/32.
+7. It misses that the scattering coefficient has no poles in Re s > 1/2 except s = 1, so there is no residual exceptional spectrum, and that the scattering coefficient enters the Selberg trace formula but not Theorem 1.1.
+8. It omits the Linnik–Selberg conjecture, and the structure and hedging obscure the content.
+
+All points are addressed in Draft 8; see revision_log.tex, Section 1.

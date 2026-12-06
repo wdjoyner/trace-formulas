@@ -1,6 +1,6 @@
 # On the Kuznetsov–Bruggeman formula for a Hilbert modular surface, revisited
 
-- [Manuscript (Draft 7)](kuznetsov-bruggeman.tex)
+- [Manuscript (Draft 8)](kuznetsov-bruggeman.tex)
 - [Detailed revision log](revision_log.tex)
 - [Revision workflow and status](revision_log.md)
 - [Independent referee assessments](referee-assessment.md)
@@ -16,3 +16,5 @@ Draft 5 responds to Claude's referee report on Draft 4. It states the normalized
 Draft 6 adds ChatGPT (OpenAI) and Claude (Anthropic) as co-authors of the working revision and explicitly identifies equation (1.2) in Theorem 1.1 as the spherical Kuznetsov–Bruggeman formula.
 
 Draft 7 adds an educational subsection on exceptional eigenvalues, L-functions, and scattering resonances, and rewrites the glossary as a definition-only reference. Existing mathematical results remain unchanged.
+
+Draft 8 responds to Claude's referee report on the exceptional-spectrum material. Section 9 is reorganized into five subsections: where exceptional parameters enter the sum formula; temperedness and the Ramanujan–Selberg conjecture (with the known bounds, down to Blomer–Brumley's σ ≤ 7/64); forced zeros of L-functions and the two forms of GRH (GRH for the finite Rankin–Selberg L-functions implies the Ramanujan–Selberg conjecture at the real places); sums of Kloosterman sums and mixed parameters; and outstanding analytic work. The scattering coefficient moved to the new Section 4.2, with a new Proposition 4.4 showing there are no residual exceptional eigenvalues. Draft 7's example λ = 3/16, which known theorems exclude, was replaced.

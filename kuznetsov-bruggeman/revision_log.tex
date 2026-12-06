@@ -8,12 +8,123 @@
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\eps}{\varepsilon}
-\title{Revision log: On the Kuznetsov--Bruggeman formula for a Hilbert modular surface, revisited\\[4pt]\large Corrected and expanded version (Draft 7)}
+\title{Revision log: On the Kuznetsov--Bruggeman formula for a Hilbert modular surface, revisited\\[4pt]\large Corrected and expanded version (Draft 8)}
 \author{David Joyner\\ \small\texttt{wdjoyner@gmail.com}}
 \date{December 4, 2026}
 \begin{document}
 \maketitle
 \tableofcontents
+\section{Draft 8: referee response on the exceptional spectrum}
+Claude refereed Sections 9 and 10 of Draft 7 on December 6, 2026, at the
+author's request. The author had found much of the new material on
+exceptional eigenvalues unclear, and asked in particular about their
+connection with the terms of the trace formula, with temperedness, and
+with the Ramanujan--Selberg conjecture and GRH. The report found the
+calculations of Draft 7's Section 9.1 largely correct, with the
+exceptions below, and recommended a rewrite. The author asked Claude to
+make the changes. Draft 8 does the following.
+
+\subsection{Corrections}
+\begin{enumerate}
+\item Draft 7 illustrated with an exceptional parameter \(r_1=i/4\),
+\(\lambda=3/16\). No such cusp form can exist: Gelbart--Jacquet give
+\(\lambda>3/16\) strictly, and Blomer--Brumley give \(\sigma\le7/64\)
+over every number field. The example now uses \(\sigma=1/10\).
+\item Draft 7 presented the even-type hypothesis at the real places as a
+simplification. It is essential for the standard-\(L\) forced zero: for
+an odd-type component the gamma poles lie at \(w=\sigma-1<0\). The
+Rankin--Selberg forced zero needs no parity hypothesis, so Section 9.3
+now leads with it.
+\item Draft 7's zero-free-region paragraph derived
+\(\lambda\ge1/4-(1-\delta)^2/4\). The algebra is correct, but zero-free
+regions near \(\Re w=1\) cannot reach the forced zero at
+\(2\sigma\le7/32\). The paragraph is replaced by one sentence saying so.
+\item The conductor in (9.1) is now stated as \(\Delta_K^2\mathrm{N}(\mathfrak f_\pi)\).
+\item Draft 7 cited [HB18] and [BTZ21] for the continuation and poles of
+Rankin--Selberg \(L\)-functions. Those are zero-free-region papers. The
+continuation is now attributed to [JPSS83], and the two entries were
+completed as [HB19] and [BTZ22].
+\end{enumerate}
+
+\subsection{New and rewritten material}
+\begin{enumerate}
+\item Section 9 was reorganized. Draft 7 had a list of open problems
+followed by Section 9.1. Draft 8 has 9.1 (exceptional parameters in the
+sum formula), 9.2 (temperedness and the Ramanujan--Selberg conjecture),
+9.3 (exceptional parameters and \(L\)-functions), 9.4 (sums of
+Kloosterman sums), and 9.5 (outstanding analytic work, the former list).
+\item Section 9.1 classifies the spherical unitary dual of
+\(\operatorname{PSL}_2(\R)\). It shows where exceptional parameters
+enter Theorem 1.1, with weight \(1/\cos(\pi\sigma)\), and what positivity
+of \(h\) requires there. It contrasts the Kuznetsov formula with the
+Selberg trace formula, and includes a hypothetical example.
+\item Section 9.2 explains temperedness (matrix coefficients in
+\(L^{2+\epsilon}\), and the behavior of \(K_{ir}\) against \(K_\sigma\)).
+It distinguishes the Ramanujan--Selberg conjecture at the real places
+from the Ramanujan--Petersson conjecture at finite places, and tabulates
+the known bounds (Selberg, Gelbart--Jacquet, Kim--Sarnak,
+Blomer--Brumley).
+\item Section 9.3 distinguishes GRH for completed and for finite
+\(L\)-functions. It proves that GRH for the finite Rankin--Selberg
+\(L\)-functions, together with Gelbart--Jacquet, implies the
+Ramanujan--Selberg conjecture at the real places.
+\item Section 9.4 is new. It covers the Linnik--Selberg conjecture,
+Selberg's Kloosterman zeta function, and why that function diverges
+over \(K\) (associates, periodicity of \(S(\nu,\eta;\eps^mc_0)\)). It
+explains heuristically why mixed parameters obstruct a bound depending
+only on \(T_1T_2\), which is why the 1990 estimate excluded them.
+Remark 2026.5 marks this as heuristic.
+\item The scattering-coefficient calculation moved from Section 9.1 to
+the new Section 4.2, ``The constant term and the scattering
+coefficient'', with its labels unchanged. It now states the functional
+equation \(E(z,s,k)=C_k(s)E(z,1-s,-k)\), which Section 4.3 uses.
+\item New Proposition 4.4: \(C_k\) is holomorphic in \(\Re s>1/2\) apart
+from \(s=1\) for \(k=0\), so the residual spectrum consists of the
+constants. This is the precise statement behind Draft 7's remark that
+the residual constant is not part of the Ramanujan--Selberg assertion.
+\item New text after Theorem 1.1 points to the exceptional terms. The
+definition of positive admissible test functions now says that it
+includes positivity at complementary-series parameters.
+\item The abstract and summary state the conclusions of Section 9
+rather than its topics.
+\item The proof of Theorem 7.4 notes that ``tempered distributions'' is
+used in Schwartz's sense, unrelated to tempered representations.
+\item Glossary: new entries for the complementary series, the
+Linnik--Selberg conjecture, the Ramanujan--Petersson conjecture, and the
+Ramanujan--Selberg conjecture. ``Gamma-factor-forced zero'' became
+``Gamma-forced zero'', since in the usual terminology trivial zeros lie
+in \(\Re w\le0\). The GRH and tempered-spectrum entries were extended.
+The coordinate exchange is now written \(T\), as in Section 5. Three
+overfull boxes were removed.
+\item Bibliography: added [BB11], [GJ78], [IK04], [Iw02], [JPSS83],
+[Ki03], [Se65], [ST09]; completed [So02].
+\item Remarks 2026.4 and 2026.5 are new (unchecked sources, and
+heuristics). The former Remark 2026.4 in Section 10 is now Remark 2026.6.
+\end{enumerate}
+
+\subsection{Verification}
+The rewritten material was checked by hand (level 1 in the style guide)
+where it consists of derivations: the forced zeros, the implication from
+finite-\(L\) GRH, the scattering coefficient and Proposition 4.4, and the
+divergence of the Kloosterman zeta function. The bibliographic data of
+[BB11], [HB19], [BTZ22] and [So02] were checked against publisher or
+arXiv pages, and the abstract of [BB11] was read. The statements
+attributed to [Se65], [GJ78], [Ki03], [Iw02, Theorem 16.9], [IK04,
+Chapter 5] and [ST09] come from standard accounts and Claude's knowledge
+of them (level 3). [BM98], [BMP03] and [So02] were not opened. The
+growth terms of Section 9.4 are heuristic (Remark 2026.5). The file
+compiles with pdfLaTeX with no warnings.
+
+\subsection{Concordance, Draft 7 to Draft 8}
+Labels are unchanged except where new. Inserting Section 4.2 shifts
+Section 4.2 (``Spectral expansion'') to 4.3 and changes the numbers of
+(4.3) \(d\mu\) and (4.4) \texttt{eq:spec} to (4.6) and (4.7).
+Proposition 4.4 is new. The equations of Section 9.1 of Draft 7 are
+renumbered: \texttt{eq:scattering-constant}, \texttt{-raw} and
+\texttt{-completed} are now (4.3)--(4.5);
+\texttt{eq:standard-completion} is (9.1); \texttt{eq:forced-rs} is (9.2);
+\texttt{eq:forced-standard} is (9.3).
+
 \section{Draft 7: exceptional spectrum and definition audit}
 At the author's request, ChatGPT added
 Section~9.1, on exceptional eigenvalues, \(L\)-functions,
@@ -60,8 +171,7 @@ characters, and transforms were checked for separation from
 their subsequent explanations. The abstract, summary,
 acknowledgments, and repository documentation were updated.
 No existing theorem or proof was altered.
-The PDF build is triggered by the revision; its result is
-not yet verified.
+The repository PDF build for this revision succeeded.
 \par\medskip
 \section{Draft 6: authorship and identification of the main formula}
 At the author's request, ChatGPT (OpenAI) and Claude (Anthropic)

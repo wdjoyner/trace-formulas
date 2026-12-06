@@ -1,4 +1,4 @@
-# Revision log — Draft 9 (2026-12-06)
+# Revision log — Draft 10 (2026-12-06)
 
 The detailed LaTeX log is [revision_log.tex](revision_log.tex). This Markdown index records the trace-formula workflow stages.
 
@@ -22,3 +22,5 @@ Draft 7: Added Section 9.1 on exceptional eigenvalues, finite L-function forced 
 Draft 8: Claude refereed Draft 7's Sections 9–10 and, at the author's request, rewrote Section 9 (exceptional parameters in the formula, temperedness and known bounds, forced zeros and the two forms of GRH, Kloosterman sums and mixed parameters, outstanding work). Corrections: the impossible example λ = 3/16, the parity hypothesis, the vacuous zero-free-region bound, and the conductor and citations. The scattering coefficient moved to Section 4.2 with new Proposition 4.4 (no residual exceptional eigenvalues). New Remarks 2026.4–2026.5 mark unchecked sources and heuristics. Concordance in revision_log.tex.
 
 Draft 9: added Sections 9.5–9.8 on the estimates of the 1990 article (Lemma 4.23, Corollary 4.24, Lemma 4.26 and the addendum's gap), with Proposition 9.5 (coefficient bound, proved) and proof plans for the weighted Weyl law and a Kloosterman-sum estimate with exponent 1/4 (heuristic; Remark 2026.6).
+
+Draft 10: Section 8 rewritten so that Poincaré series and Parseval's identity prove the spectral expansion for convolution products (Lemma 8.1, Proposition 8.2; Remark 2026.3 narrowed). Section 9 split into Sections 9 and 10; unitary-dual classification moved to Section 2.3; summary is Section 11.

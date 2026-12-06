@@ -23,7 +23,7 @@
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
 \title{On the Kuznetsov--Bruggeman formula for a Hilbert modular surface, revisited\thanks{The original article, entitled \emph{On the Kuznetsov--Bruggeman formula for a Hilbert modular surface having one cusp}, appeared in \emph{Mathematische Zeitschrift} \textbf{203} (1990), 59--104, with an addendum in \textbf{205} (1990), 163. The present revision is based on the 1997 corrected LaTeX transcription and is dated December 4, 2026.}\\[6pt]
-\large Corrected and expanded version (Draft 9)}
+\large Corrected and expanded version (Draft 10)}
 \author{David Joyner, ChatGPT (OpenAI), and Claude (Anthropic)\\
 \small Correspondence: \texttt{wdjoyner@gmail.com}}
 \date{Original draft: 1990. Corrected and expanded draft: 2026}
@@ -47,9 +47,10 @@ reduction of the local orbital integral to a single $J_0$ integral
 identifies Zagier's local transform with the classical spherical
 Kuznetsov Bessel transform, with all constants determined. The
 Galois-twisted relative identity turns out to be the untwisted identity
-at the conjugate frequency. A compact-height Poincar\'e-series identity
-gives a complementary formula. We show that the continuous spectrum
-produces no exceptional eigenvalues. An exceptional cuspidal parameter
+at the conjugate frequency. Writing the relative coefficient of a
+convolution square as an inner product of Poincar\'e series, we derive
+the spectral expansion from Parseval's identity. We show that the
+continuous spectrum produces no exceptional eigenvalues. An exceptional cuspidal parameter
 would force a zero of the finite Rankin--Selberg \(L\)-function inside
 the critical strip, so the generalized Riemann hypothesis for the finite
 \(L\)-functions would exclude it. We explain how such parameters would
@@ -155,7 +156,9 @@ of Section~\ref{sec:height} positive and selects the same-sign Bessel
 transform \eqref{eq:HH}. Frequencies of mixed sign would bring in the
 opposite-sign (\(K\)-Bessel) transform, which we do not treat. The
 positivity of \(h\) is used to remove the height cutoffs by monotone
-convergence.
+convergence. For tests in the span of convolution products, the proof
+uses the spectral theory of \(\Xq\) only through its \(L^2\) spectral
+decomposition (Section~\ref{sec:poincare}).
 
 The cuspidal sum in \eqref{eq:main} includes any exceptional
 parameters, that is, parameters \(r_{ij}=i\sigma\) with
@@ -188,7 +191,7 @@ information could come only from combining the two identities, for
 example through projections onto Galois-even and Galois-odd forms.
 We do not pursue this here.
 
-Section~\ref{sec:estimates-1990} restates the two estimates of the
+Section~\ref{sec:estimates} restates the two estimates of the
 original article, including the one whose proof the addendum corrected.
 Proposition~\ref{prop:coefficient} proves the bound
 \(|\rho_j(\nu)|\ll_{j,\epsilon}\Nm(\nu)^{1/4+\epsilon}\), and
@@ -444,6 +447,24 @@ nonzero constant term, which contradicts cuspidality. The case of
 \(\Delta_2\) is the same. The second statement follows because the
 eigenvalues \(1/4+r_{ij}^2\) are positive.
 \end{proof}
+
+Lemma~\ref{lem:no-zero} has a representation-theoretic reading. A
+spherical unitary representation of \(\operatorname{PSL}_2(\R)\) is of
+one of three kinds, according to its parameter \(r\) and Laplace
+eigenvalue \(\lambda=1/4+r^2\).
+\begin{enumerate}
+\item The \emph{unitary principal series}: \(r\) real, so \(\lambda\ge1/4\).
+\item The \emph{complementary series}: \(r=i\sigma\) with \(0<\sigma<1/2\),
+so \(\lambda=1/4-\sigma^2\) lies in \((0,1/4)\).
+\item The \emph{trivial representation}: \(\sigma=1/2\) and \(\lambda=0\).
+\end{enumerate}
+At each real place a cusp form \(f_j\) is of the first or second kind,
+since Lemma~\ref{lem:no-zero} excludes the third. A parameter of the
+second kind is called \emph{exceptional}. A joint parameter
+\((r_{1j},r_{2j})\) is \emph{tempered} if both coordinates are real,
+\emph{mixed} if exactly one is exceptional, and \emph{doubly exceptional}
+if both are. Section~\ref{sec:applications} explains where exceptional
+parameters enter the sum formula and what is known about them.
 
 \begin{example}
 In \(\mathbb Q(\sqrt2)\), Lemma~\ref{lem:unit-square} gives
@@ -915,21 +936,26 @@ Then
  a_\nu(y,r,k)\overline{a_\eta(y',r,k)}\,d\mu(r,k).
  \label{eq:spec}
 \end{align}
-This follows from the spectral expansion of the automorphic kernel
-\(K_\Gamma\) by Fourier integration in \(x\) and \(x'\). For smooth
-compactly supported \(p\), the transform \(h\) is rapidly decreasing,
-and the spectral expansion of \(K_\Gamma(z,z')\) converges absolutely
-and uniformly for \(z,z'\) in compact sets. The full kernel need not
-be Hilbert--Schmidt on the noncompact quotient. Only its spectral
-expansion is used.
+For tests in the span of convolution products \(h_qh_{q'}\), this is
+proved in Proposition~\ref{prop:spec-parseval} from the \(L^2\) spectral
+decomposition of \(\Xq\). The relative coefficient is an inner product of
+two Poincar\'e series, and \eqref{eq:spec} is Parseval's identity for
+them. For a general smooth compactly supported profile, \eqref{eq:spec}
+follows from the pointwise spectral expansion of the automorphic kernel
+\(K_\Gamma\) by Fourier integration in \(x\) and \(x'\). That expansion
+converges absolutely and uniformly for \(z,z'\) in compact sets, because
+\(h\) is rapidly decreasing.
 
 \begin{remarkyear}{3}
-The pointwise spectral expansion of \(K_\Gamma\) for
-\(\operatorname{PSL}_2(\OO)\) is taken from the spectral theory of
-\(\operatorname{PSL}_2(\R)^n\) \cite{Ef87}. It was not rederived here,
-and the cited source was not consulted for this draft. It is the one
-analytic input to Theorem~\ref{thm:untruncated} that is not proved in
-this paper.
+Two analytic inputs are taken from the spectral theory of
+\(\operatorname{PSL}_2(\R)^n\) \cite{Ef87} and not proved here: the
+\(L^2\) spectral decomposition of \(\Xq\), and the pointwise spectral
+expansion of \(K_\Gamma\). The cited source was not consulted. For tests
+in the span of convolution products, including all those used in
+Sections~\ref{sec:applications} and~\ref{sec:estimates}, only the
+\(L^2\) decomposition is needed (Proposition~\ref{prop:spec-parseval}).
+The pointwise expansion is needed only for general positive admissible
+tests.
 \end{remarkyear}
 
 \section{The Galois-twisted kernel}\label{sec:twist}
@@ -1699,35 +1725,184 @@ conventions of the general Bruggeman--Miatello sum formula
 \cite{BM98,BM09} is left for later work. In particular we do not
 claim its larger nonspherical or opposite-sign test classes.
 
-\section{Poincar\'e series and Parseval}\label{sec:poincare}
-We turn from relative kernels to compact-height Poincar\'e series.
-This gives a second identity, suited to estimates of Fourier
-coefficients. It is not used in the proof of Theorem~\ref{thm:main},
-but it gives an independent route to the same spectral quantities.
+\section{Poincar\'e series and the spectral expansion}\label{sec:poincare}
+The relative coefficient of a convolution square is an inner product
+of two Poincar\'e series. Parseval's identity for these square-integrable
+functions proves the spectral expansion \eqref{eq:spec}, using only the
+\(L^2\) spectral decomposition of \(\Xq\). This removes the pointwise
+expansion of the automorphic kernel from the proof of
+Theorem~\ref{thm:main} for tests in the span of convolution products.
+The last two subsections record the inner-product formulas of the
+original article for compact seeds, which give Kuznetsov's route to the
+same spectral quantities.
 
 \subsection{Translation-invariant seeds}
 The seed must be invariant under the subgroup over which it is
-summed. Compact height support avoids premature analytic continuation.
+summed. Compact height support avoids questions of convergence.
 
-For totally positive \(\nu\), the seed \(e_\nu(z)\) decays in both
-heights and is invariant under \(\Gamma_0\), but not under
-\(\Gamma_\infty\). For a smooth compactly supported function \(q(y)\)
-on the positive quadrant define
+Let \(\nu\in L\) be nonzero and let \(\psi\) be a continuous compactly
+supported function on the positive quadrant. The seed
+\(\psi(y)e_\nu(x)\) is invariant under \(\Gamma_0\), but not under
+\(\Gamma_\infty\). Define
 \[
- P_{\nu,q}(z)=\sum_{\gamma\in\Gamma_0\backslash\Gamma}
- q(\Im\gamma z)e_\nu(\gamma z).
+ P_{\nu,\psi}(z)=\sum_{\gamma\in\Gamma_0\backslash\Gamma}
+ \psi(\Im\gamma z)\,e_\nu(\Re\gamma z).
 \]
 For each \(z\), only finitely many terms are nonzero, locally
 uniformly. High in the cusp, the \(c=0\) terms have height product
 \(y_1y_2\), which leaves any compact set. The \(c\ne0\) terms have height
-product at most \(1/(\Nm(c)^2y_1y_2)\). Hence \(P_{\nu,q}\) has compact
-support on \(\Xq\) and is square integrable.
-
-The \(c=0\) terms are
+product at most \(1/(\Nm(c)^2y_1y_2)\). Hence \(P_{\nu,\psi}\) has compact
+support on \(\Xq\) and is square integrable. The \(c=0\) terms are
 \[
- \sum_{v\in\OO^\times/\{\pm1\}}q(v^2y)e_{v^2\nu}(z).
+ \sum_{v\in\OO^\times/\{\pm1\}}\psi(v^2y)\,e_{v^2\nu}(x).
 \]
-For \(\langle f,g\rangle=\int_{\Xq} f\bar g\,dz\), unfolding the second
+
+\subsection{The relative coefficient as an inner product}\label{sec:gram}
+We express the relative coefficient of a convolution product as an
+inner product of two Poincar\'e series.
+
+Let \(q\) be a real-valued smooth compactly supported bi-radial profile.
+Write \(k_q\) for its point-pair kernel, \(K_q\) for its automorphic
+kernel, \(B_q\) for the corresponding integral operator on
+\(L^2(\Xq)\), and \(h_q\) for its Selberg transform. The kernel \(K_q\) is
+real and symmetric, so \(B_q\) is self-adjoint, and \(h_q\) is real on
+the unitary joint spectrum. For two such profiles \(q,q'\), the product
+\(B_qB_{q'}\) has kernel
+\[
+ \int_{\Xq}K_q(z,w)K_{q'}(w,z')\,dw .
+\]
+It is the automorphic kernel of the convolution \(q*q'\) of the two
+point-pair kernels on \(\HH^2\), which is again a smooth compactly
+supported bi-radial profile, with Selberg transform \(h_qh_{q'}\).
+
+For nonzero \(\nu\in L\) and heights \(y\), put
+\[
+ \psi_{q,\nu,y}(Y)=\frac1V\int_{\R^2}k_q(iY,\xi+iy)\,e_\nu(\xi)\,d\xi,
+ \qquad
+ G_{q,\nu,y}(w)=\frac1V\int_{\mathcal D}K_q(w,x+iy)\,e_\nu(x)\,dx .
+\]
+Here \(iY=(iY_1,iY_2)\). For fixed \(y\), the function \(\psi_{q,\nu,y}\)
+is smooth with compact support, because \(k_q(iY,\xi+iy)=0\) unless
+\(Y_i/y_i\) is bounded above and below.
+
+\begin{lemma}\label{lem:gram}
+For real-valued smooth compactly supported bi-radial profiles \(q,q'\),
+nonzero \(\nu,\eta\in L\), and heights \(y,y'\):
+\begin{enumerate}
+\item \(G_{q,\nu,y}=P_{\nu,\psi}\) with \(\psi=\psi_{q,\nu,y}\); in
+particular \(G_{q,\nu,y}\) is smooth with compact support on \(\Xq\);
+\item the relative coefficient \eqref{eq:F} of the profile \(q*q'\)
+satisfies
+\[
+ F_{\nu,\eta}(y,y')=\langle G_{q',\eta,y'},G_{q,\nu,y}\rangle .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (1), write \(z=x+iy\). Since \(K_q(w,z)=\sum_{\gamma\in\Gamma}k_q(\gamma w,z)\),
+grouping \(\gamma\) into cosets \(\Gamma_0\gamma\) gives
+\[
+ K_q(w,z)=\sum_{\gamma\in\Gamma_0\backslash\Gamma}\sum_{b\in\OO}
+ k_q(\gamma w,z-b).
+\]
+Integrating against \(e_\nu(x)\) over \(\mathcal D\), the sum over \(b\)
+unfolds the \(x\)-integral to \(\R^2\), because \(e_\nu(x+b)=e_\nu(x)\).
+For any \(w\), the substitution \(x=\Re w+\xi\) and the translation
+invariance of \(k_q\) give
+\[
+ \frac1V\int_{\R^2}k_q(w,x+iy)e_\nu(x)\,dx=e_\nu(\Re w)\,\psi_{q,\nu,y}(\Im w).
+\]
+Applying this at \(\gamma w\) and summing over \(\Gamma_0\backslash\Gamma\)
+gives (1).
+
+For (2), the kernel of \(q*q'\) is \(\int_{\Xq}K_q(z,w)K_{q'}(w,z')\,dw\).
+Insert this in \eqref{eq:F} and use Fubini's theorem, which is justified
+by compact support. Since \(K_q\) is real and symmetric,
+\[
+ \frac1V\int_{\mathcal D}K_q(z,w)\overline{e_\nu(x)}\,dx
+ =\overline{G_{q,\nu,y}(w)},
+\]
+and the integral over \(x'\) gives \(G_{q',\eta,y'}(w)\). The remaining
+integral over \(w\) is the stated inner product.
+\end{proof}
+
+\subsection{Parseval and the spectral expansion}\label{sec:parseval-expansion}
+Parseval's identity for the Poincar\'e series of
+Lemma~\ref{lem:gram} gives the spectral expansion at every pair of
+heights.
+
+\begin{proposition}\label{prop:spec-parseval}
+Let \(q,q'\) be real-valued smooth compactly supported bi-radial
+profiles, and let \(h=h_qh_{q'}\). For nonzero \(\nu,\eta\in L\) and all
+heights \(y,y'\), the relative coefficient of \(q*q'\) satisfies the
+spectral expansion \eqref{eq:spec}, and its sum and integral converge
+absolutely. The same holds for every \(h\) in the linear span of such
+products.
+\end{proposition}
+\begin{proof}
+Write \(G=G_{q,\nu,y}\) and \(G'=G_{q',\eta,y'}\). By
+Lemma~\ref{lem:gram}, both are smooth with compact support. The \(L^2\)
+spectral decomposition of \(\Xq\) gives
+\begin{align*}
+ \langle G',G\rangle={}&\sum_j\langle G',f_j\rangle\overline{\langle G,f_j\rangle}
+ +\sum_{k\in\Z}\int_\R\langle G',E_{r,k}\rangle
+ \overline{\langle G,E_{r,k}\rangle}\,d\mu(r,k)\\
+ &+\frac{\langle G',1\rangle\overline{\langle G,1\rangle}}{\operatorname{vol}(\Xq)},
+\end{align*}
+where \(E_{r,k}=E(\cdot,1/2+ir,k)\). The sum and integral converge
+absolutely, by Bessel's inequality and the Cauchy--Schwarz inequality.
+
+We compute the coefficients. Since \(K_{q'}\) is real and symmetric and
+\(B_{q'}f_j=h_{q'}(r_{1j},r_{2j})f_j\),
+\[
+ \langle G',f_j\rangle
+ =\frac1V\int_{\mathcal D}e_\eta(x')\,
+ \overline{(B_{q'}f_j)(x'+iy')}\,dx'
+ =h_{q'}(r_{1j},r_{2j})\,\overline{a_{j,\eta}(y')},
+\]
+using that \(h_{q'}\) is real. In the same way
+\(\langle G,f_j\rangle=h_q(r_{1j},r_{2j})\overline{a_{j,\nu}(y)}\). The
+integral operator \(B_q\) has compactly supported kernel, so it acts on
+the Eisenstein series \(E_{r,k}\) by \(h_q(R_+,R_-)\). This gives
+\(\langle G,E_{r,k}\rangle=h_q(R_+,R_-)\overline{a_\nu(y,r,k)}\), and
+similarly for \(G'\). Finally \(\langle G',1\rangle=0\), since \(B_{q'}1\)
+is constant and \(\int_{\mathcal D}e_\eta=0\) for \(\eta\ne0\). Inserting
+these values and using Lemma~\ref{lem:gram}(2) gives \eqref{eq:spec}
+for \(h=h_qh_{q'}\). Both sides of \eqref{eq:spec} are linear in \(h\),
+which gives the statement for the linear span.
+\end{proof}
+
+The class in Proposition~\ref{prop:spec-parseval} contains the
+convolution squares \(h_q^2\) of Remark~\ref{rem:positive}, which are
+positive admissible. It also contains the test function used in
+Proposition~\ref{prop:coefficient}. For these tests, then,
+Theorems~\ref{thm:untruncated} and~\ref{thm:main} rest on the \(L^2\)
+spectral decomposition alone, and not on the pointwise expansion of the
+automorphic kernel (Remark 2026.3).
+
+\begin{example}
+Let \(p_0(u)=\exp(-1/(1-u))\) on \([0,1)\) be the bump profile of
+Section~\ref{sec:selberg}, with Selberg transform \(h_0\), and take
+\(q(u_1,u_2)=p_0(u_1)p_0(u_2)\). Then \(h=h_q^2\) equals
+\(h_0(r_1)^2h_0(r_2)^2\), which is nonnegative on the unitary joint
+spectrum. Its Poincar\'e series \(G_{q,\nu,y}\) is supported
+on the points of \(\Xq\) within hyperbolic distance
+\(\operatorname{arcosh}(3/2)\) of the horocycle piece
+\(\{x+iy:x\in\mathcal D\}\) in each coordinate, since
+\(u\le1\) on the support of \(p\).
+\end{example}
+
+\subsection{Inner products of Poincar\'e series}
+The original article computed inner products of Poincar\'e series in two
+ways, geometrically and spectrally. We record the corrected formulas for
+compact seeds. They give a second identity, Kuznetsov's route to the sum
+formula, but they are not needed for Theorem~\ref{thm:main}.
+
+For totally positive \(\nu\) and a smooth compactly supported function
+\(q\) on the positive quadrant, write \(P_{\nu,q}\) for the series with
+seed \(q(y)e_\nu(z)\), where \(e_\nu(z)\) uses the complex variable. This
+is \(P_{\nu,\psi}\) with \(\psi(y)=q(y)e^{-\pi(\nu_1y_1+\nu_2y_2)}\). For
+\(\langle f,g\rangle=\int_{\Xq} f\bar g\,dz\), unfolding the second
 series gives
 \[
  \langle P_{\nu,q},P_{\eta,q'}\rangle
@@ -1750,8 +1925,8 @@ Formally, for power seeds \(q(y)=y_1^{s_1}y_2^{s_2}\) and
  \qquad \Re(s_i+s_i')>1.
 \]
 Power seeds are not compactly supported, and their Parseval identity is
-not proved here. The power-seed displays in this section are therefore
-formal.
+not proved here. The power-seed displays in this subsection and the next
+are therefore formal.
 
 \begin{example}
 In \(\mathbb Q(\sqrt2)\) take \(\nu=\eta=1\). The condition
@@ -1761,10 +1936,6 @@ seeds is the single product
 the same term comes instead from \(v=\eps\), with the extra factor
 \(\eps^{2s_1}\eps^{-2s_2}\).
 \end{example}
-
-\subsection{Nonzero moduli}
-The nonzero translation double cosets give the remaining geometric
-terms.
 
 Write \(w_i=-1/(c_i^2(x_i+iy_i))\), and set
 \[
@@ -1789,8 +1960,6 @@ contribution
  e^{-\pi(\eta_1y_1+\eta_2y_2)}
  \frac{dy_1\,dy_2}{y_1^2y_2^2}.
 \]
-This is a normalized geometric inner-product formula for
-compact-height seeds.
 
 \subsection{Spectral inner products}
 Unfolding against an eigenfunction gives its Fourier coefficient
@@ -1826,41 +1995,18 @@ valid when
 The two-seed weight factors coordinate by coordinate, as
 \(M_i(s_i,r_i;\nu_i)\overline{M_i(\overline{s'_i},r_i;\eta_i)}\).
 
-\section{Exceptional eigenvalues and outstanding analytic work}\label{sec:applications}
-Theorem~\ref{thm:main} holds for each fixed admissible test function.
-Its natural applications, to mean squares of Fourier coefficients and to
-cancellation in sums of Kloosterman sums, need estimates uniform in a
-family of test functions. The exceptional spectrum is the main source of
-difficulty. Sections~\ref{sec:exceptional-L}--\ref{sec:exc-kloosterman}
-explain where exceptional parameters enter the formula, what is known
-about them, and how they relate to \(L\)-functions and to sums of
-Kloosterman sums. Section~\ref{sec:estimates-1990} restates the two
-estimates of the original article and the gap in the second.
-Section~\ref{sec:coefficient-bound} proves the bound for Fourier
-coefficients in the \(\nu\)-aspect.
-Sections~\ref{sec:weyl-plan}--\ref{sec:kloosterman-plan} outline proofs
-of repaired forms of the other estimates, and
-Section~\ref{sec:outstanding} lists the remaining problems.
+\section{Exceptional eigenvalues}\label{sec:applications}
+Exceptional eigenvalues are the main obstacle to applications of the sum
+formula. This section explains where they enter the formula, what is
+known about them, and how they relate to \(L\)-functions and to sums of
+Kloosterman sums. Section~\ref{sec:estimates} then turns to the
+estimates of the original article.
 
 \subsection{Exceptional parameters in the sum formula}\label{sec:exceptional-L}
-We first classify the possible archimedean parameters and then locate
-the exceptional ones in \eqref{eq:main}.
-
-A spherical unitary representation of \(\operatorname{PSL}_2(\R)\) is of
-one of three kinds, according to its parameter \(r\) and Laplace
-eigenvalue \(\lambda=1/4+r^2\).
-\begin{enumerate}
-\item The \emph{unitary principal series}: \(r\) real, so \(\lambda\ge1/4\).
-\item The \emph{complementary series}: \(r=i\sigma\) with \(0<\sigma<1/2\),
-so \(\lambda=1/4-\sigma^2\) lies in \((0,1/4)\).
-\item The \emph{trivial representation}: \(\sigma=1/2\) and \(\lambda=0\).
-\end{enumerate}
-At each real place a cusp form \(f_j\) is of the first or second kind,
-since Lemma~\ref{lem:no-zero} excludes the third. A parameter of the
-second kind is called \emph{exceptional}. A joint parameter
-\((r_{1j},r_{2j})\) is \emph{tempered} if both coordinates are real,
-\emph{mixed} if exactly one is exceptional, and \emph{doubly exceptional}
-if both are.
+We locate the exceptional parameters in \eqref{eq:main}. Recall from
+Section~\ref{sec:bg-fourier} that a cuspidal parameter at a real place is
+either real or exceptional, \(r=i\sigma\) with \(0<\sigma<1/2\), and that
+a joint parameter is tempered, mixed, or doubly exceptional.
 
 Exceptional parameters are already part of Theorem~\ref{thm:main}.
 The cuspidal sum in \eqref{eq:main} runs over every \(j\). At an
@@ -2125,7 +2271,19 @@ Kloosterman sums in norm and aspect-ratio regions of real quadratic
 fields, see \cite{BMP03}.
 \end{remarkyear}
 
-\subsection{The estimates of the 1990 article}\label{sec:estimates-1990}
+\section{The estimates of the 1990 article}\label{sec:estimates}
+Theorem~\ref{thm:main} holds for each fixed admissible test function.
+Its natural applications, to mean squares of Fourier coefficients and to
+cancellation in sums of Kloosterman sums, need estimates uniform in a
+family of test functions. Section~\ref{sec:estimates-1990} restates the
+two estimates of the original article and the gap in the second.
+Section~\ref{sec:coefficient-bound} proves the bound for Fourier
+coefficients in the \(\nu\)-aspect.
+Sections~\ref{sec:weyl-plan}--\ref{sec:kloosterman-plan} outline proofs
+of repaired forms of the other estimates, and
+Section~\ref{sec:outstanding} lists the remaining problems.
+
+\subsection{Statements, the gap, and the 1997 repair}\label{sec:estimates-1990}
 The original article closes with two estimates proved by Kuznetsov's
 method of Poincar\'e series. We restate them, record the gap reported in
 the addendum and its 1997 repair, and list what the present analysis
@@ -2340,7 +2498,9 @@ proof of Theorem~\ref{thm:untruncated}, the majorant controls the
 spectral side through the Cauchy--Schwarz inequality, and
 \(0\le W_M\le W\) permits dominated convergence. For the tests below one expects to take
 as majorant a multiple of a convolution square \(\hat g^2\), with \(g\)
-of support about \(1/T_i\) in each variable. This step looks routine.
+of support about \(1/T_i\) in each variable. This step looks routine. These tests are not convolution products, so for them \eqref{eq:spec}
+also uses the pointwise kernel expansion of Remark 2026.3, unless they
+are first approximated by convolution products.
 \item \emph{Test functions.} Fix an even nonnegative function \(\psi\) on
 \(\R\) with \(\int\psi=1\), whose Fourier transform is smooth with compact
 support. For example, take \(\psi=|\hat\varphi|^2\), suitably normalized,
@@ -2477,8 +2637,11 @@ explicit Eisenstein coefficients and continuous measure
 (Theorem~\ref{thm:untruncated}), and the local Bessel identification
 (Theorem~\ref{thm:local-Bessel}). The Galois conjugation formula
 (Proposition~\ref{prop:twist}) shows that the twisted formula is the
-untwisted one at the conjugate frequency. The compact-height
-Poincar\'e identity supplies a complementary method.
+untwisted one at the conjugate frequency. Section~\ref{sec:poincare}
+writes the relative coefficient of a convolution square as an inner
+product of Poincar\'e series. Parseval's identity then proves the
+spectral expansion, so that for these tests the formula rests on the
+\(L^2\) spectral decomposition alone.
 Section~\ref{sec:applications} locates the exceptional spectrum in the
 formula. It records the known bound \(\sigma\le7/64\), and shows that
 GRH for the finite Rankin--Selberg \(L\)-functions would exclude

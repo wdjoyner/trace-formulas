@@ -1,6 +1,6 @@
 # On the Kuznetsov–Bruggeman formula for a Hilbert modular surface, revisited
 
-- [Manuscript (Draft 9)](kuznetsov-bruggeman.tex)
+- [Manuscript (Draft 10)](kuznetsov-bruggeman.tex)
 - [Detailed revision log](revision_log.tex)
 - [Revision workflow and status](revision_log.md)
 - [Independent referee assessments](referee-assessment.md)
@@ -19,4 +19,6 @@ Draft 7 adds an educational subsection on exceptional eigenvalues, L-functions, 
 
 Draft 8 responds to Claude's referee report on the exceptional-spectrum material. Section 9 is reorganized into five subsections: where exceptional parameters enter the sum formula; temperedness and the Ramanujan–Selberg conjecture (with the known bounds, down to Blomer–Brumley's σ ≤ 7/64); forced zeros of L-functions and the two forms of GRH (GRH for the finite Rankin–Selberg L-functions implies the Ramanujan–Selberg conjecture at the real places); sums of Kloosterman sums and mixed parameters; and outstanding analytic work. The scattering coefficient moved to the new Section 4.2, with a new Proposition 4.4 showing there are no residual exceptional eigenvalues. Draft 7's example λ = 3/16, which known theorems exclude, was replaced.
 
-Draft 9 restates the two estimates of the 1990 article (the mean-square estimate, Lemma 4.23 with Corollary 4.24, and the Kloosterman-sum estimate, Lemma 4.26, whose proof the addendum corrected) and adds proof strategies. It proves the Fourier-coefficient bound |ρ_j(ν)| ≪ N(ν)^{1/4+ε} (Proposition 9.5), outlines a weighted Weyl law, and outlines a Kloosterman-sum estimate with exponent 1/4 that needs no hypothesis on mixed parameters.
+Draft 9 restates the two estimates of the 1990 article (the mean-square estimate, Lemma 4.23 with Corollary 4.24, and the Kloosterman-sum estimate, Lemma 4.26, whose proof the addendum corrected) and adds proof strategies. It proves the Fourier-coefficient bound |ρ_j(ν)| ≪ N(ν)^{1/4+ε} (now Proposition 10.3), outlines a weighted Weyl law, and outlines a Kloosterman-sum estimate with exponent 1/4 that needs no hypothesis on mixed parameters.
+
+Draft 10 gives Section 8 a role: for convolution-product test functions, the relative coefficient is an inner product of two Poincaré series, and Parseval's identity proves the spectral expansion (Lemma 8.1, Proposition 8.2). For those tests the main theorem then rests on the L² spectral decomposition alone. The former Section 9 is split into Section 9 (exceptional eigenvalues) and Section 10 (the estimates of the 1990 article), and the classification of spherical unitary representations moved to Background (Section 2.3).

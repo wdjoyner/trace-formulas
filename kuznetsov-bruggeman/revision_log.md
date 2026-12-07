@@ -32,3 +32,5 @@ Draft 12: ChatGPT added two introductory subsections explaining the four terms o
 
 
 Draft 13: Defined seed at first use and in the glossary (109 entries), explained subgroup invariance and coset summation, and distinguished Eisenstein and translation-invariant Poincaré seeds, including compact-height and power seeds. No equation or theorem numbers changed. PDF not rebuilt.
+
+Companion note, Draft 1 (2026-12-07): `conditional-exponent-1-6.tex`, "Sums of Kloosterman sums over boxes in real quadratic fields". Claude drafted the research plan, the proofs, and the scripts at David Joyner's request. New results, not yet refereed: for boxes with all signs of c and comparable sides, exponent 1/6 if there are no exceptional parameters, and exponent 23/96 from the bound 7/64. Imported results, read directly in BMP03: Theorem 1 (sum formula), (44) (Weil-type bound), and (76) (spectral measure). Not consulted directly: BMP01 (known from BMP03 and from Carbon's transcription of a scan) and the 2009 memoir BM09. Ku81 and BM98 were read through an automated page reader. The main manuscript is unchanged.

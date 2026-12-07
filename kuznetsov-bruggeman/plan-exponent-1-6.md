@@ -1,12 +1,12 @@
 # Research plan: from exponent 1/4 to 1/6 in the box Kloosterman estimate
 
-December 6, 2026. Drafted by Claude for David Joyner. Nothing here is proved, and the paper has not been edited.
+December 6, 2026; updated December 7, 2026, after the results of [BMP01] became available. Drafted by Claude for David Joyner. Nothing here is proved, and the paper has not been edited.
 
 The target is `S_{ν,ν'}(T1,T2) ≪ (T1T2)^{1/6+ε}` for `T1 ≍ T2 ≍ T`, that is, `T^{1/3+ε}`. Section and equation numbers refer to Draft 13, the current draft. Sections 2.4, 9.4, 10.4, and 10.5 have the same numbers as in Draft 11.
 
 ## 1. Conclusions
 
-1. **The 1/6 box estimate was not found in the literature.** The best box result found is exponent 1/4. It is due to [BMP01], as quoted in [BMP03, (1)], for dyadic boxes with all signs of `c`, assuming no exceptional eigenvalues. So Section 10.4 of the paper outlines a known exponent, and 1/6 appears to be new.
+1. **The 1/6 box estimate is not in [BMP01], and was not found elsewhere.** [BMP01, Theorem 4.7.1 and Corollary 4.7.2] prove exponent 1/4 for the full box with all signs of `c`, plus terms for exceptional forms. With `σ ≤ 7/64` ([BB11]) those terms are smaller, so 1/4 is already unconditional. Section 10.4 of the paper outlines a known exponent, and 1/6 appears to be new.
 2. **Mechanism (a) reaches 1/6 if it is run with two independent smoothing scales.** The scale `T0 ≈ T^{2/3}` at every edge is not the right one. A single edge is smoothed down to width `T^{1/3}`, and the constraint is on the product of the two sharpnesses. No cancellation beyond the sum formula is needed.
 3. **Mechanism (b) does not reach 1/6.** [BMP03] gets 1/3. A sharper transform bound should give 1/4, and I see no way past that by bounding the spectral side in absolute value.
 4. **Sign classes need the odd-parity sum formula, not the opposite-sign one.** This differs from Section 10.4, step 1, and from the brief.
@@ -15,7 +15,7 @@ The target is `S_{ν,ν'}(T1,T2) ≪ (T1T2)^{1/6+ε}` for `T1 ≍ T2 ≍ T`, tha
 
 ## 2. Recommendation
 
-Pursue mechanism (a) with the two-parameter edge decomposition of Section 4. Prove it first for the box with all signs, `|c1| ≤ T1`, `|c2| ≤ T2`, which avoids the sign-class problem. Aim first for the conditional statement (no exceptional parameters), because it needs only steps 1–6 and contains the whole new idea. Then add the density estimate of step 7, which should give the unconditional statement `(T1T2)^{1/6+ε} + Σ T1^{2σ1+ε} T2^{2σ2+ε}`, summed over the finitely many doubly exceptional forms. With `σ ≤ 7/64` that is at most `(T1T2)^{7/32+ε}`, already better than 1/4. Restrict to totally positive `c` last. The step most likely to fail is step 5, the discrete-series ranges where one of `|c1|`, `|c2|` is less than 1.
+Pursue mechanism (a) with the two-parameter edge decomposition of Section 4. Prove it first for the box with all signs, `|c1| ≤ T1`, `|c2| ≤ T2`, which avoids the sign-class problem and allows a direct comparison with [BMP01, Corollary 4.7.2]. Aim first for the conditional statement (no exceptional parameters), because it needs only steps 2–6 and contains the whole new idea. Then add the density estimate of step 7, which should give the unconditional statement `(T1T2)^{1/6+ε} + Σ T1^{2σ1+ε} T2^{2σ2+ε}`, summed over the finitely many doubly exceptional forms. With `σ ≤ 7/64` that is at most `(T1T2)^{7/32+ε}`, better than the 1/4 of [BMP01]. Restrict to totally positive `c` last. For the conditional statement I no longer see a high-risk step. For the unconditional one, the step most likely to fail is step 7, when the second place carries a discrete series.
 
 ## 3. What is known
 
@@ -38,7 +38,8 @@ Here `S/|N(c)|` is summed and `C` is the size of `|N(c)|`. [BMP03] states (1) an
 
 | Source | Region | Bound |
 |---|---|---|
-| [BMP01], quoted in [BMP03, (1)] | `√C ≤ \|c_j\| ≤ 2√C`, all signs | `C^{1/4+ε}`, no exceptional eigenvalues |
+| [BMP01], Theorem 4.7.1 and Corollary 4.7.2 (p. 146), for `d = 2` | `0 < \|c_j\| ≤ X`, all signs, `C = X²` | `X^{1/2+ε}` (that is, `C^{1/4+ε}`) `+ X^{1/4+2β+ε}` (mixed) `+ X^{2β1+2β2+ε}` (doubly exceptional) |
+| [BMP01], Proposition 3.3.1 and Corollary 3.3.2 | spectral measure, all even weights | total weight `≪ N(X)²` for spectral parameters up to `X = (X_1, …, X_d)` |
 | [BMP03], Theorem 5, (42) | `C ≤ \|N(c)\| < 2C`, `A ≤ \|c/c'\| < B` | `C^{1/3+ε} + C^{1/4+β(1)} + C^{1/6+2β(2)}`, with `β(1)` for mixed and `β(2)` for doubly exceptional forms |
 | [BMP03], Theorem 6, (43) | same | `C^{1/4+β+ε}` for `1/12 < β < 1/4` |
 | [BMP03], Proposition 7 | same | `C^{1/2+ε}` from the Weil–Salié bound |
@@ -48,7 +49,14 @@ Here `S/|N(c)|` is summed and `C` is the size of `|N(c)|`. [BMP03] states (1) an
 | [BM98], (2) and Theorem 6.1 | spherical sum formula | `λ ≥ 3/16` at real places |
 | [BB11], Theorem 1 | all number fields | `δ_2 = 7/64` |
 
-**Is 1/6 for boxes already known?** Not in any source opened here. Searches for later work on sharp-cutoff sums over number fields also found nothing. Two sources could change this answer: [BMP01], which is available only as a scan I could not read, and the memoir [BM09]. Step 0 closes that gap.
+**Is 1/6 for boxes already known?** It is not in [BMP01]. Searches for later work on sharp-cutoff sums over number fields found nothing either. The memoir [BM09] has not been opened.
+
+**Where [BMP01] loses.** Its exponent `X^{1/2}` arises in two separate places, and both must be improved to reach `X^{1/3}`.
+
+- *One smoothing parameter for all places.* It takes `Y ≈ N(x)^{1/(d+2)}`, which balances `N(x)^{1/2}/Y` against `Y^{d/2}`. For `d = 2` this is the one-scale balance of Section 10.4. The two-scale decomposition below replaces it.
+- *Small conjugates bounded trivially.* Moduli with some `|c_j| < 1` are estimated by Lemma 4.1.3, without the sum formula. For `d = 2` this alone costs `X^{1/2}`. Step 5 applies the sum formula there too.
+
+**On Lemma 4.26 of the 1990 article.** [BMP01, pp. 148–149] says that the justification of (4.28) omits the strips `T1 < |c| < T1 + T0`, `1 < |c'| < T2`. By the transcription, it also says that the 1990 addendum omits mixed exceptional forms. Steps 3 and 7 address these two points.
 
 ## 4. Obstacle 1: the boundary strips
 
@@ -59,7 +67,7 @@ Here `S/|N(c)|` is summed and `C` is the size of `|N(c)|`. [BMP03] states (1) an
 **Two bounds for the piece with sharpness `(Z1, Z2)`.**
 
 - *Trivial.* A box of side lengths `Δ1, Δ2` contains `≪ 1 + Δ1Δ2` points of `O_K`. Units of `O_K` rescale it to a nearly square box, and nonzero elements have norm at least 1. With (2.8) this gives `T/(Z1Z2)`.
-- *Spectral.* The transform of `a_k` at `r = t` is `≪ t^{-1/2} Z^{-1} min(1, t/Z)(1 + t/Z)^{-A}`. The spectral weight in a unit cell at `(t1, t2)` is `≪ (1+t1)(1+t2)`. The sum over cells factors and gives `(Z1Z2)^{1/2}`.
+- *Spectral.* The transform of `a_k` at `r = t` is `≪ t^{-1/2} Z^{-1} min(1, t/Z)(1 + t/Z)^{-A}`. The total spectral weight of the dyadic box `t1 ~ R1`, `t2 ~ R2` is `≪ (R1R2)²`, by [BMP01, Corollary 3.3.2]. The sum over dyadic boxes factors and gives `(Z1Z2)^{1/2}`.
 
 **Balance.** `min(T/(Z1Z2), (Z1Z2)^{1/2}) ≤ T^{1/3}`, with equality at `Z1Z2 = T^{2/3}`. Use the spectral bound when `Z1Z2 ≤ T^{2/3}`. The remainder is a sum of `O(log T)` products, each bounded trivially.
 
@@ -69,7 +77,12 @@ Here `S/|N(c)|` is summed and `C` is the size of `|N(c)|`. [BMP03] states (1) an
 
 **Moduli with one small conjugate.** The box contains `c` with `|c1| ~ 1/Q < 1`. There the argument at place 1 is about `Q`, and the main terms are discrete series of weight about `Q`, as in [ST09, Theorem 4]. The two bounds become `(T/Q)^{1/2}/Z2` and `Q Z2^{1/2}`. Their minimum is at most `T^{1/3}`, with equality at `Q = T^{1/3}`, `Z2 = 1`. So this range is as critical as the main one.
 
-**Most likely to fail.** The uniform discrete-series and transition-range bounds for `1 ≤ Q ≤ T^{1/3}` (step 5).
+**The bound at place 1 is elementary.** Let `f` be a smooth bump and let `F` be the Fourier transform of `f(y)/y`, which decays rapidly.
+
+- *Discrete series.* Bessel's integral for `J_{k-1}` turns `∫ J_{k-1}(x) f(x/Q) dx/x` into an integral over `0 ≤ θ ≤ π` of `F(Q sin θ)` against `e^{±i(k-1)θ}`. Only `sin θ ≲ 1/Q` matters, so the transform is `≪ 1/Q` for every `k`. Integrating by parts in `θ` gives rapid decay for `k` beyond `Q`. With total weight `K²` for `k ~ K`, the sum is `≪ Q`.
+- *Principal and complementary series.* The kernel `∫ cos(x cosh ξ) cos(2tξ) dξ` gives `F(Q cosh ξ)` in the same way. This is `≪ Q^{-A}`, so these terms are negligible.
+
+**Most likely to fail.** Nothing in the tempered range looks high-risk now. The exceptional range depends on step 7.
 
 ### Mechanism (b): norm and aspect-ratio regions
 
@@ -114,7 +127,7 @@ I checked by hand that the ratio of the diagonal term to the Kloosterman term th
 
 ## 6. Obstacle 3: the spectral ranges
 
-For the piece with sharpness `(Z1, Z2)`, with the unit-cell weight bound of step 2:
+For the piece with sharpness `(Z1, Z2)`, with the weight bound of step 2:
 
 | Range | Contribution |
 |---|---|
@@ -123,7 +136,7 @@ For the piece with sharpness `(Z1, Z2)`, with the unit-cell weight bound of step
 | `t1 ≤ Z1`, `t2 > Z2` | `(Z1Z2)^{1/2}`, with rapid decay in `t2/Z2` |
 | both large | `(Z1Z2)^{1/2}`, with rapid decay in both |
 
-The mixed ranges that the 1990 proof omits need no separate argument, because the transform and the cell weight both factor. For bounded `t_i` the transform may grow like `log T`. The continuous spectrum has polylogarithmic density ([BM10, (37)]) and contributes `T^ε`.
+The mixed ranges that the 1990 proof omits need no separate argument, because the transform and the weight bound both factor. For bounded `t_i` the transform may grow like `log T`. The continuous spectrum has polylogarithmic density ([BM10, (37)]) and contributes `T^ε`.
 
 **Discrete series.** Kuznetsov avoids these terms by replacing `φ` with `φ_H`. With two places the discarded part includes `(φ_1 - φ_{1,H}) ⊗ φ_2`. Bounded trivially it costs about `T^{1/2}`, which is exponent 1/4 again. So the holomorphic and mixed-weight terms must be kept, through [BMP03, Theorem 4].
 
@@ -153,7 +166,7 @@ The finitely many doubly exceptional forms could perhaps be excluded numerically
 
 ## 8. Obstacle 5: uniform test classes
 
-For fixed `ν, ν'` the mechanism needs the following.
+For fixed `ν, ν'`, the conditional theorem needs none of these, because [BMP01, Corollary 3.3.2] supplies the weights. Items 2–4 are needed for the density estimate (step 7), and items 1 and 2 for the optional step 10.
 
 1. **Unit-cell weights.** Positive tests concentrated at `(R1, R2)`, with `H`-transforms bounded by `R^{1/2} min(X, X^{1/2})` at each place. This uses Theorem 7.4 with constants uniform in `R`. In Lemma 10.1 the constant depends on `p`.
 2. **A variant of Lemma 10.2** for `f(x) = min(x, x^{1/2})`. The orbit sum still converges, because `x^{1/2} · (P/x)` decays.
@@ -165,17 +178,17 @@ For fixed `ν, ν'` the mechanism needs the following.
 
 | Step | Inputs | Expected output | Status | Depends on | Difficulty |
 |---|---|---|---|---|---|
-| 0. Finish the literature check | [BMP01], [BM09], [DI82] | Confirmation that 1/6 for boxes is new; exact theorem numbers | open (access) | none | low |
-| 1. Uniform `H`-bounds | Lemma 7.3, Theorem 7.4 | Section 8, items 1–4 | provable by standard methods | none | medium |
-| 2. Unit-cell weights, spherical forms | Theorem 1.1, (2.8), step 1 | Weight `≪ (1+t1)(1+t2)` per cell | provable by standard methods | 1 | medium |
+| 0. Finish the literature check | [BM09], [DI82]; a direct look at [BMP01] | Odd-parity formula located; the transcribed statements of [BMP01] confirmed | mostly done: 1/6 is not in [BMP01] | none | low |
+| 1. Uniform `H`-bounds | Lemma 7.3, Theorem 7.4 | Section 8, items 1–4 | provable by standard methods; needed only for steps 7 and 10 | none | medium |
+| 2. Spectral weights | [BMP01, Proposition 3.3.1 and Corollary 3.3.2] | Weight `≪ (R1R2)²` per dyadic box, discrete series included | known | none | low |
 | 3. Edge decomposition | Lattice count, (2.8) | Trivial bound `T/(Z1Z2)` for pieces and remainder | provable by standard methods | none | low |
-| 4. Main range, `\|c1\|, \|c2\| ≥ 1` | [BMP03, Theorem 4], steps 2 and 3 | `T^{1/3+ε}` from tempered spherical forms | provable by standard methods | 2, 3 | medium |
-| 5. Small-conjugate range | [BMP03, Theorem 4], Bessel asymptotics as in [ST09] | Cell weights with discrete series; the bound `Q Z2^{1/2}` | expected from standard methods, main risk | 2, 3 | high |
+| 4. Main range, `\|c1\|, \|c2\| ≥ 1` | [BMP03, Theorem 4], steps 2 and 3 | `T^{1/3+ε}` from tempered spherical forms | provable by standard methods | 2, 3 | low to medium |
+| 5. Small-conjugate range | [BMP03, Theorem 4], step 2, Bessel's integral | The bound `Q Z2^{1/2}`, improving on [BMP01, Lemma 4.1.3] | provable by standard methods (sketch in Section 4) | 2, 3 | medium |
 | 6. Conditional theorem, all signs | Steps 4 and 5 | `(T1T2)^{1/6+ε}`, no exceptional parameters | follows | 4, 5 | low |
 | 7. Density estimate | Theorem 1.1, step 1; a discrete-series analogue | Mixed weight `≪ Z^{2-8σ+ε}` | provable by standard methods; analogue to be checked | 1, 5 | medium to high |
 | 8. Unconditional theorem, all signs | Steps 6 and 7, [BB11] | 1/6 plus doubly exceptional terms; `(T1T2)^{7/32+ε}` overall | follows | 6, 7 | low |
 | 9. Totally positive `c` | Odd-parity formula, `ξ = (1,1)` | Steps 6 and 8 for the original box | known formula (to be located), then repeat steps 2–5 | 0, 5 | medium |
-| 10. Optional: improve [BMP03, Theorem 5] | Section 4, mechanism (b) | `C^{1/4+ε}` for norm and ratio regions, no exceptional parameters | provable by standard methods | 2 | medium |
+| 10. Optional: improve [BMP03, Theorem 5] | Section 4, mechanism (b) | `C^{1/4+ε}` for norm and ratio regions, no exceptional parameters; needs unit-cell weights (Section 8, item 1) | provable by standard methods | 1 | medium |
 
 ## 10. Checks made
 
@@ -186,7 +199,8 @@ For fixed `ν, ν'` the mechanism needs the following.
   - the count of points of `Z[√2]` in 4000 random boxes (those with `Δ1Δ2 ≤ 3·10⁴`) never exceeded `1 + Δ1Δ2`;
   - the window bound of Section 8, item 3, holds for `Z = 5` and `20` and `X` from 0.01 to 150;
   - the long-test bound of item 4 was checked at one width only.
-- Not checked numerically: the discrete-series bounds of step 5 and the density estimate of step 7.
+- The discrete-series sum of step 5 divided by `Q` stays between 0.57 and 0.68 for `Q` from 1 to 300, and the principal-series part falls from 0.75 at `Q = 1` to `4·10^{-5}` at `Q = 30`.
+- Not checked numerically: the density estimate of step 7.
 
 ## 11. Passages of the paper to revisit if the plan is approved
 
@@ -194,7 +208,7 @@ For fixed `ν, ν'` the mechanism needs the following.
 - Section 10.4, step 1, and Section 10.5, item 1: the opposite-sign formula should be the odd-parity formula.
 - Section 10.4, step 3: the discrete series is missing.
 - Section 10.4, last paragraph: the mixed threshold 1/12.
-- Section 1.4 and Section 10.4: credit the exponent 1/4 to [BMP01].
+- Section 1.4 and Section 10.4: credit the exponent 1/4 to [BMP01, Corollary 4.7.2], and note that it is unconditional given `σ ≤ 7/64`.
 
 Anything not fully verified would enter the paper as a "Remark 2026.n", and error commentary would go only in the revision log.
 
@@ -215,6 +229,10 @@ Anything not fully verified would enter the paper as a "Remark 2026.n", and erro
 - [Ku81] N. V. Kuznetsov, Math. USSR Sbornik 39 (1981), 299–342, from Math-Net.Ru. Some formulas are garbled in that text, so check the theorem and equation numbers above against a clean copy.
 - [BM98] R. W. Bruggeman, R. J. Miatello, GAFA 8 (1998), 627–655, from Bruggeman's web page.
 
+**Read only through a transcription**
+
+- [BMP01] R. W. Bruggeman, R. J. Miatello, I. Pacharoni, Estimates for Kloosterman sums for totally real number fields, J. reine angew. Math. 535 (2001), 103–164. Gemini ("Carbon") transcribed and summarized Section 4 and described Section 3 from a scan. It restored unclear symbols from context. The exponents used here are consistent with each other and with [BMP03, (1)], but check the page images before citing or quoting [BMP01] in the paper.
+
 **Attached but not used**
 
 - `BMP03b.pdf` (Density results for automorphic forms on Hilbert modular groups, GAFA 13, 2003), skimmed.
@@ -223,6 +241,5 @@ Anything not fully verified would enter the paper as a "Remark 2026.n", and erro
 
 **Not opened**
 
-- [BMP01] J. reine angew. Math. 535 (2001), 103–164. The scan at `webspace.science.uu.nl/~brugg103/notes/01BMP-eKstrnf-scan.pdf` has no text layer. Its results are cited here only as [BMP03] quotes them.
 - [BM09] Memoirs of the AMS 197, no. 919. Only a library catalog entry with chapter titles was seen.
 - [DI82] J.-M. Deshouillers, H. Iwaniec, Invent. Math. 70 (1982), 219–288. Paywalled.

@@ -22,8 +22,8 @@
 \newcommand{\eps}{\varepsilon}
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
-\title{On the Kuznetsov--Bruggeman formula for a Hilbert modular surface, revisited\thanks{The original article, entitled \emph{On the Kuznetsov--Bruggeman formula for a Hilbert modular surface having one cusp}, appeared in \emph{Mathematische Zeitschrift} \textbf{203} (1990), 59--104, with an addendum in \textbf{205} (1990), 163. The present revision is based on the 1997 corrected LaTeX transcription and is dated December 6, 2026.}\\[6pt]
-\large Corrected and expanded version (Draft 13)}
+\title{On the Kuznetsov--Bruggeman formula for a Hilbert modular surface, revisited\thanks{The original article, entitled \emph{On the Kuznetsov--Bruggeman formula for a Hilbert modular surface having one cusp}, appeared in \emph{Mathematische Zeitschrift} \textbf{203} (1990), 59--104, with an addendum in \textbf{205} (1990), 163. The present revision is based on the 1997 corrected LaTeX transcription and is dated December 7, 2026.}\\[6pt]
+\large Corrected and expanded version (Draft 14)}
 \author{David Joyner, ChatGPT (OpenAI), and Claude (Anthropic)\\
 \small Correspondence: \texttt{wdjoyner@gmail.com}}
 \date{Original draft: 1990. Corrected and expanded draft: 2026}
@@ -58,9 +58,11 @@ for the completed function alone does not suffice. We explain how such parameter
 affect sums of Kloosterman sums. We restate the two estimates of the
 original article and the gap in the second, prove the coefficient bound
 \(|\rho_j(\nu)|\ll_{j,\epsilon}\Nm(\nu)^{1/4+\epsilon}\), and outline
-proofs of repaired forms of the other estimates. The outline suggests
-the exponent \(1/4\) for sums of Kloosterman sums over boxes, with no
-hypothesis on mixed parameters.
+a proof of a repaired form of the first. For the second estimate, on sums
+of Kloosterman sums over boxes, we state the results of the companion
+paper \cite{JC26}. It obtains the original exponent \(1/6\), up to
+\(\epsilon\), if there are no exceptional parameters, and \(23/96\)
+unconditionally.
 \end{abstract}
 \tableofcontents
 
@@ -347,10 +349,10 @@ unit associates have the same norm. See \cite{BMP03} and
 Section~\ref{sec:exc-kloosterman}. A real-place Ramanujan--Selberg
 hypothesis removes possible exceptional growth contributions
 from the spectral expression for arithmetic sums. It does not
-supply the missing estimates for the tempered spectrum, inversion
-of test functions, sign classes, or boundary strips. In particular
-the historical exponent \(1/6\) does not follow merely by
-assuming that conjecture.
+by itself supply the estimates for the tempered spectrum, the inversion
+of test functions, the sign classes, or the boundary strips. The companion
+paper \cite{JC26} supplies them, and with that hypothesis it obtains the
+historical exponent \(1/6\), up to \(\epsilon\).
 
 The direction in which we use \eqref{eq:main} depends on the question.
 To estimate Fourier coefficients or spectral density, we choose \(h\)
@@ -386,9 +388,10 @@ We do not pursue this here.
 Section~\ref{sec:estimates} restates the two estimates of the
 original article, including the one whose proof the addendum corrected.
 Proposition~\ref{prop:coefficient} proves the bound
-\(|\rho_j(\nu)|\ll_{j,\epsilon}\Nm(\nu)^{1/4+\epsilon}\), and
-Sections~\ref{sec:weyl-plan}--\ref{sec:kloosterman-plan} outline proofs
-of repaired forms of the others.
+\(|\rho_j(\nu)|\ll_{j,\epsilon}\Nm(\nu)^{1/4+\epsilon}\).
+Section~\ref{sec:weyl-plan} outlines a proof of a repaired mean-square
+estimate. Section~\ref{sec:kloosterman-plan} states the Kloosterman-sum
+estimates proved in the companion paper \cite{JC26}.
 
 The two Ramanujan conjectures discussed in
 Section~\ref{sec:conjecture-terms} would change the estimates of the
@@ -402,11 +405,8 @@ Rankin--Selberg \(L\)-functions. If it holds, the cuspidal sum in
 Kloosterman-sum estimate of the original article, the sum over
 exceptional forms and the 1997 hypothesis on mixed parameters both drop
 out, leaving the conditional bound \((T_1T_2)^{1/6+\epsilon}\) for the
-box sum of Section~\ref{sec:estimates-1990}. This does not by
-itself prove that bound. The outline of Section~\ref{sec:kloosterman-plan}
-suggests the exponent \(1/4\), at which the proposed bounds absorb
-the exceptional terms without an additional hypothesis, and the exponent \(1/6\) also needs
-cancellation along boundary strips.
+box sum of Section~\ref{sec:estimates-1990}. This conditional bound is
+proved in \cite{JC26}. See Section~\ref{sec:kloosterman-plan}.
 \item The \emph{Ramanujan--Petersson conjecture} at the finite places
 would improve Proposition~\ref{prop:coefficient} to
 \(|\rho_j(\nu)|\ll_{j,\epsilon}\Nm(\nu)^{\epsilon}\). The
@@ -443,8 +443,10 @@ estimate. Their discussion also identifies an ambiguity between
 element and ideal indexing in the original paper.
 The estimates in \cite{BMP01} and \cite[pp.~90--119]{BMP03} concern
 Kloosterman sums over totally real fields and real quadratic
-norm-aspect-ratio regions, respectively. They are pertinent to the
-remaining asymptotic applications. The monograph \cite{BM09}
+norm-aspect-ratio regions, respectively. For dyadic boxes, and if there are no exceptional eigenvalues,
+\cite{BMP01} obtains the exponent \(1/4\), as quoted in
+\cite[(1)]{BMP03}. The companion paper
+\cite{JC26} improves it. The monograph \cite{BM09}
 provides a general representation-theoretic framework, while
 \cite[Section 2.1]{BM10} uses a Kuznetsov-type formula to derive
 weighted cuspidal density results. The present paper does not
@@ -2533,8 +2535,9 @@ family of test functions. Section~\ref{sec:estimates-1990} restates the
 two estimates of the original article and the gap in the second.
 Section~\ref{sec:coefficient-bound} proves the bound for Fourier
 coefficients in the \(\nu\)-aspect.
-Sections~\ref{sec:weyl-plan}--\ref{sec:kloosterman-plan} outline proofs
-of repaired forms of the other estimates, and
+Section~\ref{sec:weyl-plan} outlines a proof of a repaired mean-square
+estimate. Section~\ref{sec:kloosterman-plan} states what is now known about
+the Kloosterman-sum estimate.
 Section~\ref{sec:outstanding} lists the remaining problems.
 
 \subsection{Statements, the gap, and the 1997 repair}\label{sec:estimates-1990}
@@ -2818,100 +2821,102 @@ Lemma~\ref{lem:unit-sum-power} for those bounds, and \eqref{eq:weil}.
 The outcome should be \(E_\nu\) as above.
 \end{enumerate}
 
-\subsection{Toward the Kloosterman-sum estimate}\label{sec:kloosterman-plan}
-We outline a proof of a repaired form of Lemma~4.26 of \cite{Jo90}. The
-outline indicates that the method gives the exponent \(1/4\), not
-\(1/6\), and that it then needs no hypothesis on mixed parameters.
+\subsection{The Kloosterman-sum estimate}\label{sec:kloosterman-plan}
+This section states what is now known about the second estimate,
+Lemma~4.26 of \cite{Jo90}. The proofs are in the companion paper
+\cite{JC26}. They do not use Theorem~\ref{thm:main}.
 
+Let \(\sigma\) be the supremum of the exceptional parameters of the
+cuspidal representations of even weight for \(\Gamma\), at either place,
+with \(\sigma=0\) if there are none. Recall that
+\(S_{\nu,\nu'}(T_1,T_2)\) is the sum over totally positive moduli.
+
+\begin{theorem}[\cite{JC26}]\label{thm:box}
+Let \(T_1\asymp T_2\) with \(T_1,T_2\ge1\), and let \(\epsilon>0\).
 \begin{enumerate}
-\item \emph{Sign classes.} The box counts totally positive \(c\). The
-arithmetic side of \eqref{eq:main} sees only \(|c_1|,|c_2|\), so it also
-contains the moduli of mixed sign. If \(\Nm(\eps)=-1\), as for
-\(\mathbb Q(\sqrt2)\), multiplication by \(\eps\) carries mixed-sign
-moduli to totally positive ones, but by \eqref{eq:S-unit} it changes the
-frequencies to \(\eps^{-1}\nu\) and \(\eps^{-1}\nu'\), which are not
-totally positive. Separating the sign classes therefore needs the
-opposite-sign (\(K\)-Bessel) sum formula, which this paper does not
-treat.
-\item \emph{Smoothing.} Take a product test \(\phi=\phi_1\otimes\phi_2\)
-in the variables \(X_i\), equal to the indicator of the box except
-within relative distance \(T_0/T_i\) of its edges. By the remark in
-Section~\ref{sec:estimates-1990}, the smoothing error is about
-\(T_0\,(T_1T_2)^{\epsilon}\) when \(T_1\asymp T_2\).
-\item \emph{Tempered spectrum.} The spectral transform of \(\phi\) is a
-product \(h_1\otimes h_2\), and each factor satisfies Kuznetsov's
-one-place bounds \cite{Ku81}. Split the spectral side at cutoffs
-\(M_1,M_2\) into four ranges, including the two mixed ranges that
-\cite{Jo90} omits. In each range, bound the sum by the a priori weights
-of Section~\ref{sec:weyl-plan} on dyadic boxes. The expected total is
-\((T_1/T_0)^{1/2}(T_2/T_0)^{1/2}(T_1T_2)^{\epsilon}\), the product of
-the one-place bounds.
-\item \emph{Exceptional and mixed parameters.} At an exceptional place
-the transform has size about \(T_i^{2\sigma}\). A doubly exceptional form
-contributes about \(T_1^{2\sigma_1}T_2^{2\sigma_2}\). A mixed family
-contributes about \(T_1^{2\sigma_1}(T_2/T_0)^{1/2}\), using the a priori
-bound for the family's total weight from Section~\ref{sec:weyl-plan}.
-\item \emph{Balancing.} With \(T_1\asymp T_2\asymp T\), the tempered
-bound \(T/T_0\) and the smoothing error \(T_0\) balance at
-\(T_0=T^{1/2}\), giving \((T_1T_2)^{1/4+\epsilon}\). With
-\(\sigma\le7/64\), the mixed terms are at most \(T^{7/32+1/4}=T^{15/32}\)
-and the doubly exceptional terms at most \(T^{7/16}\). Both are below
-\(T^{1/2}\), so they are absorbed.
+\item If there are no exceptional parameters, then
+\[
+ S_{\nu,\nu'}(T_1,T_2)\ll_{\epsilon,\nu,\nu'}(T_1T_2)^{1/6+\epsilon}.
+\]
+\item Without this hypothesis,
+\[
+ S_{\nu,\nu'}(T_1,T_2)\ll_{\epsilon,\nu,\nu'}
+ (T_1T_2)^{(1+4\sigma)/6+\epsilon}+(T_1T_2)^{2\sigma+\epsilon}.
+\]
+With the bound \(\sigma\le7/64\) of \cite{BB11}, the right side is
+\(\ll(T_1T_2)^{23/96+\epsilon}\).
 \end{enumerate}
-The expected outcome is therefore
-\(S_{\nu,\nu'}(T_1,T_2)\ll_{\epsilon,\nu,\nu'}(T_1T_2)^{1/4+\epsilon}\)
-for \(T_1\asymp T_2\), with no hypothesis on mixed parameters. Reaching
-the exponent \(1/6\) of \cite{Jo90} would need cancellation in the sums
-over the boundary strips, for instance by a one-place Kuznetsov argument
-along each strip. For results on sums of Kloosterman sums in norm and
-aspect-ratio regions of real quadratic fields, see \cite{BMP03}.
+\end{theorem}
 
-Exceptional parameters matter at the exponent \(1/6\). With
-\(T_1\asymp T_2\asymp T\), the target there is \(T^{1/3}\), and step 3
-then needs \(T/T_0\le T^{1/3}\). By the bookkeeping of step 4, a doubly
-exceptional form contributes up to \(T^{4\sigma}\), and a mixed family
-up to about \(T^{2\sigma+1/6}\). Both are at most \(T^{1/3}\) exactly
-when \(\sigma\le1/12\). The bound \(\sigma\le7/64\) does not reach
-this. That is why Lemma~4.26 of \cite{Jo90} carries a sum over
-exceptional forms, and why the 1997 transcription adds a hypothesis on
-mixed parameters. If there are no exceptional parameters, as GRH for the
-finite Rankin--Selberg \(L\)-functions would imply
-(Section~\ref{sec:exc-L}), step 4 is empty. The conditional form of the
-estimate is then
-\(S_{\nu,\nu'}(T_1,T_2)\ll_{\epsilon,\nu,\nu'}(T_1T_2)^{1/6+\epsilon}\),
-with neither the extra sum nor the hypothesis. Proving it would still
-need cancellation along the boundary strips.
+In the notation of \cite{JC26}, the frequencies are \(r=\nu/2\) and
+\(r_1=\nu'/2\), because the characters in this paper carry the factor
+\(\pi i\). Part~(1) is the conditional form of Lemma~4.26, up to
+\(\epsilon\). Part~(2) needs no hypothesis on mixed parameters.
+
+\paragraph{How the obstacles are removed.}
+The proof in \cite{JC26} deals with the gaps described in
+Section~\ref{sec:estimates-1990} as follows.
+\begin{enumerate}
+\item \emph{Boundary strips.} Write \(T_1\asymp T_2\asymp T\). Suppose
+that a piece of the box is cut off with relative width \(1/Z_i\) at place
+\(i\). By \eqref{eq:weil} it contributes about \(T/(Z_1Z_2)\). The
+spectral side bounds it by about \((Z_1Z_2)^{1/2}\). The smaller of the
+two is at most \(T^{1/3}\). A strip is sharp at one place only, so its
+spectral cost is \(Z^{1/2}\) and not \(Z\). Using one width for the whole
+box would give only \(T^{1/2}\), which is the exponent \(1/4\).
+\item \emph{Mixed spectral ranges.} The test functions and the bound for
+the spectral weights are both products over the two places. The ranges
+with one small and one large parameter are therefore included without a
+separate argument.
+\item \emph{Discrete series.} The formula \eqref{eq:main} is spherical. A
+prescribed weight on the moduli also brings in discrete series. The proof
+uses the sum formula of \cite{BMP03}, which contains them. They dominate
+the estimate for moduli with \(|c_1|<1\) or \(|c_2|<1\).
+\item \emph{Sign classes.} The weights in \eqref{eq:main} depend only on
+\(|c_1|\) and \(|c_2|\). To isolate totally positive moduli, \cite{JC26}
+adds a second sum formula, for functions that are odd under the center at
+both places. Its Kloosterman terms carry the sign of \(\Nm(c)\).
+\item \emph{Exceptional parameters.} A doubly exceptional form
+contributes at most \(T^{4\sigma}\), which is at most \(T^{1/3}\) exactly
+when \(\sigma\le1/12\). Mixed forms contribute at most
+\(T^{(1+4\sigma)/3}\). No mixed or doubly exceptional parameters occur in
+the odd formula.
+\end{enumerate}
+
+\begin{example}
+Let \(T=10^6\) and ignore constants. For a strip with \(Z_2=1\), the two
+bounds \(T/Z_1\) and \(Z_1^{1/2}\) meet at \(Z_1=10^4\), where both are
+\(10^2=T^{1/3}\). With the same width at both places, the bounds \(T/Z\)
+and \(Z\) meet at \(Z=10^3=T^{1/2}\).
+\end{example}
+
+If GRH holds for the finite Rankin--Selberg \(L\)-functions in the
+strengthened form of Section~\ref{sec:exc-L}, then under the hypotheses
+stated there no exceptional parameters occur, and part~(1) applies. For
+results on sums of Kloosterman sums in norm and aspect-ratio regions of
+real quadratic fields, see \cite{BMP03}.
 
 \begin{remarkyear}{6}
-Sections~\ref{sec:weyl-plan} and~\ref{sec:kloosterman-plan} are plans,
-not proofs. Only Lemmas~\ref{lem:bessel-bound} and~\ref{lem:unit-sum-power}
-and Proposition~\ref{prop:coefficient} are proved. The exponents and
-error terms in the two plans are heuristic, and the claims about the
-proofs in \cite{Jo90} refer to the 1997 transcription.
+Section~\ref{sec:weyl-plan} is a plan, not a proof. Its error terms are
+heuristic. The claims about the proofs in \cite{Jo90} refer to the 1997
+transcription. The proofs in \cite{JC26} have been reviewed by AI systems
+only, and no human referee has checked them. That paper also records which
+of its sources could not be read in the original.
 \end{remarkyear}
 
 \subsection{Outstanding analytic work}\label{sec:outstanding}
-The following problems remain open within the approach developed here.
-Sections~\ref{sec:weyl-plan} and~\ref{sec:kloosterman-plan} indicate
-how each might be approached.
+The following problems remain open. The first two concern the estimates of
+\cite{Jo90}, and the third concerns Theorem~\ref{thm:main} itself.
 \begin{enumerate}
-\item \emph{Sign classes.} The range \(0<c\le T_1,\ 0<\bar c\le T_2\)
-consists of totally positive elements, while the arithmetic side of
-\eqref{eq:main} also contains the moduli of mixed sign. Separating them
-needs the opposite-sign sum formula.
-\item \emph{Smoothing.} Product smoothing produces boundary strips, not
-only corners. Bounded trivially, the strips limit the method to the
-exponent \(1/4\). The exponent \(1/6\) needs cancellation along them.
-\item \emph{Mixed spectral ranges.} The spectral side must be bounded in
-all four ranges, including those where one parameter is small and the
-other large. The proof in \cite{Jo90} omits them.
-\item \emph{Exceptional and mixed parameters.} Their contributions must
-be bounded with the test functions in hand. With the Blomer--Brumley
-bound they appear to be absorbed at the exponent \(1/4\), so no
-hypothesis on mixed parameters should be needed.
-\item \emph{Uniform test classes.} Theorem~\ref{thm:main} must be
-extended to tests with a positive majorant, and uniform bounds are
-needed for the Bessel transforms of the smoothed indicators \(h_T\). The
+\item \emph{The mean-square estimate.} Section~\ref{sec:weyl-plan} is only
+an outline. Its main step is a uniform bound for the Bessel transforms of
+the smoothed indicators \(h_T\).
+\item \emph{Exceptional and mixed parameters.} Without a hypothesis,
+Theorem~\ref{thm:box} gives the exponent \(23/96\) and not \(1/6\). A
+density estimate for mixed forms would improve this to \(7/32\). The
+condition needed is stated in \cite{JC26}.
+\item \emph{Uniform test classes.} Theorem~\ref{thm:main} should be
+extended to tests with a positive majorant. The
 passage from compact seeds to power seeds in Section~\ref{sec:poincare}
 raises the same kind of question. Compare \cite{BM98,BMP01,BMP03,BM10}.
 \end{enumerate}
@@ -2937,11 +2942,10 @@ strengthened finite-function GRH for the Rankin--Selberg \(L\)-functions
 under the hypotheses of Section~\ref{sec:exc-L}. Proposition~\ref{prop:residual} shows that the
 continuous spectrum contributes no exceptional eigenvalues.
 Proposition~\ref{prop:coefficient} recovers the coefficient bound of the
-original article in the \(\nu\)-aspect. The other two estimates of that
-article are not re-established. Sections~\ref{sec:weyl-plan}
-and~\ref{sec:kloosterman-plan} outline how they might be, and suggest
-that the Kloosterman-sum estimate should be stated with the exponent
-\(1/4\).
+original article in the \(\nu\)-aspect. The mean-square estimate is not
+re-established, and Section~\ref{sec:weyl-plan} outlines how it might be.
+For the Kloosterman-sum estimate, Theorem~\ref{thm:box} quotes the results
+of the companion paper \cite{JC26}.
 
 Section~\ref{sec:conjecture-terms} identifies the four contributions
 to the formula and the conjectures relevant to each. The conjectures
@@ -2949,11 +2953,7 @@ of Section~\ref{sec:ramanujan} would affect the applications as follows. Under t
 the formula has no exceptional cuspidal terms, and the Kloosterman-sum
 estimate of the original article takes the conditional form
 \((T_1T_2)^{1/6+\epsilon}\), without its sum over exceptional forms or
-the 1997 hypothesis. At the exponent \(1/4\) of the repaired plan the proposed bounds
-would absorb exceptional terms without an extra hypothesis. This is
-part of the outline, not an established estimate. The exponent
-\(1/6\) would still need additional analytic work, including
-cancellation along the boundary strips. The Ramanujan--Petersson conjecture would improve
+the 1997 hypothesis. This is part~(1) of Theorem~\ref{thm:box}. The Ramanujan--Petersson conjecture would improve
 Proposition~\ref{prop:coefficient} from \(\Nm(\nu)^{1/4+\epsilon}\) to
 \(\Nm(\nu)^{\epsilon}\); for Hecke eigenforms the Blomer--Brumley bound
 already gives \(\Nm(\nu)^{7/64+\epsilon}\).
@@ -3469,6 +3469,10 @@ Mathematical Society \textbf{65} (1987), no.~359.
 for a Hilbert modular surface having one cusp,
 \emph{Math. Z.} \textbf{203} (1990), 59--104.
 \bibitem[Jo90a]{Jo90a} D. Joyner, Addendum: On the Kuznetsov--Bruggeman formula for a Hilbert modular surface having one cusp, \emph{Math. Z.} \textbf{205} (1990), 163.
+\bibitem[JC26]{JC26} D. Joyner and Claude (Anthropic), Sums of Kloosterman
+sums over boxes in real quadratic fields, Draft 5, 2026,
+\texttt{conditional-exponent-1-6.tex} in the repository
+\url{https://github.com/wdjoyner/trace-formulas}.
 \bibitem[Ku81]{Ku81} N. V. Kuznetsov, Petersson's conjecture for cusp
 forms of weight zero and Linnik's conjecture. Sums of Kloosterman
 sums, \emph{Math. USSR Sbornik} \textbf{39} (1981), 299--342.

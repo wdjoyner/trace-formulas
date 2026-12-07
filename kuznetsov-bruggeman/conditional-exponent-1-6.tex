@@ -32,7 +32,7 @@
 \DeclareMathOperator{\re}{Re}
 \DeclareMathOperator{\im}{Im}
 
-\title[Sums of Kloosterman sums over boxes]{Sums of Kloosterman sums over boxes\\ in real quadratic fields\\[4pt] \normalsize Independent archimedean smoothing and the conditional exponent \(1/6\)\\[2pt] Draft 4}
+\title[Sums of Kloosterman sums over boxes]{Sums of Kloosterman sums over boxes\\ in real quadratic fields\\[4pt] \normalsize Draft 5}
 \author{David Joyner and Claude (Anthropic)}
 \email{wdjoyner@gmail.com}
 \date{December 7, 2026}
@@ -543,8 +543,10 @@ because \(|\eta_1\eta_2|=1\).}
 
 \begin{lemma}\label{lem:count}
 Let \(I_1,I_2\subset\R\) be intervals of lengths
-\(\Delta_1,\Delta_2>0\). The number of \(c\in\OO\) with \(c_1\in I_1\)
-and \(c_2\in I_2\) is \(\ll1+\Delta_1\Delta_2\).
+\(\Delta_1,\Delta_2>0\). Then
+\[
+ \#\{c\in\OO:c_1\in I_1,\ c_2\in I_2\}\ll1+\Delta_1\Delta_2.
+\]
 \end{lemma}
 
 \begin{proof}
@@ -973,7 +975,9 @@ Let
 
 \begin{proposition}\label{prop:signs}
 We have
-\(\Sigma_{++}=\frac14\bigl(\Sigma+\Sigma_{\mathrm{sgn}}\bigr)\).
+\[
+ \Sigma_{++}=\tfrac14\bigl(\Sigma+\Sigma_{\mathrm{sgn}}\bigr).
+\]
 \end{proposition}
 
 \begin{proof}
@@ -1177,7 +1181,9 @@ should include \eqref{eq:oddformula}. We have not seen it.
 
 \begin{proposition}\label{prop:odd}
 For \(T_1,T_2\ge1\) and \(\eps>0\),
-\(|\Sigma_{\mathrm{sgn}}(T_1,T_2)|\ll X^{1/3+\eps}\).
+\[
+ |\Sigma_{\mathrm{sgn}}(T_1,T_2)|\ll X^{1/3+\eps}.
+\]
 \end{proposition}
 
 \begin{proof}
@@ -1523,65 +1529,163 @@ it decays rapidly. At \(x=0.5,2,4,6,20\), with the integral cut off at
 \end{example}
 
 \section*{Glossary}
+The entries below are short summaries in the conventions of this paper.
+
 \begin{description}
-\item[Automorphic representation] An irreducible representation of the group that occurs in the spectral decomposition of the square-integrable functions on \(\operatorname{SL}_2(\OO)\backslash\operatorname{SL}_2(\R)^2\). Cuspidal ones occur as subspaces. Those in the continuous spectrum occur only in a direct integral.
-\item[Bessel differential equation] The equation \((y\,d/dy)^2u+y^2u=\mu^2u\), satisfied by \(J_\mu\) and \(J_{-\mu}\).
-\item[Bessel kernel] The function of a spectral parameter \(\nu\) and a positive number \(x\), built from Bessel functions, that links the two sides of the sum formula.
-\item[Bessel transform] The integral of a test function against the Bessel kernel. It turns a weight on moduli into a weight on spectral parameters.
-\item[Casimir operator] The second-order differential operator on \(\operatorname{SL}_2(\R)\) that commutes with the group. It is normalized here so that on functions on the upper half-plane it is \(-y^2(\partial_x^2+\partial_y^2)\).
-\item[Central character] The character by which the center of a group acts in an irreducible representation. For \(\operatorname{SL}_2(\R)\) it is the sign by which \(-1\) acts.
-\item[Complementary series] The unitary representations of \(\operatorname{SL}_2(\R)\) of even parity with a real parameter \(0<\nu<\frac12\). They are not tempered.
-\item[Continuous spectrum] The part of the space of square-integrable functions that is built from Eisenstein series instead of cusp forms.
-\item[Contour shifting] Moving a line of integration in the complex plane. The integral changes by \(\pm2\pi i\) times the residues of the poles that are crossed.
-\item[Cusp form] An automorphic form whose constant Fourier term vanishes at every cusp. It decays rapidly near the cusps.
-\item[Discrete series] An irreducible representation of \(\operatorname{SL}_2(\R)\) with square-integrable matrix coefficients. Those of lowest or highest weight \(\pm k\), \(k\ge2\), correspond to holomorphic and antiholomorphic forms of weight \(k\).
-\item[Dyadic decomposition] A division of a range into pieces on which a variable changes by at most a constant factor, usually \(2\).
-\item[Edge piece] A smooth function of \(\log|c_j|\) concentrated within relative distance about \(1/Z\) of the sharp boundary \(|c_j|=T_j\).
-\item[Eisenstein series] An automorphic form obtained by averaging a power of the height over the group. It is not square-integrable.
-\item[Exceptional parameter] A spectral parameter \(\nu\) with \(0<\nu<\frac12\). It corresponds to a Laplace eigenvalue between \(0\) and \(\frac14\).
-\item[Field norm and trace] For \(c\in K\), the product \(c_1c_2\) and the sum \(c_1+c_2\) of its two conjugates. Both are rational.
-\item[Fourier coefficient] The number multiplying a standard function of the vertical variables and an exponential \(e(\Tr(rx))\) in the expansion of an automorphic form. The spectral measure uses coefficients normalized to remove factors that depend on the spectral parameters.
-\item[Fundamental unit] A unit \(\eta>1\) of \(\OO\) such that every unit is \(\pm\eta^m\) for an integer \(m\). For \(\Q(\sqrt2)\) it is \(1+\sqrt2\).
-\item[Geometric-to-spectral form] A version of the sum formula in which one chooses the weight on the Kloosterman sums, and the weight on the spectrum is computed from it.
-\item[Hilbert modular group] The group \(\operatorname{SL}_2(\OO)\), acting on a product of two upper half-planes through the two real embeddings of \(K\).
-\item[Interpolation inequality] The fact that the smaller of two positive numbers is at most any weighted geometric mean of them.
-\item[Inverse different] The set of \(x\in K\) such that \(\Tr(xy)\) is an integer for every \(y\in\OO\).
-\item[Kloosterman sum] A sum of exponentials \(e((rd+r_1\bar d)/c)\) over invertible residues \(d\) modulo \(c\), where \(\bar d\) is the inverse of \(d\). Over \(K\) a trace is taken inside the exponential.
-\item[\(K\)-type] A character of the rotation group \(\operatorname{SO}(2)\) occurring in a representation of \(\operatorname{SL}_2(\R)\). It is given by an integer, the weight.
-\item[Limit of discrete series] One of two tempered representations of \(\operatorname{SL}_2(\R)\) of weight \(\pm1\). They lie at the edge of the discrete series but are not square-integrable.
-\item[Linnik conjecture] The statement that sums of \(S(m,n;c)/c\) over integers \(c\le x\) are smaller than every positive power of \(x\).
-\item[Local component] The representation at one place in the factorization of an automorphic representation as a tensor product.
-\item[Mehler--Sonine formula] A formula for \(J_\mu(x)\) as an oscillating integral of \(\sin(x\cosh\xi-\frac12\mu\pi)\cosh(\mu\xi)\).
-\item[Minkowski embedding] The map \(c\mapsto(c_1,c_2)\) from \(K\) to \(\R^2\). It sends \(\OO\) to a lattice.
-\item[Mixed form] A cusp form whose parameter is exceptional at exactly one of the two real places.
-\item[Nonexceptional parameter] A spectral parameter that is purely imaginary or belongs to the discrete series.
-\item[Odd Bessel transform] The integral transform with kernel \((J_{2\nu}+J_{-2\nu})/\cos\pi\nu\), which belongs to representations of odd parity.
-\item[Odd parity] The property that a function changes sign under the
-central element \(-1\) of \(\operatorname{SL}_2(\R)\) at a given real
-place. Forms of odd weight have it.
-\item[Oscillatory integral] An integral that converges because of sign changes, even if the integral of the absolute value diverges.
-\item[Paley--Wiener theorem] If \(\alpha\) is smooth and supported in \([-a,a]\), its Fourier transform extends to an entire function bounded by a constant times \(e^{a|\im\tau|}(1+|\tau|)^{-A}\), for every \(A\).
-\item[Principal series] The representations of \(\operatorname{SL}_2(\R)\) induced from a unitary character of the diagonal subgroup. Their parameters are purely imaginary.
-\item[Ramanujan bound] An upper bound for the exceptional parameters of cuspidal representations. The value \(7/64\) is known for \(\operatorname{GL}_2\) over every number field.
-\item[Ramanujan--Selberg conjecture] The statement that the components of cuspidal representations of \(\operatorname{GL}_2\) are tempered. At a real place it excludes the complementary series.
-\item[Real quadratic field] A field \(\Q(\sqrt D)\) with \(D>1\) a squarefree integer. It has two embeddings into \(\R\).
-\item[Schwartz function] A smooth function on \(\R\) that decays faster than every power of \(1/|x|\), together with all its derivatives.
-\item[Sharpness] The reciprocal of the relative width on which a piece of the box is localized. For a cutoff function it is the reciprocal of the relative width of the transition from \(1\) to \(0\).
-\item[Signed sum] The sum of \(S(r,r_1;c)/|\Nm(c)|\) over a box, with each term multiplied by the sign of \(\Nm(c)\).
-\item[Smooth cutoff] A smooth function that approximates the indicator function of a region.
-\item[Spectral measure] The complex measure on pairs of spectral parameters that records which automorphic representations occur, weighted by products of their Fourier coefficients. It is global, unlike the Plancherel measure, which belongs to the group \(\operatorname{SL}_2(\R)\) alone.
-\item[Spectral parameter] The number \(\nu\) such that the Casimir operator acts on a representation of \(\operatorname{SL}_2(\R)\) by \(\frac14-\nu^2\).
-\item[Spectral shell] A set of spectral parameters whose absolute values lie between two consecutive powers of \(2\).
-\item[Spherical representation] A representation of \(\operatorname{SL}_2(\R)\) that contains a nonzero vector fixed by \(\operatorname{SO}(2)\).
-\item[Strong approximation] The density of \(\operatorname{SL}_2(K)\) in \(\operatorname{SL}_2\) of the finite adeles, that is, of the adeles without the real places. It allows one to pass between \(\operatorname{SL}_2(\OO)\) and the adelic group.
-\item[Sum formula] An identity between a weighted sum of Kloosterman sums and an integral over the automorphic spectrum.
-\item[Telescoping sum] A sum of differences in which all intermediate terms cancel.
-\item[Tempered representation] A unitary representation whose matrix coefficients, for vectors that are finite under rotations, lie in \(L^{2+\eps}\) modulo the center for every \(\eps>0\).
-\item[Total variation] For a complex measure \(\mu\), the positive measure \(|\mu|\) whose value on a set is the supremum of \(\sum|\mu(A_i)|\) over countable partitions of the set into measurable parts \(A_i\).
-\item[Totally positive] Having both real conjugates positive.
-\item[Unit balancing] Multiplication by a unit to make a long thin rectangle nearly square. The area does not change, because units have norm \(\pm1\).
-\item[Weighted density estimate] A bound for the total spectral measure of forms whose exceptional parameter is at least a given number.
-\item[Weil bound] The estimate \(|S(m,n;c)|\ll c^{1/2+\eps}\) for fixed nonzero \(m,n\), and its analogue over number fields.
+\setlength{\itemsep}{6pt}
+\item[Adeles] The adele ring \(\mathbb A\) of a number field is the restricted product of all its completions, real and \(p\)-adic. An adele is a family of elements, one in each completion, that are integral at all but finitely many places. Adeles allow one to study all congruence conditions on modular forms at once. Here they are used to pass from forms on \(\operatorname{SL}_2(\R)^2\) to representations of \(\operatorname{GL}_2\).
+
+\item[Admissible test function] A function that satisfies the smoothness, decay, and symmetry conditions required by a given sum formula. The conditions guarantee that all sums and integrals in the formula converge absolutely. For the formula of odd parity, a test function is even and holomorphic in a strip around the imaginary axis and decays there. Its values at the discrete series parameters can be chosen separately.
+
+\item[Archimedean place] A real embedding of a number field, or a pair of complex conjugate embeddings. A real quadratic field has two archimedean places, and both are real. They are the two ways of viewing an element as a real number. Smoothing independently at the two places is the main idea of this paper.
+
+\item[Automorphic representation] An irreducible unitary representation that occurs in the decomposition of the square-integrable functions on \(\operatorname{SL}_2(\OO)\backslash\operatorname{SL}_2(\R)^2\). The cuspidal ones occur as closed subspaces. Those of the continuous spectrum occur only in a direct integral. One automorphic representation contains many automorphic forms, of different weights, with the same Laplace eigenvalues.
+
+\item[Bessel differential equation] The equation \((y\,d/dy)^2u+y^2u=\mu^2u\). For noninteger \(\mu\) its solutions are the combinations of the Bessel functions \(J_\mu\) and \(J_{-\mu}\). Here it shows that the Bessel kernels are eigenfunctions of a differential operator. Integrating by parts with that operator proves that Bessel transforms of smooth functions decay rapidly.
+
+\item[Bessel kernel] The function \(B(\nu,x)\) that links the two sides of the sum formula. The variable \(\nu\) is a spectral parameter, and \(x\) is inversely proportional to the size of a modulus. For even parity it is \((J_{-2\nu}(x)-J_{2\nu}(x))/\sin\pi\nu\). At a discrete series parameter it reduces to a single Bessel function of integer order.
+
+\item[Bessel transform] The integral of a test function against a Bessel kernel. It turns a weight on moduli into a weight on spectral parameters. A cutoff with a sharp edge has a transform that decays slowly in \(\nu\), while a smooth cutoff has a rapidly decaying one. The size of these transforms decides which exponent the method gives.
+
+\item[Cancellation] The phenomenon that a sum of terms with varying signs is much smaller than the sum of their absolute values. Weil's bound already expresses cancellation inside each Kloosterman sum. This paper is about further cancellation between the Kloosterman sums of different moduli. In the numerical example the sum over the box is about ten times smaller than the sum of absolute values at \(X=280\).
+
+\item[Casimir operator] The second-order differential operator on \(\operatorname{SL}_2(\R)\) that commutes with left and right translations. It acts by a scalar on every irreducible representation. It is normalized here so that on functions on the upper half-plane it is the Laplace operator \(-y^2(\partial_x^2+\partial_y^2)\). The scalar is then \(\frac14-\nu^2\), where \(\nu\) is the spectral parameter.
+
+\item[Central character] The character by which the center of a group acts in an irreducible representation. The center of \(\operatorname{SL}_2(\R)\) is \(\{1,-1\}\), so the central character is the sign by which \(-1\) acts. The sign is \(+1\) for even weights and \(-1\) for odd weights. With two real places there are two signs, and for \(\operatorname{SL}_2(\OO)\) they must be equal.
+
+\item[Complementary series] A family of unitary representations of \(\operatorname{SL}_2(\R)\) of even parity, with a real parameter \(0<\nu<\frac12\). They have a vector fixed by rotations, but they are not tempered. Their Laplace eigenvalue \(\frac14-\nu^2\) lies between \(0\) and \(\frac14\). The Ramanujan--Selberg conjecture says that they do not occur in cusp forms for \(\operatorname{SL}_2(\OO)\).
+
+\item[Continuous spectrum] The part of the space of square-integrable functions that is built from Eisenstein series. Its members occur in integrals over a real parameter, not as individual square-integrable forms. Its spectral parameters are purely imaginary, so it contributes no exceptional terms. In this paper its contribution is small compared with that of the cusp forms.
+
+\item[Contour shifting] Moving a line of integration in the complex plane. The integral changes by \(\pm2\pi i\) times the sum of the residues at the poles that are crossed. The sign depends on the direction of the move. Here the method turns a continuous family of Bessel functions into a series over the discrete series.
+
+\item[Cusp form] An automorphic form whose constant Fourier term vanishes at every cusp. Such a form decays rapidly near the cusps, so it is square-integrable. Cusp forms include holomorphic Hilbert modular forms and Maass forms, and also forms that are holomorphic at one place and of Maass type at the other. Their Fourier coefficients are the weights on the spectral side of the sum formula.
+
+\item[Diagonal term] The term in a spectral sum formula that comes from group elements fixing the cusp. It is present only if the two Fourier frequencies agree up to the square of a unit. It is an integral of the test function against the Plancherel measure. In the formulas used here, with the test function on the Kloosterman side, this integral is zero.
+
+\item[Discrete series] The irreducible unitary representations of \(\operatorname{SL}_2(\R)\) whose matrix coefficients are square-integrable. They are indexed by a weight \(k\ge2\) and a sign. In the normalization of this paper the spectral parameter is \(\frac{k-1}2\). They dominate the upper bound for moduli that have one very small conjugate.
+
+\item[Doubly exceptional representation] A cuspidal automorphic representation whose components at both real places belong to the complementary series. With parameters \(\sigma_1\) and \(\sigma_2\), it can contribute a term of size \(T_1^{2\sigma_1}T_2^{2\sigma_2}\) to the box sum. There are at most finitely many such representations. None is known for \(\operatorname{SL}_2(\OO)\), and the Ramanujan--Selberg conjecture says that there are none.
+
+\item[Dyadic decomposition] A division of a range of sizes into pieces on which the variable changes by at most a factor of \(2\), or another fixed constant. A range from \(1\) to \(X\) needs only about \(\log X\) pieces. One can therefore estimate each piece separately and lose only a logarithm. Here the method is applied to moduli, to the sharpness of edges, and to spectral parameters.
+
+\item[Edge piece] A smooth function of \(\log|c_j|\) concentrated near the boundary \(|c_j|=T_j\) of the box, within relative distance about \(1/Z\). It is the difference of two smooth cutoffs, one twice as sharp as the other. Adding the edge pieces for \(Z=2,4,8,\dots\) to a smooth cutoff rebuilds the sharp edge. Its spectral cost is \(Z^{1/2}\).
+
+\item[Eisenstein series] An automorphic form obtained by averaging a power of the height function over the group. It depends on a complex parameter, and it is not square-integrable. On the critical line these series generate the continuous spectrum. Over a real quadratic field there is an extra integer parameter, because of the infinite unit group.
+
+\item[Exceptional parameter] A spectral parameter \(\nu\) with \(0<\nu<\frac12\). It belongs to the complementary series and corresponds to a Laplace eigenvalue between \(0\) and \(\frac14\). The transform of a smooth cutoff at \(|c_j|\le T\) can be as large as \(T^{2\nu}\) there. This is why exceptional parameters weaken the estimates.
+
+\item[Field norm] For an element \(c\) of a real quadratic field, the product \(\Nm(c)=c_1c_2\) of its two real conjugates. It is a rational number, and an integer if \(c\) is an algebraic integer. Nonzero integers of the field have norm at least \(1\) in absolute value. This prevents both conjugates from being small at once.
+
+\item[Field trace] For an element \(x\) of a real quadratic field, the sum \(\Tr(x)=x_1+x_2\) of its two real conjugates. It is a rational number, and an integer if \(x\) is an algebraic integer. The trace turns an element of the field into a number that can be put in an exponential. It appears in this way in Kloosterman sums and in Fourier expansions.
+
+\item[Fourier coefficient] A number that measures how strongly the exponential \(e(\Tr(rx))\) occurs in an automorphic form, where \(x\) is the horizontal variable. In the expansion it is multiplied by a standard function of the vertical variables, such as a Bessel function. The spectral measure uses coefficients from which factors depending only on the spectral parameters have been removed. Products of two such coefficients are the weights in the sum formula.
+
+\item[Fractional ideal] A nonzero finitely generated \(\OO\)-submodule of the field \(K\). Equivalently, it is an ideal of \(\OO\) divided by a nonzero integer of \(K\). Fractional ideals form a group under multiplication. The inverse different, which contains the Fourier frequencies, is an example.
+
+\item[Fundamental domain] A region that contains a representative of every orbit of a group action, with repetitions only on its boundary. For \(\operatorname{SL}_2(\Z)\) acting on the upper half-plane, the standard one is a triangle with one vertex at infinity. For the Hilbert modular group it is a four-dimensional region of finite volume. Integrals over the quotient space are integrals over such a region.
+
+\item[Fundamental unit] A unit \(\eta>1\) of \(\OO\) such that every unit is \(\pm\eta^m\) for some integer \(m\). For \(\Q(\sqrt2)\) it is \(1+\sqrt2\), which has norm \(-1\). Multiplication by \(\eta\) stretches one conjugate and shrinks the other by the same factor. This is why one ideal has infinitely many generators of very different shapes.
+
+\item[Generalized Ramanujan conjecture] The statement that every local component of a cuspidal automorphic representation of \(\operatorname{GL}_n\) is tempered. For \(\operatorname{GL}_2\) it bounds the Hecke eigenvalues at the finite places. At a real place it excludes the complementary series. Only the part at the real places matters for this paper.
+
+\item[Geometric-to-spectral form] A version of the sum formula in which one chooses the weight on the Kloosterman sums. The weight on the spectrum is then computed by a Bessel transform. This is the natural form for estimating sums of Kloosterman sums. The opposite form, with the weight chosen on the spectrum, is natural for counting automorphic forms.
+
+\item[Hilbert modular group] The group \(\operatorname{SL}_2(\OO)\) of matrices of determinant \(1\) with entries in the integers of a real quadratic field. The two real embeddings make it a discrete subgroup of \(\operatorname{SL}_2(\R)^2\). It acts on the product of two upper half-planes. It generalizes \(\operatorname{SL}_2(\Z)\).
+
+\item[Hilbert modular surface] The quotient of the product of two upper half-planes by the Hilbert modular group. It has complex dimension two and finite volume, and it is not compact. The number of its cusps is the class number of the field. Automorphic forms for the group are functions, or sections of line bundles, on this surface.
+
+\item[Holomorphic discrete series] The discrete series representations that have a lowest weight \(k\ge2\). They correspond to holomorphic modular forms of weight \(k\). The antiholomorphic ones have a highest weight \(-k\) and correspond to complex conjugates of such forms. Both have the same spectral parameter \(\frac{k-1}2\).
+
+\item[Integral ideal] An ideal of the ring of integers \(\OO\). Its norm is the number of residue classes modulo the ideal. If it is generated by \(c\), the norm is \(|\Nm(c)|\). The generators of a principal ideal are all the products of \(c\) with a unit, so a sum over moduli \(c\) is much larger than a sum over ideals.
+
+\item[Interpolation inequality] The fact that \(\min(a,b)\le a^\lambda b^{1-\lambda}\) for positive \(a,b\) and \(0\le\lambda\le1\). In words, the smaller of two numbers is at most any weighted geometric mean of them. It is used to combine the trivial bound and the spectral bound for a piece. Choosing \(\lambda\) so that the sharpness cancels gives the exponent \(1/6\).
+
+\item[Inverse different] The set \(\OO'\) of all \(x\) in \(K\) such that \(\Tr(xy)\) is an integer for every \(y\in\OO\). It is a fractional ideal that contains \(\OO\). For \(\Q(\sqrt2)\) it is \(\frac1{2\sqrt2}\OO\). Its elements are the frequencies of functions that are periodic under translation by \(\OO\).
+
+\item[\(K\)-type] A character of the rotation group \(\operatorname{SO}(2)\) that occurs in a representation of \(\operatorname{SL}_2(\R)\). It is given by an integer, called the weight. Principal series of even parity contain all even weights. Discrete series of weight \(k\) contain only weights of absolute value at least \(k\), so they have no vector of weight \(0\).
+
+\item[Kloosterman sum] The sum of \(e(\Tr((rd+r_1\bar d)/c))\) over the invertible residues \(d\) modulo \(c\), where \(\bar d\) is the inverse of \(d\). It is a real number. It mixes a residue with its inverse, so it behaves irregularly as \(c\) varies. Such sums arise from the Fourier expansion of Poincar\'e series.
+
+\item[Lattice-point estimate] A bound for the number of points of a lattice in a region. For a large, nicely shaped region the number is close to the area divided by the area of a lattice cell. For a very thin region this can fail badly for a general lattice. For the integers of a real quadratic field in a rectangle with sides parallel to the axes, the number is always at most a constant times one plus the area.
+
+\item[Limit of discrete series] One of two tempered representations of \(\operatorname{SL}_2(\R)\), with lowest weight \(1\) or highest weight \(-1\). They lie at the edge of the discrete series, but their matrix coefficients are not square-integrable. They have odd parity and spectral parameter \(0\). Modular forms of weight one belong to them.
+
+\item[Linnik conjecture] The statement that the sum of \(S(m,n;c)/c\) over positive integers \(c\le x\) is smaller than every positive power of \(x\). Selberg formulated a version that is uniform in \(m\) and \(n\). Kuznetsov proved the exponent \(1/6\), which is still far from the conjecture. The analogue for boxes in a real quadratic field is also open.
+
+\item[Local component] The factor of an automorphic representation at one place of the field. An automorphic representation is a tensor product of such factors. Over a real quadratic field there are two real components and one component for each prime ideal. The two real components can be of different types.
+
+\item[Mehler--Sonine formula] The formula \(J_\mu(x)=\frac2\pi\int_0^\infty\sin(x\cosh\xi-\frac12\mu\pi)\cosh(\mu\xi)\,d\xi\) for \(x>0\) and \(|\re\mu|<1\). The integral converges because the integrand oscillates faster and faster. It writes Bessel functions in terms of sines of \(x\cosh\xi\). Integrating against a smooth function of \(x\) then gives rapid decay when \(x\) is large.
+
+\item[Minkowski embedding] The map from \(K\) to \(\R^2\) that sends \(c\) to its pair of real conjugates \((c_1,c_2)\). The image of \(\OO\) is a lattice, so it has finitely many points in each bounded region. The norm becomes the product of the two coordinates. A box of moduli in this paper is a rectangle in this plane.
+
+\item[Mixed exceptional spectrum] The set of cuspidal representations that are exceptional at exactly one of the two real places. The other component can have an arbitrarily large spectral parameter. In principle this set can therefore be infinite, unlike the doubly exceptional one. This is why it needs a separate estimate.
+
+\item[Nonexceptional parameter] A spectral parameter that is purely imaginary or belongs to the discrete series. The corresponding representations are tempered. On these parameters the transform of a cutoff does not grow like a power of the size of the box. If there are no other parameters, the conditional estimate holds.
+
+\item[Odd Bessel transform] The integral transform with kernel \((J_{2\nu}(x)+J_{-2\nu}(x))/\cos\pi\nu\). It belongs to representations of odd parity at a real place. Its discrete part uses the Bessel functions \(J_2,J_4,J_6,\dots\) of even order, which correspond to the odd weights \(3,5,7,\dots\). It can be inverted explicitly, and this gives the sum formula with the sign of the norm.
+
+\item[Odd parity] The property that the central element \(-1\) of \(\operatorname{SL}_2(\R)\) acts by \(-1\). Forms of odd weight have it. A function on two copies of \(\operatorname{SL}_2(\R)\) can be odd at both places and still be invariant under the Hilbert modular group. Such functions detect the sign of the norm of a modulus.
+
+\item[Off-diagonal term] The part of a sum formula that comes from group elements with nonzero lower left entry \(c\). It is a sum over moduli \(c\) of Kloosterman sums times Bessel transforms. The word is also used for the case of two different Fourier frequencies \(r\ne r_1\). In this paper the off-diagonal term is the object of study, not an error term.
+
+\item[Oscillatory integral] An integral that converges, or is small, because the integrand changes sign rapidly. The integral of its absolute value may diverge. Such integrals are handled by cutting them off and integrating by parts. Exchanging the order of integration then needs a separate justification.
+
+\item[Paley--Wiener theorem] A description of the Fourier transforms of smooth functions with compact support. If \(\alpha\) is supported in \([-a,a]\), its transform extends to the whole complex plane. There it is bounded by a constant times \(e^{a|\im\tau|}(1+|\tau|)^{-A}\), for every \(A\). It is used here to bound every term of a Bessel power series at once.
+
+\item[Plancherel measure] The measure that describes how the square-integrable functions on a group decompose into irreducible representations. For \(\operatorname{SL}_2(\R)\) it has a continuous part on the principal series and a point mass at each discrete series. It gives no mass to the complementary series. It appears in the diagonal term and predicts the size of the spectral measure on large regions.
+
+\item[Principal series] The unitary representations of \(\operatorname{SL}_2(\R)\) induced from a unitary character of the upper triangular matrices. Their spectral parameters \(\nu=it\) are purely imaginary, and they are tempered. Their Laplace eigenvalues are \(\frac14+t^2\). They exist for both parities.
+
+\item[Ramanujan bound] An upper bound for the exceptional parameters of cuspidal representations. It measures how far the known results are from the Ramanujan--Selberg conjecture, which says that the bound can be taken to be \(0\). For \(\operatorname{GL}_2\) the value \(7/64\) was proved over \(\Q\) by Kim and Sarnak. Blomer and Brumley proved it over every number field.
+
+\item[Ramanujan--Selberg conjecture] The statement that cuspidal representations of \(\operatorname{GL}_2\) are tempered at the real places. Equivalently, the Laplace eigenvalues of cusp forms at each real place are at least \(\frac14\), apart from the holomorphic ones. It is the real-place part of the generalized Ramanujan conjecture. The conditional results of this paper assume it for \(\operatorname{SL}_2(\OO)\).
+
+\item[Real embedding] A homomorphism from a number field to the real numbers. The field \(\Q(\sqrt D)\) with \(D>1\) has two of them, which send \(\sqrt D\) to \(\sqrt D\) and to \(-\sqrt D\). They give the two conjugates \(c_1\) and \(c_2\) of an element \(c\). An element can be large under one and small under the other.
+
+\item[Real quadratic field] A field \(\Q(\sqrt D)\) with \(D>1\) a squarefree integer. It has two real embeddings and infinitely many units. The running example is \(\Q(\sqrt2)\), whose integers are \(a+b\sqrt2\) with \(a,b\in\Z\). These fields are the simplest totally real fields other than \(\Q\).
+
+\item[Schwartz function] A smooth function on \(\R\) that decays faster than every power of \(1/|x|\), together with all its derivatives. The Gaussian \(e^{-x^2}\) is an example. The Fourier transform of a Schwartz function is again one. In particular, the Fourier transform of a smooth function with compact support is a Schwartz function.
+
+\item[Selberg eigenvalue conjecture] The statement that the smallest positive Laplace eigenvalue on the quotient of the upper half-plane by a congruence subgroup of \(\operatorname{SL}_2(\Z)\) is at least \(\frac14\). It is known for \(\operatorname{SL}_2(\Z)\) itself. Selberg proved the bound \(\frac3{16}\). The version for Hilbert modular groups concerns the Laplace eigenvalue at each real place.
+
+\item[Sharpness] The reciprocal \(Z\) of the relative width on which a piece of the box is localized. A cutoff of sharpness \(Z\) falls from \(1\) to \(0\) while the variable changes by a factor of about \(1+1/Z\). A sharper piece contains fewer moduli, so its trivial bound is better. Its Bessel transform reaches larger spectral parameters, so its spectral bound is worse.
+
+\item[Signed sum] The sum of \(S(r,r_1;c)/|\Nm(c)|\) over a box, with each term multiplied by the sign of \(\Nm(c)\). Adding it to the unsigned sum cancels the moduli of negative norm. The moduli that remain are the totally positive ones and their negatives. These contribute equally, so one quarter of the total is the sum over totally positive moduli.
+
+\item[Smooth cutoff] A smooth function that equals \(1\) on most of a region and \(0\) outside a slightly larger one. It replaces the indicator function of the region, to which the sum formula does not apply directly. The wider its transition zone is, the faster its transform decays. The cost of a cutoff is the sum over the transition zone.
+
+\item[Smoothing] The replacement of a sharp condition such as \(|c_j|\le T_j\) by a smooth cutoff. It introduces an error, which is a sum over the moduli near the edge. In this paper the error is decomposed further into edge pieces, and these are estimated in their turn. The widths at the two real places are chosen independently.
+
+\item[Spectral measure] The complex measure on pairs of spectral parameters that records which automorphic representations occur. Each one is weighted by a product of two of its Fourier coefficients. The continuous spectrum contributes a continuous part. It depends on the group \(\operatorname{SL}_2(\OO)\), unlike the Plancherel measure, which depends only on \(\operatorname{SL}_2(\R)\).
+
+\item[Spectral parameter] The number \(\nu\), determined up to sign, such that the Casimir operator acts on a representation of \(\operatorname{SL}_2(\R)\) by \(\frac14-\nu^2\). It is purely imaginary for the principal series and lies in \((0,\frac12)\) for the complementary series. For the discrete series of weight \(k\) it is \(\frac{k-1}2\). An automorphic representation over a real quadratic field has two of them.
+
+\item[Spectral rectangle] A set of pairs \((\nu_1,\nu_2)\) of spectral parameters with \(|\nu_1|<R_1\) and \(|\nu_2|<R_2\). The total spectral measure of such a set is at most a constant times \((R_1R_2)^2\). This holds even if \(R_1\) and \(R_2\) have very different sizes. That uniformity is essential when the two places are smoothed at different scales.
+
+\item[Spectral shell] A set of spectral parameters whose absolute values lie between two consecutive powers of \(2\). A Bessel transform has roughly constant size on a shell. Its integral is therefore bounded by its largest value on each shell times the spectral measure of the shell. Summing over shells costs at most a logarithm.
+
+\item[Spherical representation] An irreducible representation of \(\operatorname{SL}_2(\R)\) that contains a nonzero vector fixed by the rotation group \(\operatorname{SO}(2)\). The infinite-dimensional unitary ones are the principal series of even parity and the complementary series. Maass forms of weight \(0\) belong to them. Discrete series are not spherical.
+
+\item[Strong approximation] The theorem that \(\operatorname{SL}_2(K)\) is dense in \(\operatorname{SL}_2\) of the finite adeles, that is, of the adeles without the real places. It implies that functions on the adelic quotient that are invariant under \(\operatorname{SL}_2(\widehat{\OO})\) are the same as functions on \(\operatorname{SL}_2(\OO)\backslash\operatorname{SL}_2(\R)^2\). It fails for \(\operatorname{GL}_2\), where class numbers enter. It is the first step in applying bounds for \(\operatorname{GL}_2\) here.
+
+\item[Sum formula] An identity between a weighted sum of Kloosterman sums and an integral over the automorphic spectrum. It is also called the Kuznetsov--Bruggeman formula. It can be proved by computing the inner product of two Poincar\'e series in two ways. It transfers information between arithmetic and the theory of automorphic forms in both directions.
+
+\item[Telescoping sum] A sum of differences in which all intermediate terms cancel. Only the first and the last terms remain. Here a sharp cutoff is written as a smooth one plus successive differences of sharper and sharper ones. Each difference can then be estimated by the method that suits it best.
+
+\item[Tempered representation] A unitary representation whose matrix coefficients, for vectors that are finite under rotations, lie in \(L^{2+\eps}\) modulo the center for every \(\eps>0\). Equivalently, it is weakly contained in the regular representation of the group. For \(\operatorname{SL}_2(\R)\) these are the principal series, the discrete series, and the limits of discrete series. The nontrivial unitary representations that fail this are the complementary series.
+
+\item[Total variation] For a complex measure \(\mu\), the positive measure \(|\mu|\) whose value on a set is the supremum of \(\sum_i|\mu(A_i)|\). The supremum is over all countable partitions of the set into measurable parts \(A_i\). The integral of a function against \(\mu\) is at most the integral of its absolute value against \(|\mu|\). Bounding a spectral integral by the total variation ignores cancellation between different forms.
+
+\item[Totally positive] Having both real conjugates positive. For example, \(2+\sqrt2\) is totally positive in \(\Q(\sqrt2)\), while \(1+\sqrt2\) is not. The square of every nonzero element is totally positive. The original 1990 estimate concerns only totally positive moduli.
+
+\item[Unit balancing] Multiplication by a unit to make a long thin rectangle nearly square. Units have norm \(\pm1\), so the area does not change. They also map the lattice \(\OO\) to itself, so the number of lattice points does not change either. The unit can be chosen as a power of the fundamental unit.
+
+\item[Weighted density estimate] A bound for the total spectral measure of the forms whose exceptional parameter is at least a given number \(s\). It says that forms far from satisfying the Ramanujan--Selberg conjecture are rare. Each form is counted with the size of its Fourier coefficients. Such an estimate can sometimes replace the conjecture in applications.
+
+\item[Weil bound] The estimate \(|S(m,n;c)|\ll c^{1/2+\eps}\) for fixed nonzero integers \(m,n\). The sum has up to \(c\) terms, so this shows square-root cancellation. Over a number field the analogous bound has \(|\Nm(c)|\) in place of \(c\). It controls each Kloosterman sum separately and gives the trivial bound for sums over a box.
+
+\item[Weyl-type bound] An upper bound for the number or total weight of automorphic forms with spectral parameters in a growing region. Its shape is predicted by the Plancherel measure. For one real place and parameters up to \(R\) it is a constant times \(R^2\). Here the weights are products of Fourier coefficients.
 \end{description}
 
 \section*{Acknowledgments}
@@ -1592,8 +1696,8 @@ Drafts~1 and~3. It checked several quoted results against
 \cite{BMP03,BM10}, asked for the details now given in
 Proposition~\ref{prop:bb}, Lemma~\ref{lem:large},
 Proposition~\ref{prop:density}, and Appendix~\ref{app:invert}, and proposed
-Proposition~\ref{prop:signs}. The expanded proofs in Draft~4 have not been
-refereed. Gemini (``Carbon'') transcribed
+Proposition~\ref{prop:signs}. The proofs expanded after those reports have
+not been refereed. Gemini (``Carbon'') transcribed
 parts of \cite{BMP01} from a scan. No human referee has checked the
 arguments yet. AI review is not an independent certification of the
 results. Further details on the AI usage are in the revision log of the
@@ -1631,7 +1735,7 @@ formula for a Hilbert modular surface having one cusp, \emph{Math. Z.}
 \textbf{205} (1990), 163.
 \bibitem[Jo26]{Jo26} D. Joyner, ChatGPT (OpenAI), and Claude (Anthropic),
 On the Kuznetsov--Bruggeman formula for a Hilbert modular surface,
-revisited, Draft 13, 2026.
+revisited, Draft 14, 2026.
 \bibitem[Ku81]{Ku81} N. V. Kuznetsov, Petersson's conjecture for cusp forms
 of weight zero and Linnik's conjecture. Sums of Kloosterman sums,
 \emph{Math. USSR Sbornik} \textbf{39} (1981), 299--342.

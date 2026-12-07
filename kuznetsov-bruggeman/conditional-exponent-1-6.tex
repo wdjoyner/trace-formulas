@@ -32,7 +32,7 @@
 \DeclareMathOperator{\re}{Re}
 \DeclareMathOperator{\im}{Im}
 
-\title[Sums of Kloosterman sums over boxes]{Sums of Kloosterman sums over boxes\\ in real quadratic fields\\[4pt] \normalsize Draft 5}
+\title[Sums of Kloosterman sums over boxes]{Sums of Kloosterman sums over boxes\\ in real quadratic fields\\[4pt] \normalsize Draft 6}
 \author{David Joyner and Claude (Anthropic)}
 \email{wdjoyner@gmail.com}
 \date{December 7, 2026}
@@ -40,7 +40,7 @@
 \begin{document}
 \begin{abstract}
 This note was drafted by Claude (Anthropic) at David Joyner's request and
-revised after two referee reports by ChatGPT (OpenAI). See the
+revised after two referee reports and a style review by ChatGPT (OpenAI). See the
 Acknowledgments for details.
 Let \(K\) be a real quadratic field. We study sums of Kloosterman sums
 \(S(r,r_1;c)/|\Nm(c)|\) over the integers \(c\) of \(K\) in a box with
@@ -62,7 +62,8 @@ positive \(c\). This recovers, under the spectral hypothesis and up to
 \section{Introduction}\label{sec:intro}
 
 This section introduces the sum, reviews earlier work, states the results,
-and explains the idea of the proof.
+explains the idea of the proof, and collects the notation used throughout.
+The running example is the field \(\Q(\sqrt2)\).
 
 \subsection{Motivation}\label{sec:motivation}
 Kloosterman sums are finite exponential sums over the invertible residue
@@ -78,9 +79,14 @@ moduli close to the coordinate axes. Both features make the problem harder
 than over \(\Q\).
 
 \subsection{The sum}\label{sec:sum}
+We first specify the arithmetic sum and the rectangular region over which
+it is taken.
+
 Let \(K\) be a real quadratic field with ring of integers \(\OO\). Write
 \(c_1,c_2\) for the two real conjugates of \(c\in K\). Let \(\OO'\) be
-the inverse different. For \(r,r_1\in\OO'\setminus\{0\}\) and
+the inverse different, the set of \(x\in K\) such that
+\(\Tr(xy)\in\Z\) for every \(y\in\OO\). Here \(\Tr(x)=x_1+x_2\)
+is the field trace, and \(\Nm(x)=x_1x_2\) is the field norm. For \(r,r_1\in\OO'\setminus\{0\}\) and
 \(c\in\OO\setminus\{0\}\), the Kloosterman sum is
 \[
  S(r,r_1;c)=\sum_{d\in(\OO/c)^*}
@@ -88,7 +94,9 @@ the inverse different. For \(r,r_1\in\OO'\setminus\{0\}\) and
  \qquad d\bar d\equiv1\pmod c,\quad e(x)=e^{2\pi ix}.
 \]
 We fix \(r\) and \(r_1\), and we assume throughout that \(rr_1\) is
-totally positive. For \(T_1,T_2\ge1\) put
+totally positive, meaning that both its real conjugates are positive.
+For instance, in \(\Q(\sqrt2)\), the frequencies \(r=r_1=1/2\)
+satisfy these hypotheses. For \(T_1,T_2\ge1\) put
 \begin{equation}\label{eq:sum}
  \Sigma(T_1,T_2)=
  \sum_{\substack{c\in\OO\setminus\{0\}\\|c_1|\le T_1,\ |c_2|\le T_2}}
@@ -98,14 +106,19 @@ totally positive. For \(T_1,T_2\ge1\) put
 All signs of \(c_1\) and \(c_2\) occur in this sum. The Weil-type bound
 gives \(|\Sigma(T_1,T_2)|\ll X^{1+\eps}\).
 
-\subsection{Earlier work}\label{sec:lit}
+\subsection{Literature review}\label{sec:lit}
+We compare earlier estimates with the bounds proved below, distinguishing
+rectangular regions from regions defined by the norm and the ratio of
+the real conjugates.
+
 Over \(\Q\), Kuznetsov \cite[Theorem~3]{Ku81} proved the bound
 \(x^{1/6}(\log x)^{1/3}\) for \(\sum_{c\le x}S(m,n;c)/c\). Sarnak and
 Tsimerman \cite{ST09} made the dependence on \(m\) and \(n\) explicit.
 They also explain that the exponent \(1/6\) is a natural limit of a method
 that bounds the spectral side in absolute value.
 
-Over a real quadratic field, \cite{BMP01} obtained \(X^{1/2+\eps}\) for
+Over a real quadratic field, Bruggeman, Miatello, and Pacharoni
+\cite{BMP01} obtained \(X^{1/2+\eps}\) for
 \(T_1=T_2=X\) in the absence of exceptional eigenvalues. This is the
 exponent \(1/4\) in terms of \(T_1T_2\). It is quoted in
 \cite[(1)]{BMP03} for dyadic boxes. The paper \cite{BMP03} treats regions
@@ -115,7 +128,7 @@ bounded in \(|\Nm(c)|\) and \(|c_1/c_2|\), and obtains the exponent
 \begin{remarkyear}{1}
 The authors of this draft know \cite{BMP01} only from its quotations in
 \cite{BMP03} and from a transcription made by Gemini. The transcription
-gives Theorem~4.7.1 and Corollary~4.7.2 as the source of
+identifies \cite[Theorem~4.7.1 and Corollary~4.7.2]{BMP01} as the source of
 \(X^{1/2+\eps}\). It also gives the extra terms
 \(X^{1/4+2\sigma+\eps}+X^{4\sigma+\eps}\) for exceptional forms, with
 \(\sigma\) as in Section~\ref{sec:results}. If \(\sigma\le7/64\), these
@@ -201,7 +214,8 @@ Corollary~\ref{cor:uncond} remain true with \(\Sigma_{++}\) in place of
 \subsection{Idea of the proof}\label{sec:idea}
 A sharp edge must be smoothed before the sum formula applies. Suppose that
 a piece of the box is cut off at relative sharpness \(Z_j\) at place
-\(j\). Trivially, the piece contributes about \(X/(Z_1Z_2)\). Spectrally,
+\(j\), meaning that its relative width is of order \(1/Z_j\).
+Trivially, the piece contributes about \(X/(Z_1Z_2)\). Spectrally,
 it contributes about \((Z_1Z_2)^{1/2}\). The smaller of the two is never
 more than \(X^{1/3}\).
 
@@ -273,7 +287,8 @@ when \(T_1\asymp T_2\) and there are no exceptional parameters.
 
 The revision \cite{Jo26} of that article proves a \emph{spherical} sum
 formula. Its test function is on the spectral side, and only
-representations with a \(K\)-fixed vector appear. The present note needs
+representations with a vector fixed by the maximal compact subgroup
+\(\operatorname{SO}(2)^2\) appear. The present note needs
 the opposite direction. We prescribe the weight on the Kloosterman side.
 The spherical formula reaches only some of these weights. For a general
 weight, discrete series appear on the spectral side. They cannot be left
@@ -301,14 +316,22 @@ the trivial bound \(X/Z_1\) and the spectral bound \(Z_1^{1/2}\) meet at
 occurs at \(Z=10^3\), and the bound is \(10^3=X^{1/2}\).
 \end{example}
 
-\section{Notation and imported results}\label{sec:tools}
+\subsection{Notation}\label{sec:notation}
 
-This section fixes notation and lists the facts that are quoted
-rather than proved. They are the sum formula, the bound for the spectral
-measure, the Weil-type bound, and the bound for exceptional parameters.
+The following table collects the quantities used in the estimates.
+The notation \(C\) and \(Z\) refers to one real place when the subscript
+\(j\) is suppressed. Detailed definitions of the pieces and transform
+norms are given in Sections~\ref{sec:cut} and~\ref{sec:bessel}.
+The notation \(\ll\) means a bound up to a positive constant, and
+\(\asymp\) means that both quantities bound one another in this sense.
 
 \begin{center}
-\begin{tabular}{ll}
+\begin{tabular}{@{}lp{0.59\linewidth}@{}}
+\(K,\ \OO,\ \OO'\) & Field, ring of integers, and inverse different\\
+\(T_j,\ X\) & Box side parameters and their maximum\\
+\(r,\ r_1\) & Fixed nonzero Fourier frequencies\\
+\(\nu_j,\ \sigma\) & Local spectral parameter and exceptional-parameter bound\\
+\(\eps\) & Arbitrarily small positive number\\
 \(b_j=4\pi\sqrt{(rr_1)_j}\) & frequency constant at place \(j\)\\
 \(C,\ C_j\) & size of \(|c_j|\) on a piece\\
 \(Z,\ Z_j\) & sharpness of a piece, a power of \(2\)\\
@@ -319,6 +342,14 @@ measure, the Weil-type bound, and the bound for exceptional parameters.
 \(\M_j,\ \E_j\) & nonexceptional norm and exceptional supremum of a transform
 \end{tabular}
 \end{center}
+
+\section{Background and imported results}\label{sec:tools}
+
+This section explains the representation-theoretic background and
+identifies the imported facts needed for the proof: the sum formula,
+the spectral measure bound, the Weil-type bound, and the bound for
+exceptional parameters. Proposition~\ref{prop:bb} derives the last
+bound from cited theorems.
 
 \subsection*{The structure of the spectral side}
 Several classifications of the spectrum are used below. They answer
@@ -346,6 +377,10 @@ even.
 \end{itemize}
 
 \subsection*{The Bessel kernel}
+The Bessel kernel transfers a test function on moduli to a function of a
+spectral parameter. Write \(J_\mu\) for the Bessel function of the first kind
+of order \(\mu\), and \(C_c^\infty\) for smooth compactly supported functions.
+
 For \(x>0\) put
 \begin{equation}\label{eq:kernel}
  B(\nu,x)=\frac{J_{-2\nu}(x)-J_{2\nu}(x)}{\sin\pi\nu},
@@ -361,6 +396,9 @@ Here \(u\) stands for \(\log|c_j|\), so the Bessel argument is
 \(b_j/|c_j|\).
 
 \subsection*{The sum formula}
+This identity converts a smoothed arithmetic sum into an integral over
+the automorphic spectrum.
+
 The spectral parameters \((\nu_1,\nu_2)\) lie in \(\Y\times\Y\), where
 \[
  \Y=i[0,\infty)\ \cup\ (0,\tfrac12)\ \cup\
@@ -385,6 +423,9 @@ The continuous spectrum has purely imaginary parameters. Thus exceptional
 parameters come only from cusp forms.
 
 \subsection*{The spectral measure}
+To bound that integral in absolute value, we need an estimate for the
+total variation of the measure on rectangles in spectral-parameter space.
+
 For \(R_1,R_2\ge1\),
 \begin{equation}\label{eq:weights}
  \int_{|\nu_1|<R_1,\ |\nu_2|<R_2}|d\sigma_{r,r_1}(\nu)|
@@ -394,12 +435,17 @@ This is \cite[(76)]{BMP03}, which quotes \cite[Corollary~3.3.2]{BMP01}.
 It includes the discrete series and the exceptional parameters.
 
 \subsection*{The Weil-type bound}
+The individual arithmetic bound controls pieces containing few moduli.
+
 By \cite[(44)]{BMP03},
 \begin{equation}\label{eq:weil}
  S(r,r_1;c)\ll|\Nm(c)|^{1/2+\delta}.
 \end{equation}
 
 \subsection*{The bound for exceptional parameters}
+The following proposition explains why a bound for cuspidal representations
+of \(\operatorname{GL}_2\) applies to the group in this paper.
+
 
 \begin{proposition}\label{prop:bb}
 We have \(\sigma\le7/64\).
@@ -449,6 +495,9 @@ We write the indicator function of the box as a sum of smooth product
 pieces and a small remainder. Then we bound each piece trivially.
 
 \subsection*{One place}
+We first construct a smooth decomposition of an indicator function at
+one real place. Taking products will allow independent smoothing.
+
 Let \(\Th\) be the indicator function of \((-\infty,0]\). The condition
 \(|c_j|\le T_j\) is \(\Th(\log|c_j|-\log T_j)=1\).
 
@@ -476,6 +525,9 @@ which is harmless because all later bounds use absolute values. Telescoping give
 \end{equation}
 
 \subsection*{Pieces}
+We now identify the size and sharpness of the terms and explain how to
+count moduli in their supports.
+
 Put \(s=u-\log T_j\) with \(u=\log|c_j|\). Every term of
 \eqref{eq:telescope} except the last has the form
 \begin{equation}\label{eq:piece}
@@ -601,8 +653,7 @@ There are two cases. If \(C\ge1\), the Bessel argument is bounded, and the
 power series suffices. If \(C<1\), the argument is large, and we use
 integral representations. The subscript \(j\) is dropped.
 
-The
-spectral measure grows like \(R^2\) at each place. So the right
+The spectral measure grows like \(R^2\) at each place. So the right
 measures of size are
 \begin{equation}\label{eq:size}
  \M=\sum_{i\ge0}4^i\sup_{\nu\in D_i}|h(\nu)|,
@@ -742,7 +793,7 @@ The contribution to \(\M\) is
  B(\nu,x)=\frac4\pi\int_0^\infty\cos(x\cosh\xi)\cosh(2\nu\xi)\,d\xi.
 \end{equation}
 This follows from the Mehler--Sonine formula
-\cite[Section~10.9]{DLMF},
+\cite[Section~10.9]{NIST26},
 \[
  J_\mu(x)=\frac2\pi\int_0^\infty
  \sin\bigl(x\cosh\xi-\tfrac12\mu\pi\bigr)\cosh(\mu\xi)\,d\xi
@@ -906,7 +957,7 @@ not evidence for the exponent, because the range is too short.
 \begin{tabular}{rrrrrr}
 \(X\) & \(\Sigma(X,X)\) & \(\Sigma/\log^2X\) & \(\Sigma/X^{1/3}\)
  & \(\Sigma/X^{1/2}\) & \(\sum|S|/|\Nm(c)|\)\\\hline
-10 & 19.79 & 3.73 & 9.18 & 6.26 & 39.6\\
+10 & 19.78 & 3.73 & 9.18 & 6.26 & 39.6\\
 20 & 29.82 & 3.32 & 10.99 & 6.67 & 86.5\\
 40 & 50.49 & 3.71 & 14.76 & 7.98 & 169.9\\
 80 & 70.27 & 3.66 & 16.31 & 7.86 & 345.6\\
@@ -956,7 +1007,11 @@ squaring modulo \(n\). The program checks that the number of units found
 is \(\varphi(c)\). The residues are exact integers, and the cosines are
 added in floating-point arithmetic. For small \(c\) the sums agree with
 direct enumeration of all pairs \((d,\bar d)\) to about 13 decimal places.
-The script is \texttt{box\_sums\_check.py} in the repository.
+The script is \texttt{box\_sums\_check.py} in the repository
+(at commit \texttt{bb56441336b4}). Independent direct enumeration
+of residue pairs for \(X=10,20\) gives the displayed sums to the
+reported precision. The larger rows have not been independently
+recomputed in this revision.
 
 \section{Totally positive moduli}\label{sec:signs}
 
@@ -966,6 +1021,9 @@ proves Theorem~\ref{thm:pos}. First we reduce \(\Sigma_{++}\) to
 sum and estimate it as before.
 
 \subsection{An exact reduction}
+The sign of the field norm separates moduli whose two conjugates have
+equal signs from those whose conjugates have opposite signs.
+
 Let
 \[
  \Sigma_{\mathrm{sgn}}(T_1,T_2)=
@@ -1034,6 +1092,10 @@ It is an even entire function of \(\nu\), since \(J_{-n}=-J_n\) for odd
 \(n\).
 
 \subsection{Inverting the odd Bessel transform}
+The geometric-to-spectral identity for odd parity requires an inverse
+transform. We state the precise identities here and prove them in
+Appendix~\ref{app:invert}.
+
 For \(f\in C_c^\infty(0,\infty)\) put
 \[
  \widehat f(\nu)=\int_0^\infty f(y)B^-(\nu,y)\,\frac{dy}y,
@@ -1064,6 +1126,9 @@ The proof is a contour integration. It is given in
 Appendix~\ref{app:invert}.
 
 \subsection{The sum formula of odd parity}
+We use the inversion identities to obtain the spectral expression for
+the signed sum and the associated measure estimate.
+
 
 \begin{proposition}\label{prop:oddformula}
 There is a complex measure \(d\sigma^-\) on \(\Y^-\times\Y^-\) such that
@@ -1178,6 +1243,9 @@ should include \eqref{eq:oddformula}. We have not seen it.
 \end{remarkyear}
 
 \subsection{Proof of Theorem~\ref{thm:pos}}
+We first bound the signed sum, then combine it with the unsigned
+estimate by Proposition~\ref{prop:signs}.
+
 
 \begin{proposition}\label{prop:odd}
 For \(T_1,T_2\ge1\) and \(\eps>0\),
@@ -1323,13 +1391,25 @@ by \(X^{5/12}\).
 
 \section{Summary and open questions}\label{sec:end}
 
+This section summarizes the proved and conditional estimates and lists the
+remaining analytic questions.
+
 Theorem~\ref{thm:cond} gives the exponent \(1/6\) for boxes with
 \(T_1\asymp T_2\) if there are no exceptional parameters.
 Theorem~\ref{thm:uncond} and Corollary~\ref{cor:uncond} give \(23/96\)
 from the bound \(7/64\). These are proved here, given the results quoted
 in Section~\ref{sec:tools}. Theorem~\ref{thm:pos} gives the same bounds
 for totally positive moduli. Its proof also uses the spectral sum formula
-of odd parity from \cite{BM09b,BM10}. The following questions remain.
+of odd parity from \cite{BM09b,BM10}. The density estimate
+\eqref{eq:density} is a separate, unproved hypothesis.
+
+For example, when \(T_1=T_2=X\), the three area exponents \(1/6\),
+\(23/96\), and \(7/32\) correspond respectively to the conditional,
+unconditional, and additional-density-hypothesis bounds in this paper.
+The first is \(X^{1/3+\eps}\), the second is \(X^{23/48+\eps}\), and
+the third is \(X^{7/16+\eps}\).
+
+The following questions remain.
 
 \begin{enumerate}
 \item \emph{Mixed exceptional forms.} Prove the density estimate
@@ -1366,6 +1446,8 @@ Fix \(x>0\) and \(f\in C_c^\infty(0,\infty)\). Constants may depend on
 \]
 
 \subsection*{Step 1: a contour integral}
+We express the inversion integral as an integral along the imaginary axis.
+
 Let \(I(x)\) be the integral in \eqref{eq:invert}. With \(\nu=it\) we have
 \(t/\sinh\pi t=\nu/\sin\pi\nu\). Since \(\widehat f\) is even, and
 \(2\sin\pi\nu\cos\pi\nu=\sin2\pi\nu\),
@@ -1381,7 +1463,9 @@ shows that \(F_\pm(\nu)e^{-\pi|\nu|}\) decays faster than any power of
 \(1/|\nu|\). So the parts with \(F_+\) and \(F_-\) converge absolutely.
 
 \subsection*{Step 2: the part with \(F_+\)}
-For \(\re\nu\ge0\) the power series and \cite[(5.6.7)]{DLMF} give
+We move the contour to the right and evaluate the contribution of the poles.
+
+For \(\re\nu\ge0\) the power series and \cite[(5.6.7)]{NIST26} give
 \[
  |J_{2\nu}(y)|\ll\frac{(y/2)^{2\re\nu}e^{\pi|\im\nu|}}{\Gamma(1+2\re\nu)}
 \]
@@ -1404,6 +1488,8 @@ this part equals
 The series converges absolutely, since \(|J_n(y)|\le(y/2)^n/n!\).
 
 \subsection*{Step 3: splitting the part with \(F_-\)}
+We isolate the part that produces the Fourier inversion integral.
+
 Write
 \[
  J_\mu(x)=\frac{(x/2)^\mu}{\Gamma(1+\mu)}\,j_\mu(x),
@@ -1454,6 +1540,8 @@ By dominated convergence, it now suffices to find \(\lim_{L\to\infty}
 R_L(y)\) for each \(y\ne x\).
 
 \subsection*{Step 5: the limit for \(y>x\)}
+We first treat the region where shifting the contour to the right gives decay.
+
 Fix \(L\ge1\). Consider the rectangle with left side from \(-iL\) to
 \(iL\) and right side on \(\re\nu=N+\frac14\). First let
 \(N\to\infty\), and then let \(L\to\infty\).
@@ -1501,6 +1589,8 @@ counterclockwise, which gives the factor \(+2\pi i\). The limit is again
 \]
 
 \subsection*{Step 7: conclusion}
+We combine the two contour contributions to obtain the first inversion identity.
+
 The part with \(F_-\) equals \(f(x)-\sum_{n\ge1}n\,J_n(x)G_n\). Adding
 Step~2, the terms with odd \(n\) cancel, and
 \[
@@ -1529,7 +1619,10 @@ it decays rapidly. At \(x=0.5,2,4,6,20\), with the integral cut off at
 \end{example}
 
 \section*{Glossary}
-The entries below are short summaries in the conventions of this paper.
+The entries below define the terms in the conventions of this paper and
+explain their use. For example, the entries on the field norm, Minkowski
+embedding, and unit balancing explain the arithmetic geometry behind
+Lemma~\ref{lem:count}.
 
 \begin{description}
 \setlength{\itemsep}{6pt}
@@ -1689,6 +1782,9 @@ The entries below are short summaries in the conventions of this paper.
 \end{description}
 
 \section*{Acknowledgments}
+The following credits distinguish the contributions to research, drafting,
+refereeing, and revision.
+
 Claude (Anthropic) found the decomposition in Section~\ref{sec:cut},
 wrote the proofs and the script, and drafted the text, following a
 research plan requested by David Joyner. ChatGPT (OpenAI) refereed
@@ -1696,8 +1792,10 @@ Drafts~1 and~3. It checked several quoted results against
 \cite{BMP03,BM10}, asked for the details now given in
 Proposition~\ref{prop:bb}, Lemma~\ref{lem:large},
 Proposition~\ref{prop:density}, and Appendix~\ref{app:invert}, and proposed
-Proposition~\ref{prop:signs}. The proofs expanded after those reports have
-not been refereed. Gemini (``Carbon'') transcribed
+Proposition~\ref{prop:signs}. ChatGPT also performed the Draft 6 style review, including a direct
+check of the first two rows of the numerical table. This was not a new
+mathematical referee report. The proofs expanded after the earlier
+reports have not been independently refereed. Gemini (``Carbon'') transcribed
 parts of \cite{BMP01} from a scan. No human referee has checked the
 arguments yet. AI review is not an independent certification of the
 results. Further details on the AI usage are in the revision log of the
@@ -1725,7 +1823,7 @@ Estimates for Kloosterman sums for totally real number fields,
 \bibitem[BMP03]{BMP03} R. W. Bruggeman, R. J. Miatello, and I. Pacharoni,
 Sums of Kloosterman sums for real quadratic number fields,
 \emph{J. Number Theory} \textbf{99} (2003), 90--119.
-\bibitem[DLMF]{DLMF} NIST Digital Library of Mathematical Functions,
+\bibitem[NIST26]{NIST26} NIST Digital Library of Mathematical Functions,
 \url{https://dlmf.nist.gov/}.
 \bibitem[Jo90]{Jo90} D. Joyner, On the Kuznetsov--Bruggeman formula for a
 Hilbert modular surface having one cusp, \emph{Math. Z.} \textbf{203}

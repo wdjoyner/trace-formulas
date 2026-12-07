@@ -5,10 +5,10 @@
 - [Revision workflow and status](revision_log.md)
 - [Independent referee assessments](referee-assessment.md)
 - Scripts: [kloosterman_check.py](kloosterman_check.py) (exact check of Example 2.6), [local_bessel_numerics.py](local_bessel_numerics.py) (numerical check of Theorem 7.4 and Example 7.5; needs numpy, scipy, mpmath)
-- Exponent 1/6: [research plan](plan-exponent-1-6.md) with [exponent_bookkeeping.py](exponent_bookkeeping.py), and the [companion paper with the conditional theorem (Draft 5; ChatGPT refereed Drafts 1 and 3)](conditional-exponent-1-6.tex) with [box_sums_check.py](box_sums_check.py) (numerical illustration; needs numpy)
+- Exponent 1/6: [research plan](plan-exponent-1-6.md) with [exponent_bookkeeping.py](exponent_bookkeeping.py), and the [companion paper with the conditional theorem (Draft 6; ChatGPT refereed Drafts 1 and 3 and performed the Draft 6 style review)](conditional-exponent-1-6.tex) ([PDF](conditional-exponent-1-6.pdf)) with [box_sums_check.py](box_sums_check.py) (numerical illustration; needs numpy)
 - [Historical transcription and Carbon report](historical/)
 
-Draft 3 preserves Draft 2's mathematics, fixes the undefined math-script command, and applies the supplied mathematical-paper style guide. The new source uses pdfLaTeX, newtx Times fonts (mathptmx fallback), section-based equation numbers, and a separate revision log. To compile both files locally, run `latexmk -pdf -halt-on-error kuznetsov-bruggeman.tex revision_log.tex` in this directory. The repository build workflow checks both PDFs. The broader admissible test class, comparison with Bruggeman–Miatello, and historical asymptotic estimates remain open.
+Draft 3 preserves Draft 2's mathematics, fixes the undefined math-script command, and applies the supplied mathematical-paper style guide. The new source uses pdfLaTeX, newtx Times fonts (mathptmx fallback), section-based equation numbers, and a separate revision log. To compile both files locally, run `latexmk -pdf -halt-on-error kuznetsov-bruggeman.tex conditional-exponent-1-6.tex revision_log.tex` in this directory. The repository build workflow builds all three PDFs. The broader admissible test class, comparison with Bruggeman–Miatello, and historical asymptotic estimates remain open.
 
 Draft 4 expands the glossary into an educational reference and improves the exposition without altering the mathematical results.
 

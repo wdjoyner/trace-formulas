@@ -32,7 +32,7 @@
 \DeclareMathOperator{\re}{Re}
 \DeclareMathOperator{\im}{Im}
 
-\title[Sums of Kloosterman sums over boxes]{Sums of Kloosterman sums over boxes\\ in real quadratic fields\\[4pt] \normalsize Independent archimedean smoothing and the conditional exponent \(1/6\)\\[2pt] Draft 3}
+\title[Sums of Kloosterman sums over boxes]{Sums of Kloosterman sums over boxes\\ in real quadratic fields\\[4pt] \normalsize Independent archimedean smoothing and the conditional exponent \(1/6\)\\[2pt] Draft 4}
 \author{David Joyner and Claude (Anthropic)}
 \email{wdjoyner@gmail.com}
 \date{December 7, 2026}
@@ -40,26 +40,20 @@
 \begin{document}
 \begin{abstract}
 This note was drafted by Claude (Anthropic) at David Joyner's request and
-revised after a referee report by ChatGPT (OpenAI). See the
+revised after two referee reports by ChatGPT (OpenAI). See the
 Acknowledgments for details.
-Let \(K\) be a real quadratic field. We study sums of
-\(S(r,r_1;c)/|\Nm(c)|\) over the nonzero integers \(c\) of \(K\) in a box
-\(|c_1|\le T_1\), \(|c_2|\le T_2\), with \(T_1\asymp T_2\). All signs of
-\(c_1\) and \(c_2\) are allowed.
-If no exceptional eigenvalues occur, we show that the sum is
-\(O((T_1T_2)^{1/6+\eps})\). This is the analogue of Kuznetsov's exponent
-over \(\Q\). Without that hypothesis, we prove a bound in terms of the
-largest exceptional parameter. The bound \(7/64\) of Blomer and Brumley
-then gives \(O((T_1T_2)^{23/96+\eps})\). The exponent obtained
-earlier by Bruggeman, Miatello, and Pacharoni is \(1/4\).
-The proof uses their sum formula and their bound for the spectral
-measure. The new points are a decomposition of the box with an
-independent smoothing scale at each real place, and the use of the sum
-formula for moduli with one small conjugate. The same bounds hold for the
-sum over totally positive \(c\). For these we derive a sum formula of odd
-parity from a theorem of Bruggeman and Miatello. This proves, up to
-\(\eps\), the conditional form of an estimate stated in 1990 by the first
-author.
+Let \(K\) be a real quadratic field. We study sums of Kloosterman sums
+\(S(r,r_1;c)/|\Nm(c)|\) over the integers \(c\) of \(K\) in a box with
+comparable sides \(T_1\) and \(T_2\). If there are no exceptional spectral
+parameters, the sum is \(O((T_1T_2)^{1/6+\eps})\). This is the analogue of
+Kuznetsov's exponent over \(\Q\). The Blomer--Brumley bound for exceptional
+parameters gives \(O((T_1T_2)^{23/96+\eps})\) unconditionally. The earlier
+exponent of Bruggeman, Miatello, and Pacharoni is \(1/4\).
+The main new idea is to smooth the box at an independent scale at each
+real place. We also apply the sum formula to moduli with one small
+conjugate. A sum formula of odd parity extends the results to totally
+positive \(c\). This recovers, under the spectral hypothesis and up to
+\(\eps\), an estimate stated by the first author in 1990.
 \end{abstract}
 \maketitle
 \setcounter{tocdepth}{1}
@@ -175,6 +169,22 @@ Proposition~\ref{prop:bb} we have \(\sigma\le7/64\). At
 \(\sigma=7/64\) the exponents are \(23/48\) and \(21/48\).
 \end{proof}
 
+Exponents can be measured by the side \(X\) or by the area \(T_1T_2\). For
+comparable sides, \(T_1T_2\asymp X^2\), so the second exponent is half the
+first.
+
+\begin{center}
+\begin{tabular}{lcc}
+Bound & Exponent of \(X\) & Exponent of \(T_1T_2\)\\\hline
+Weil-type bound & \(1\) & \(1/2\)\\
+Earlier estimate \cite{BMP01} & \(1/2\) & \(1/4\)\\
+Corollary~\ref{cor:uncond} & \(23/48\) & \(23/96\)\\
+Theorem~\ref{thm:cond} (conditional) & \(1/3\) & \(1/6\)\\
+Linnik-type conjecture & \(0\) & \(0\)
+\end{tabular}
+\end{center}
+An arbitrarily small \(\eps\) is to be added to each exponent.
+
 The last result concerns the part \(\Sigma_{++}(T_1,T_2)\) of the sum with
 \(c_1>0\) and \(c_2>0\). It is proved in Section~\ref{sec:signs}.
 
@@ -201,8 +211,13 @@ thin strips along the edges then cost \(X/Z\), and the spectral side costs
 one place. On the spectral side it costs only \(Z^{1/2}\).
 
 A second loss comes from moduli with \(|c_1|<1\). Bounded trivially, they
-contribute \(X^{1/2}\). We apply the sum formula to them as well. The main
-terms there come from discrete series of large weight.
+contribute \(X^{1/2}\). We apply the sum formula to them as well. The
+largest part of our upper bound there comes from discrete series of weight
+up to about \(1/|c_1|\).
+
+No cancellation between different automorphic forms is used. The gain
+comes from better bounds for each form, before absolute values are taken
+on the spectral side.
 
 The trivial bound depends on counting integers of \(K\) in long thin
 rectangles. Multiplication by a unit turns such a rectangle into a nearly
@@ -259,11 +274,24 @@ when \(T_1\asymp T_2\) and there are no exceptional parameters.
 The revision \cite{Jo26} of that article proves a \emph{spherical} sum
 formula. Its test function is on the spectral side, and only
 representations with a \(K\)-fixed vector appear. The present note needs
-the opposite direction. We prescribe the weight on the Kloosterman side,
-and then discrete series appear on the spectral side. They cannot be left
-out, because they give the main terms when \(|c_1|<1\) or \(|c_2|<1\). For
-this reason we use the formula of \cite{BMP03}. No result of \cite{Jo26}
-is used here.
+the opposite direction. We prescribe the weight on the Kloosterman side.
+The spherical formula reaches only some of these weights. For a general
+weight, discrete series appear on the spectral side. They cannot be left
+out, because they dominate the upper bound when \(|c_1|<1\) or
+\(|c_2|<1\). For this reason we use the formula of \cite{BMP03}. No result
+of \cite{Jo26} is used here.
+
+\begin{center}
+\begin{tabular}{lccc}
+Component at a real place & \cite{Jo26} & Even formula & Odd formula\\\hline
+Principal series & yes & yes & yes\\
+Complementary series & yes & yes & none exist\\
+Discrete series & no & even weight & odd weight\\
+Eisenstein contribution & yes & yes & yes
+\end{tabular}
+\end{center}
+The even formula is \eqref{eq:sumformula}, and the odd formula is
+\eqref{eq:oddformula}.
 
 \begin{example}\label{ex:balance}
 Let \(T_1=T_2=X=10^6\) and ignore constants. For a strip with \(Z_2=1\),
@@ -288,9 +316,34 @@ measure, the Weil-type bound, and the bound for exceptional parameters.
 \(Q=1/C\) & used when \(C<1\)\\
 \(\delta\) & a fixed small number, \(0<\delta\le1/8\)\\
 \(A\) & an arbitrarily large constant\\
-\(\M_j,\ \E_j\) & nonexceptional and exceptional size of a transform
+\(\M_j,\ \E_j\) & nonexceptional norm and exceptional supremum of a transform
 \end{tabular}
 \end{center}
+
+\subsection*{The structure of the spectral side}
+Several classifications of the spectrum are used below. They answer
+different questions, and one representation has a place in each of them.
+
+\begin{itemize}
+\item \emph{Cuspidal or continuous.} This is a global distinction. Cusp
+forms are square-integrable. The continuous spectrum is built from
+Eisenstein series.
+\item \emph{Principal, complementary, or discrete series.} This describes
+the component at one real place. The two places are independent. A cuspidal
+representation can have a principal series at one place and a discrete
+series at the other.
+\item \emph{Spherical or not.} A component is spherical if it contains a
+vector fixed by rotations. Principal and complementary series of even
+parity are spherical. Discrete series are not.
+\item \emph{Tempered or not.} Principal and discrete series are tempered.
+Complementary series are not. They are the exceptional components.
+\item \emph{Mixed or doubly exceptional.} A cuspidal representation is
+mixed if exactly one component is exceptional. It is doubly exceptional if
+both are.
+\item \emph{Even or odd parity.} This is the action of the central element
+\(-1\) at a real place. Until Section~\ref{sec:signs} all parities are
+even.
+\end{itemize}
 
 \subsection*{The Bessel kernel}
 For \(x>0\) put
@@ -369,7 +422,9 @@ archimedean component \(\varpi_1\otimes\varpi_2\).
 By \cite[Theorem~1.1.1]{LS19}, applied to the inclusion of
 \(\operatorname{SL}_2\) in \(\operatorname{GL}_2\), there is a cuspidal
 representation \(\pi\) of \(\operatorname{GL}_2(\mathbb A)\) whose
-restriction contains \(\pi'\). After a twist by a power of \(|\det|\),
+restriction contains \(\pi'\). The theorem requires an injective morphism
+of connected reductive groups that is a central isogeny on derived groups.
+Here the map on derived groups is the identity. After a twist by a power of \(|\det|\),
 which does not change the restriction, its central character is unitary.
 
 Suppose that \(\varpi_j\) is a complementary series with parameter
@@ -438,6 +493,53 @@ We choose \(Z_*\) to be the power of \(2\) with \(X\le Z_*<2X\), and we
 multiply the two decompositions. On the support of each product, \(|c_j|\)
 is at most a constant times \(X\). Since \(|c_1c_2|\ge1\), only sizes
 \(C\gg1/X\) matter. Hence \(O((1+\log X)^2)\) products contribute.
+
+Figure~\ref{fig:box} shows the pieces near a corner of the box.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[scale=0.95,font=\small]
+\fill[gray!12] (0,0) rectangle (4.6,3.2);
+\fill[gray!35] (4.6,0) rectangle (5.2,3.2);
+\fill[gray!35] (0,3.2) rectangle (4.6,3.8);
+\fill[gray!65] (4.6,3.2) rectangle (5.2,3.8);
+\draw (0,0) rectangle (5.2,3.8);
+\draw (4.6,0)--(4.6,3.8) (0,3.2)--(5.2,3.2);
+\draw[->] (0,0)--(6.3,0) node[right] {\(|c_1|\)};
+\draw[->] (0,0)--(0,4.5) node[above] {\(|c_2|\)};
+\node[below] at (5.2,0) {\(T_1\)};
+\node[left] at (0,3.8) {\(T_2\)};
+\node at (2.3,1.6) {interior: spectral cost \(1\)};
+\node at (2.3,3.5) {strip: spectral cost \(Z_2^{1/2}\)};
+\node[right,align=left] at (5.9,1.6) {strip:\\ spectral cost \(Z_1^{1/2}\)};
+\draw[->] (5.9,1.6)--(5.0,1.6);
+\node[right,align=left] at (5.9,3.5) {corner: spectral cost\\ \((Z_1Z_2)^{1/2}\)};
+\draw[->] (5.9,3.5)--(5.0,3.5);
+\end{tikzpicture}
+\caption{Pieces of the box away from the coordinate axes. A strip is sharp
+at one place only. With a single scale \(Z\) for the whole box, every
+piece is charged the corner's cost \(Z\).}
+\label{fig:box}
+\end{figure}
+
+The next lemma counts integers of \(K\) in a rectangle, however thin it
+is. Figure~\ref{fig:unit} shows the idea.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[font=\small]
+\draw[fill=gray!20] (0,0.9) rectangle (5.2,1.2);
+\node[below] at (2.6,0.9) {\(\Delta_1\)};
+\node[left] at (0,1.05) {\(\Delta_2\)};
+\draw[->,thick] (5.8,1.05)--(8,1.05) node[midway,above] {multiply by \(\eta\)};
+\draw[fill=gray!20] (8.8,0.4) rectangle (10.2,1.6);
+\node[below] at (9.5,0.4) {\(|\eta_1|\Delta_1\)};
+\node[right] at (10.2,1) {\(|\eta_2|\Delta_2\)};
+\end{tikzpicture}
+\caption{Unit balancing. The area and the lattice \(\OO\) are preserved,
+because \(|\eta_1\eta_2|=1\).}
+\label{fig:unit}
+\end{figure}
 
 \begin{lemma}\label{lem:count}
 Let \(I_1,I_2\subset\R\) be intervals of lengths
@@ -508,7 +610,13 @@ measures of size are
 Here \(D_0\) is the set of nonexceptional \(\nu\in\Y\) with \(|\nu|<1\).
 For \(i\ge1\), \(D_i\) is the set of nonexceptional \(\nu\in\Y\) with
 \(2^{i-1}\le|\nu|<2^i\). If there are no exceptional parameters, we put
-\(\E=0\).
+\(\E=0\). The factor \(4^i\) in \(\M\) accounts for the growth of the
+spectral measure. No such factor is needed in \(\E\), because the
+exceptional parameters lie in a bounded interval.
+
+All constants in this section may depend on \(b\), which is fixed. If
+\(C\ge1\), the Bessel argument is at most \(be^2\). It need not be small,
+but it does not grow with \(X\).
 
 \begin{lemma}[Bounded argument]\label{lem:small}
 Let \(g\) be a piece with size \(C\ge1\) and sharpness \(Z\ge1\). Then
@@ -734,6 +842,16 @@ There are \(O((1+\log X)^2)\) products. Choosing \(\delta\) small in terms
 of \(\eps\) completes the proof.
 \end{proof}
 
+\begin{remark}\label{rem:sides}
+The proof gives the slightly more precise bound
+\[
+ |\Sigma(T_1,T_2)|\ll
+ \bigl((T_1T_2)^{1/6}+T_1^{1/3}+T_2^{1/3}\bigr)X^\eps.
+\]
+The first term comes from Case~1. The other two come from moduli with
+\(|c_2|<1\) and \(|c_1|<1\), respectively.
+\end{remark}
+
 \begin{proof}[Proof of Theorem~\ref{thm:uncond}]
 Each product is bounded by the minimum of the trivial bound and a sum of
 four spectral terms. This is at most the sum of the four separate minima.
@@ -804,8 +922,9 @@ The column \(\Sigma/X^{1/3}\) is still increasing. This does not
 contradict Theorem~\ref{thm:cond}. The function \(\log^2X/X^{1/3}\)
 increases until \(X=e^6\approx403\), which is beyond the end of the table.
 
-\subsection*{A question}
-The table suggests asking whether, for \(r=r_1\),
+\subsection*{An exploratory numerical question}
+The table is too short to support a conjecture. It does suggest asking
+whether, for \(r=r_1\),
 \[
  \Sigma(X,X)\sim A_{K,r}\log^2X
 \]
@@ -817,7 +936,9 @@ number of solutions \(d\) is bounded below on average, then these terms
 alone add up to a multiple of \(\log^2X\).
 
 This is not a proof. The other terms of the Kloosterman sums could cancel
-these, and the average number of solutions needs its own analysis.
+these, and the average number of solutions needs its own analysis. It
+would be useful to repeat the experiment for \(r\ne r_1\), for totally
+positive \(c\), and for other fields.
 
 \subsection*{How the numbers were computed}
 The modulus \(c=a+b\sqrt2\) has \(\max(|c_1|,|c_2|)=|a|+|b|\sqrt2\). So
@@ -868,11 +989,34 @@ by \(\epsilon_2\) vanish. Finally
 \(\epsilon_1\epsilon_2=\operatorname{sgn}(\Nm(c))\).
 \end{proof}
 
+The table shows the weight of each sign class in
+\(\Sigma+\Sigma_{\mathrm{sgn}}\). The first and last classes contribute
+equally, which explains the factor \(\frac14\).
+\begin{center}
+\begin{tabular}{cccc}
+Sign of \(c_1\) & Sign of \(c_2\) & Sign of \(\Nm(c)\) & Weight\\\hline
+\(+\) & \(+\) & \(+\) & \(2\)\\
+\(+\) & \(-\) & \(-\) & \(0\)\\
+\(-\) & \(+\) & \(-\) & \(0\)\\
+\(-\) & \(-\) & \(+\) & \(2\)
+\end{tabular}
+\end{center}
+
 \subsection{Odd parity}
 The formula \eqref{eq:sumformula} concerns functions on
 \(\operatorname{SL}_2(\R)^2\) that are even under the center at both
 places. It cannot see the signs of \(c_1\) and \(c_2\). Functions that are
-odd at both places give the signed sum. Their spectral parameters lie in
+odd at both places give the signed sum.
+
+Such functions exist on
+\(\operatorname{SL}_2(\OO)\backslash\operatorname{SL}_2(\R)^2\). The
+element \(-1\) of \(\operatorname{SL}_2(\OO)\) maps to \((-1,-1)\), and
+left invariance requires that \((-1,-1)\) act trivially. For parities
+\((\text{odd},\text{odd})\) it acts by \((-1)(-1)=1\). For parities
+\((\text{even},\text{odd})\) and \((\text{odd},\text{even})\) it would act by
+\(-1\), so these do not occur.
+
+The spectral parameters of odd parity lie in
 \[
  \Y^-=i[0,\infty)\cup\{1,2,3,\dots\}.
 \]
@@ -912,82 +1056,8 @@ Moreover,
 \end{equation}
 \end{lemma}
 
-\begin{proof}
-Put \(F_\pm(\nu)=\int_0^\infty f(y)J_{\pm2\nu}(y)\,dy/y\).
-
-\emph{Step 1: a contour integral.} Let \(I(x)\) be the integral in
-\eqref{eq:invert}. With \(\nu=it\) we have
-\(t/\sinh\pi t=\nu/\sin\pi\nu\). Since \(\widehat f\) is even, and
-\(2\sin\pi\nu\cos\pi\nu=\sin2\pi\nu\),
-\[
- I(x)=\frac1i\int_{\re\nu=0}\widehat f(\nu)J_{2\nu}(x)
- \frac{\nu\,d\nu}{\sin\pi\nu}
- =\frac2i\int_{\re\nu=0}\frac{\nu J_{2\nu}(x)}{\sin2\pi\nu}
- \bigl(F_+(\nu)+F_-(\nu)\bigr)\,d\nu.
-\]
-
-\emph{Step 2: the part with \(F_+\).} Move the line of integration to
-\(\re\nu=N+\frac14\) and let \(N\to\infty\). By the power series and
-\cite[(5.6.7)]{DLMF},
-\(|J_{2\nu}(y)|\ll_y(y/2)^{2\re\nu}e^{\pi|\im\nu|}/\Gamma(1+2\re\nu)\).
-Moving powers of \(D\) to \(f\) gives further powers of \(1/|\nu|\) in
-\(F_+\). So the integrals converge absolutely and tend to \(0\). The poles
-are at \(\nu=n/2\), \(n\ge1\), where \(\nu/\sin2\pi\nu\) has residue
-\((-1)^nn/(4\pi)\). This part therefore equals
-\[
- -\sum_{n\ge1}(-1)^nn\,J_n(x)G_n.
-\]
-
-\emph{Step 3: the part with \(F_-\).} Write
-\[
- J_\mu(x)=\frac{(x/2)^\mu}{\Gamma(1+\mu)}\,j_\mu(x),
- \qquad
- j_\mu(x)=\sum_{k\ge0}\frac{(-x^2/4)^k}{k!\,(1+\mu)\cdots(k+\mu)}.
-\]
-Since \(\Gamma(1+2\nu)\Gamma(1-2\nu)=2\pi\nu/\sin2\pi\nu\),
-\[
- \frac{\nu}{\sin2\pi\nu}J_{2\nu}(x)J_{-2\nu}(y)
- =\frac1{2\pi}\Bigl(\frac xy\Bigr)^{2\nu}E(\nu),
- \qquad E(\nu)=j_{2\nu}(x)\,j_{-2\nu}(y).
-\]
-We integrate over \(|\im\nu|\le L\) and let \(L\to\infty\). Split
-\(E=1+(E-1)\). By Fourier inversion in the variable \(\log(x/y)\), the
-term \(1\) contributes \(f(x)\).
-
-For the other term, note that
-\(E(\nu)-1=\frac{y^2-x^2}{8\nu}+O(|\nu|^{-2})\) on the imaginary axis. Its
-integral over \(|\im\nu|\le L\) is bounded uniformly in \(L\) and in
-\(y\) in the support of \(f\). By dominated convergence it suffices to
-find the limit for \(y\ne x\).
-
-Let \(y>x\). Close the contour to the right. On the horizontal sides
-\(E-1=O(1/L)\), and their contribution is \(O(1/(L\log(y/x)))\). On the
-line \(\re\nu=N+\frac14\), every factor \(|k'-2\nu|\) in the denominator
-of \(j_{-2\nu}(y)\) is at least the distance from \(2N+\frac12\) to the
-integer \(k'\). At most two of these distances are less than \(1\), and
-they equal \(\frac12\). So \(E\) is bounded there, and the factor
-\((x/y)^{2\nu}\) makes the integral over \(|\im\nu|\le L\) tend to \(0\)
-as \(N\to\infty\). The residues at \(\nu=n/2\), with
-\(J_{-n}(y)=(-1)^nJ_n(y)\), give the limit
-\[
- -\sum_{n\ge1}n\,J_n(x)J_n(y).
-\]
-For \(y<x\) we close the contour to the left and get the same value. Hence
-the part with \(F_-\) equals \(f(x)-\sum_{n\ge1}nJ_n(x)G_n\).
-
-\emph{Step 4: conclusion.} Adding Steps~2 and~3, the terms with odd \(n\)
-cancel, and
-\(I(x)=f(x)-\sum_{m\ge1}4m\,G_{2m}J_{2m}(x)\). This is \eqref{eq:invert}.
-
-\emph{Step 5: the second identity.} As in Steps~1 and~2,
-\[
- 2\int_0^\infty\widehat f(it)\,t\coth(\pi t)\,dt
- =\frac2i\int_{\re\nu=0}F_+(\nu)\frac{\nu\,d\nu}{\sin\pi\nu}
- =-4\sum_{m\ge1}(-1)^mm\,G_{2m}.
-\]
-By \eqref{eq:oddkernel}, \(\widehat f(m)=2(-1)^mG_{2m}\). This proves
-\eqref{eq:nodelta}.
-\end{proof}
+The proof is a contour integration. It is given in
+Appendix~\ref{app:invert}.
 
 \subsection{The sum formula of odd parity}
 
@@ -1047,9 +1117,18 @@ The product over \(j\) is
 This gives \eqref{eq:oddformula}. The constant \(-\eta_1\eta_2\) and the
 positive constants are absorbed in \(d\sigma^-\).
 
-\emph{The weights.} By the Cauchy--Schwarz inequality for the
-coefficients, it suffices to bound the measure when \(r=r_1\). Then it is
-a constant times a positive measure. Apply \cite[Theorem~2.1]{BM10} with
+\emph{The weights.} The cuspidal part of the measure has the weights
+\(\overline{c_r(\varpi)}c_{r_1}(\varpi)\). The continuous part has the
+weights \(\overline{D_r}D_{r_1}\), where \(D_r\) and \(D_{r_1}\) are
+normalized Fourier coefficients of the same Eisenstein series, times
+positive constants. In both cases
+\[
+ |\overline ab|\le\tfrac12\bigl(|a|^2+|b|^2\bigr).
+\]
+So the total variation is at most the average of the measures for the
+frequency pairs \((r,r)\) and \((r_1,r_1)\). These are positive, because
+their weights are \(|c_r|^2\) and \(|D_r|^2\). It suffices to treat
+\((r,r)\). Apply \cite[Theorem~2.1]{BM10} with
 \[
  \varphi_j(\nu)=e^{\nu^2/R_j^2}\ \ (|\re\nu|\le\tfrac38),
  \qquad
@@ -1075,16 +1154,23 @@ integral is \(\ll|z|^{3/4}R_j\). The sum over \(m\) is
 
 The sum over \(c\) converges absolutely for functions bounded by
 \(\prod_j\min(|z_j|^{3/4},1)\), by \cite[(39)--(41)]{BM10}. So the
-Kloosterman term is \(\ll(R_1R_2)^2\), and \eqref{eq:oddweights} follows.
+Kloosterman term is \(\ll(R_1R_2)^2\). The constants in this argument do
+not depend on \(R_1\) and \(R_2\), and \eqref{eq:oddweights} follows.
 \end{proof}
 
 \begin{remarkyear}{2}
 For \(r=r_1\) the proof uses statements read directly in \cite{BM10}. For
-\(r\ne r_1\) it uses \cite[Theorem~A.2]{BM09b}, which was read through an
-automated page reader. Its exact wording should be checked. According to
-its abstract, the memoir \cite{BM09} contains a formula with the test
-function on the Kloosterman side. It should include
-\eqref{eq:oddformula}. We have not seen it.
+\(r\ne r_1\) it uses \cite[Theorem~A.2]{BM09b}. This was read twice
+through an automated page reader, not in the original typesetting. As
+reported, the theorem allows independent frequencies \(r,r'\) with equal
+signs, test functions on a strip \(|\re\nu|\le\tau\) with
+\(\frac14<\tau<\frac12\) and on the discrete parameters, and all parities
+\(\xi\) compatible with the character. The order of \(r\) and \(r'\) in
+the Kloosterman sum does not matter for the trivial character. A reader
+who wants to rely only on \cite{BM10} should take \(r=r_1\) in
+Theorem~\ref{thm:pos}. According to its abstract, the memoir \cite{BM09}
+contains a formula with the test function on the Kloosterman side. It
+should include \eqref{eq:oddformula}. We have not seen it.
 \end{remarkyear}
 
 \subsection{Proof of Theorem~\ref{thm:pos}}
@@ -1140,6 +1226,95 @@ and \(\Sigma_{\mathrm{sgn}}\) with weight \(-1\), and cancel in
 \(1\) and \(2\).
 \end{example}
 
+\section{What a density estimate would give}\label{sec:density}
+
+In Theorem~\ref{thm:uncond} the larger term comes from mixed forms. The
+proof uses no information on how rare these forms are. This section shows
+what such information would give. The density estimate itself is not
+proved here.
+
+\medskip\noindent
+\textbf{Hypothesis (D).} For \(0\le s\le\sigma\), \(R\ge1\), and
+\(\eps>0\),
+\begin{equation}\label{eq:density}
+ \int_{s\le\nu_1\le\sigma,\ |\nu_2|<R}|d\sigma_{r,r_1}(\nu)|
+ \ll R^{2-8s+\eps},
+\end{equation}
+where \(\nu_1>0\), and \(\nu_2\) runs over the nonexceptional parameters,
+including the discrete series. The same holds with the two places
+exchanged.
+\medskip
+
+This concerns the measure weighted by Fourier coefficients, not the number
+of forms.
+
+\begin{proposition}\label{prop:density}
+Assume Hypothesis~(D) and \(\sigma\le\frac16\). Then
+\[
+ |\Sigma(T_1,T_2)|\ll X^{1/3+\eps}+X^{4\sigma+\eps}.
+\]
+By Proposition~\ref{prop:bb} the right side is \(\ll X^{7/16+\eps}\). For
+\(T_1\asymp T_2\) this is \((T_1T_2)^{7/32+\eps}\).
+\end{proposition}
+
+\begin{proof}
+Only the mixed terms in the proof of Theorem~\ref{thm:uncond} change.
+Consider forms that are exceptional at the first place. Divide
+\((0,\sigma]\) into finitely many intervals \([s,s+\delta]\). It suffices
+to treat one of them. Factors \(X^{O(\delta)}\) are not written. On this
+interval \(|h_1|\ll C_1^{2s}\) if \(C_1\ge1\), and \(|h_1|\ll1\) if
+\(C_1<1\).
+
+\emph{Case 1: \(C_1,C_2\ge1\).} By \eqref{eq:temp} and Hypothesis~(D), the
+sum over \(\nu_2\) is
+\[
+ \ll1+\frac1{Z_2}\sum_{i\ge1}2^{i(2-8s)}2^{-i/2}
+ \Bigl(1+\frac{2^i}{Z_2}\Bigr)^{-A}
+ \ll1+Z_2^{\gamma},\qquad\gamma=\tfrac12-8s.
+\]
+The exponent \(\frac32-8s\) of \(2^i\) is positive, because
+\(s\le\frac16\). The parameters \(|\nu_2|<1\) and the discrete series are
+included in the term \(1\).
+
+If \(\gamma\le0\), the spectral bound is \(C_1^{2s}\le X^{1/3}\). If
+\(\gamma>0\), it is \(C_1^{2s}Z_2^\gamma\), and the trivial bound is at
+most \(P^{1/2}/Z_2\le X/Z_2\). Take \(\lambda=\gamma/(1+\gamma)\) in
+\eqref{eq:min}. The smaller bound is at most \(X\) to the power
+\[
+ \lambda+2s(1-\lambda)=\frac{\gamma+2s}{1+\gamma}
+ =\frac{\frac12-6s}{\frac32-8s}\le\frac13.
+\]
+
+\emph{Case 2: \(C_2<1\le C_1\).} Let \(Q=1/C_2\). By the proof of
+Lemma~\ref{lem:large} and Hypothesis~(D), the sum over \(\nu_2\) is
+\[
+ \ll1+\frac1Q\sum_{i\ge0}2^{i(2-8s)}\Bigl(1+\frac{2^i}Q\Bigr)^{-A}
+ \ll1+Q^{\gamma},\qquad\gamma=1-8s.
+\]
+If \(\gamma\le0\), the spectral bound is \(C_1^{2s}\le X^{1/3}\). If
+\(\gamma>0\), it is \(C_1^{2s}Q^\gamma\), and the trivial bound is at most
+\((C_1/Q)^{1/2}\). Take \(\lambda=\gamma/(\gamma+\frac12)\) in
+\eqref{eq:min}. The smaller bound is at most \(C_1\) to the power
+\[
+ \frac\lambda2+2s(1-\lambda)
+ =\frac{\frac\gamma2+s}{\gamma+\frac12}
+ =\frac{\frac12-3s}{\frac32-8s}\le\frac13.
+\]
+
+\emph{Case 3: \(C_1<1\le C_2\).} As in the proof of
+Theorem~\ref{thm:uncond}, this term satisfies the bound used for
+\(\M_1\M_2\).
+
+\emph{Case 4: \(C_1,C_2<1\).} The trivial bound is \(O(1)\).
+\end{proof}
+
+\begin{example}
+Let \(s=\frac1{16}\). In Case~1 we have \(\gamma=0\). Sharpening an edge
+then costs nothing for these forms, and they contribute \(X^{1/8}\).
+Without Hypothesis~(D), forms with \(\sigma=\frac1{16}\) are only bounded
+by \(X^{5/12}\).
+\end{example}
+
 \section{Summary and open questions}\label{sec:end}
 
 Theorem~\ref{thm:cond} gives the exponent \(1/6\) for boxes with
@@ -1151,88 +1326,274 @@ for totally positive moduli. Its proof also uses the spectral sum formula
 of odd parity from \cite{BM09b,BM10}. The following questions remain.
 
 \begin{enumerate}
-\item \emph{Mixed exceptional forms.} The proof of
-Theorem~\ref{thm:uncond} uses no information on how rare these forms are.
-The following weighted density estimate would help. For
-\(0\le s\le\sigma\) and \(R\ge1\),
-\begin{equation}\label{eq:density}
- \int_{s\le\nu_1\le\sigma,\ |\nu_2|<R}|d\sigma_{r,r_1}(\nu)|
- \ll R^{2-8s+\eps},
-\end{equation}
-and the same with the two places exchanged. Here \(\nu_2\) runs over the
-nonexceptional parameters, including the discrete series. If
-\eqref{eq:density} holds and \(\sigma\le\frac16\), then the exponents
-balance so that mixed forms contribute only \(X^{1/3+\eps}\). With
-\(\sigma\le7/64\), the exponent in Corollary~\ref{cor:uncond} would become
-\(7/32\). The estimate \eqref{eq:density} is not proved here. Note that it
-concerns the measure weighted by Fourier coefficients, not the number of
-forms.
+\item \emph{Mixed exceptional forms.} Prove the density estimate
+\eqref{eq:density}. By Proposition~\ref{prop:density} this would improve
+the unconditional exponent from \(23/96\) to \(7/32\).
 \item \emph{Uniformity.} We have not tracked the dependence on \(r\) and
 \(r_1\).
 \item \emph{Unequal sides.} If \(T_1\) and \(T_2\) differ greatly, the
 bound \(X^{1/3}\) comes from moduli with a small conjugate. It is larger
 than \((T_1T_2)^{1/6}\).
+\item \emph{Discrete series of large weight.} The bound \(\M\ll Q\) in
+Lemma~\ref{lem:large} uses only the total weight of these forms. Can
+information on their Fourier coefficients improve it? That would help for
+boxes with very unequal sides.
+\item \emph{Higher degree.} Let \(K\) be totally real of degree \(d\). The
+same computation suggests the bound \(P^{1/6}\) for pieces with all
+\(|c_j|\ge1\). For \(|c_j|\le X\) this is \(X^{d/6}\). Pieces with one
+small conjugate suggest \(X^{(d-1)/3}\), which is larger if \(d\ge3\). These
+are heuristics, not theorems.
 \end{enumerate}
+
+\appendix
+\section{Inversion of the odd Bessel transform}\label{app:invert}
+
+This appendix proves Lemma~\ref{lem:invert}. The idea is to write the
+integral in \eqref{eq:invert} as a contour integral and to move the
+contour. The residues are the discrete terms, and a Fourier integral
+produces \(f(x)\).
+
+Fix \(x>0\) and \(f\in C_c^\infty(0,\infty)\). Constants may depend on
+\(x\) and \(f\). Put
+\[
+ F_\pm(\nu)=\int_0^\infty f(y)J_{\pm2\nu}(y)\,\frac{dy}y.
+\]
+
+\subsection*{Step 1: a contour integral}
+Let \(I(x)\) be the integral in \eqref{eq:invert}. With \(\nu=it\) we have
+\(t/\sinh\pi t=\nu/\sin\pi\nu\). Since \(\widehat f\) is even, and
+\(2\sin\pi\nu\cos\pi\nu=\sin2\pi\nu\),
+\begin{align*}
+ I(x)&=\frac1i\int_{\re\nu=0}\widehat f(\nu)J_{2\nu}(x)
+ \frac{\nu\,d\nu}{\sin\pi\nu}\\
+ &=\frac2i\int_{\re\nu=0}\frac{\nu J_{2\nu}(x)}{\sin2\pi\nu}
+ \bigl(F_+(\nu)+F_-(\nu)\bigr)\,d\nu.
+\end{align*}
+On the line \(\re\nu=0\), both \(J_{2\nu}(x)\) and
+\(F_\pm(\nu)\) are \(O(e^{\pi|\nu|})\). Moving powers of \(D\) to \(f\)
+shows that \(F_\pm(\nu)e^{-\pi|\nu|}\) decays faster than any power of
+\(1/|\nu|\). So the parts with \(F_+\) and \(F_-\) converge absolutely.
+
+\subsection*{Step 2: the part with \(F_+\)}
+For \(\re\nu\ge0\) the power series and \cite[(5.6.7)]{DLMF} give
+\[
+ |J_{2\nu}(y)|\ll\frac{(y/2)^{2\re\nu}e^{\pi|\im\nu|}}{\Gamma(1+2\re\nu)}
+\]
+uniformly for \(y\) in a compact set. Moving \(D^2\) to \(f\) gives an
+extra factor \(|\nu|^{-4}\) in \(F_+(\nu)\). On the line
+\(\re\nu=N+\frac14\), the function \(1/\sin2\pi\nu\) is
+\(O(e^{-2\pi|\im\nu|})\). So the integral over this line converges
+absolutely, and it tends to \(0\) as \(N\to\infty\) because of the gamma
+factors. The same estimates show that horizontal segments at height
+\(\pm L\) contribute nothing as \(L\to\infty\).
+
+We move the line to the right, across the poles \(\nu=n/2\) with
+\(n\ge1\). The residue of \(\nu/\sin2\pi\nu\) at \(n/2\) is
+\((-1)^nn/(4\pi)\). Moving to the right gives a factor \(-2\pi i\). Hence
+this part equals
+\[
+ \frac2i\,(-2\pi i)\sum_{n\ge1}\frac{(-1)^nn}{4\pi}J_n(x)G_n
+ =-\sum_{n\ge1}(-1)^nn\,J_n(x)G_n.
+\]
+The series converges absolutely, since \(|J_n(y)|\le(y/2)^n/n!\).
+
+\subsection*{Step 3: splitting the part with \(F_-\)}
+Write
+\[
+ J_\mu(x)=\frac{(x/2)^\mu}{\Gamma(1+\mu)}\,j_\mu(x),
+ \qquad
+ j_\mu(x)=\sum_{k\ge0}\frac{(-x^2/4)^k}{k!\,(1+\mu)\cdots(k+\mu)}.
+\]
+Since \(\Gamma(1+2\nu)\Gamma(1-2\nu)=2\pi\nu/\sin2\pi\nu\),
+\[
+ \frac{\nu}{\sin2\pi\nu}J_{2\nu}(x)J_{-2\nu}(y)
+ =\frac1{2\pi}\Bigl(\frac xy\Bigr)^{2\nu}E(\nu),
+ \qquad E(\nu)=j_{2\nu}(x)\,j_{-2\nu}(y).
+\]
+For \(L\ge1\) put
+\[
+ R_L(y)=\frac1{\pi i}\int_{-iL}^{iL}
+ \Bigl(\frac xy\Bigr)^{2\nu}\bigl(E(\nu)-1\bigr)\,d\nu.
+\]
+By Fubini's theorem for finite \(L\), the part with \(F_-\) is the limit as
+\(L\to\infty\) of
+\[
+ \frac1\pi\int_0^\infty f(y)\int_{-L}^Le^{2it\log(x/y)}\,dt\,\frac{dy}y
+ +\int_0^\infty f(y)R_L(y)\,\frac{dy}y.
+\]
+By Fourier inversion in the variable \(\log y\), the first term tends to
+\(f(x)\).
+
+\subsection*{Step 4: a uniform bound for \(R_L\)}
+We show that \(R_L(y)\) is bounded uniformly in \(L\ge1\) and in \(y\) in
+the support of \(f\). This includes \(y\) close to \(x\).
+
+The part with \(|\nu|\le1\) is bounded, because \(E\) is continuous in
+\(\nu\) and \(y\). For \(\nu=it\) with \(|t|\ge1\), each factor
+\(l\pm2\nu\) with \(l\ge1\) has absolute value at least \(2|t|\).
+Therefore, uniformly in \(y\),
+\begin{align*}
+ E(\nu)-1&=-\frac{x^2}{4(1+2\nu)}-\frac{y^2}{4(1-2\nu)}+O(|\nu|^{-2})\\
+ &=\frac{y^2-x^2}{8\nu}+O(|\nu|^{-2}).
+\end{align*}
+The error term is absolutely integrable. The contributions of \(t\) and
+\(-t\) to the main term combine to
+\[
+ \frac{y^2-x^2}{4\pi}\int_1^L\frac{\sin(2t\log(x/y))}t\,dt.
+\]
+The integral \(\int_a^b\sin(u)\,du/u\) is bounded for all
+\(0\le a\le b\). So this is bounded uniformly in \(L\) and \(y\).
+
+By dominated convergence, it now suffices to find \(\lim_{L\to\infty}
+R_L(y)\) for each \(y\ne x\).
+
+\subsection*{Step 5: the limit for \(y>x\)}
+Fix \(L\ge1\). Consider the rectangle with left side from \(-iL\) to
+\(iL\) and right side on \(\re\nu=N+\frac14\). First let
+\(N\to\infty\), and then let \(L\to\infty\).
+
+\emph{Right side.} The factors \(l+2\nu\) have absolute value at least
+\(1\), so \(|j_{2\nu}(x)|\le e^{x^2/4}\). The factors \(l-2\nu\) satisfy
+\[
+ |l-2\nu|\ge\bigl|l-2N-\tfrac12\bigr|.
+\]
+These distances are \(\frac12,\frac32,\frac52,\dots\), and each occurs at
+most twice. So every product of them is at least \(\frac14\), and
+\(|j_{-2\nu}(y)|\le4e^{y^2/4}\). Thus \(E\) is bounded, uniformly in
+\(N\). The right side has length \(2L\), and
+\(|(x/y)^{2\nu}|=(x/y)^{2N+1/2}\to0\).
+
+\emph{Horizontal sides.} Here all factors \(l\pm2\nu\) have absolute value
+at least \(2L\), so \(E(\nu)-1=O(1/L)\). The two sides contribute
+\[
+ \ll\frac1L\int_0^\infty\Bigl(\frac xy\Bigr)^{2a}da
+ =\frac1{2L\log(y/x)},
+\]
+which tends to \(0\) as \(L\to\infty\).
+
+\emph{Residues.} The function \((x/y)^{2\nu}\) is entire. So the poles of
+the integrand of \(R_L\) are those of
+\(2\pi\nu J_{2\nu}(x)J_{-2\nu}(y)/\sin2\pi\nu\). At \(\nu=n/2\) we have
+\(J_{-n}(y)=(-1)^nJ_n(y)\), so the residue is \(\frac n2J_n(x)J_n(y)\).
+The left side of the rectangle is traversed upward, which is clockwise.
+Hence
+\[
+ \lim_{L\to\infty}R_L(y)
+ =\frac1{\pi i}(-2\pi i)\sum_{n\ge1}\frac n2J_n(x)J_n(y)
+ =-\sum_{n\ge1}n\,J_n(x)J_n(y).
+\]
+
+\subsection*{Step 6: the limit for \(y<x\)}
+Now \((x/y)^{2\nu}\) decays to the left. We use the reflected rectangle,
+and the estimates are the same with \(x\) and \(y\) exchanged. At
+\(\nu=-n/2\) the residue of \(2\pi\nu/\sin2\pi\nu\) is
+\(-(-1)^n\frac n2\), and \(J_{-n}(x)=(-1)^nJ_n(x)\). So the residue of the
+integrand is \(-\frac n2J_n(x)J_n(y)\). The line is now traversed
+counterclockwise, which gives the factor \(+2\pi i\). The limit is again
+\[
+ -\sum_{n\ge1}n\,J_n(x)J_n(y).
+\]
+
+\subsection*{Step 7: conclusion}
+The part with \(F_-\) equals \(f(x)-\sum_{n\ge1}n\,J_n(x)G_n\). Adding
+Step~2, the terms with odd \(n\) cancel, and
+\[
+ I(x)=f(x)-\sum_{m\ge1}4m\,G_{2m}J_{2m}(x).
+\]
+This is \eqref{eq:invert}.
+
+\subsection*{Step 8: the second identity}
+As in Steps~1 and~2,
+\[
+ 2\int_0^\infty\widehat f(it)\,t\coth(\pi t)\,dt
+ =\frac2i\int_{\re\nu=0}F_+(\nu)\frac{\nu\,d\nu}{\sin\pi\nu}
+ =-4\sum_{m\ge1}(-1)^mm\,G_{2m}.
+\]
+The poles are at \(\nu=m\), with residue \((-1)^mm/\pi\) for
+\(\nu/\sin\pi\nu\). By \eqref{eq:oddkernel},
+\(\widehat f(m)=2(-1)^mG_{2m}\). This proves \eqref{eq:nodelta}. \qed
+
+\begin{example}
+Lemma~\ref{lem:invert} was tested numerically for
+\(f(y)=e^{-8\log^2(y/4)}\). This function is not compactly supported, but
+it decays rapidly. At \(x=0.5,2,4,6,20\), with the integral cut off at
+\(t=9\), the two sides of \eqref{eq:invert} agree to about
+\(5\cdot10^{-6}\). The left side of \eqref{eq:nodelta} is about
+\(10^{-6}\).
+\end{example}
 
 \section*{Glossary}
 \begin{description}
-\item[Automorphic representation] An irreducible representation of the group that occurs in the space of square-integrable functions on \(\operatorname{SL}_2(\OO)\backslash\operatorname{SL}_2(\R)^2\), or in its adelic version.
+\item[Automorphic representation] An irreducible representation of the group that occurs in the spectral decomposition of the square-integrable functions on \(\operatorname{SL}_2(\OO)\backslash\operatorname{SL}_2(\R)^2\). Cuspidal ones occur as subspaces. Those in the continuous spectrum occur only in a direct integral.
+\item[Bessel differential equation] The equation \((y\,d/dy)^2u+y^2u=\mu^2u\), satisfied by \(J_\mu\) and \(J_{-\mu}\).
 \item[Bessel kernel] The function of a spectral parameter \(\nu\) and a positive number \(x\), built from Bessel functions, that links the two sides of the sum formula.
 \item[Bessel transform] The integral of a test function against the Bessel kernel. It turns a weight on moduli into a weight on spectral parameters.
-\item[Casimir operator] The second-order differential operator on \(\operatorname{SL}_2(\R)\) that commutes with the group. On functions on the upper half-plane it is the Laplace operator.
-\item[Complementary series] The unitary representations of \(\operatorname{SL}_2(\R)\) with a real parameter \(0<\nu<\frac12\). They are not tempered.
+\item[Casimir operator] The second-order differential operator on \(\operatorname{SL}_2(\R)\) that commutes with the group. It is normalized here so that on functions on the upper half-plane it is \(-y^2(\partial_x^2+\partial_y^2)\).
+\item[Central character] The character by which the center of a group acts in an irreducible representation. For \(\operatorname{SL}_2(\R)\) it is the sign by which \(-1\) acts.
+\item[Complementary series] The unitary representations of \(\operatorname{SL}_2(\R)\) of even parity with a real parameter \(0<\nu<\frac12\). They are not tempered.
 \item[Continuous spectrum] The part of the space of square-integrable functions that is built from Eisenstein series instead of cusp forms.
+\item[Contour shifting] Moving a line of integration in the complex plane. The integral changes by \(\pm2\pi i\) times the residues of the poles that are crossed.
 \item[Cusp form] An automorphic form whose constant Fourier term vanishes at every cusp. It decays rapidly near the cusps.
-\item[Discrete series] A representation of \(\operatorname{SL}_2(\R)\) attached to holomorphic or antiholomorphic forms of weight \(k\ge2\).
+\item[Discrete series] An irreducible representation of \(\operatorname{SL}_2(\R)\) with square-integrable matrix coefficients. Those of lowest or highest weight \(\pm k\), \(k\ge2\), correspond to holomorphic and antiholomorphic forms of weight \(k\).
 \item[Dyadic decomposition] A division of a range into pieces on which a variable changes by at most a constant factor, usually \(2\).
 \item[Edge piece] A smooth function of \(\log|c_j|\) concentrated within relative distance about \(1/Z\) of the sharp boundary \(|c_j|=T_j\).
 \item[Eisenstein series] An automorphic form obtained by averaging a power of the height over the group. It is not square-integrable.
 \item[Exceptional parameter] A spectral parameter \(\nu\) with \(0<\nu<\frac12\). It corresponds to a Laplace eigenvalue between \(0\) and \(\frac14\).
 \item[Field norm and trace] For \(c\in K\), the product \(c_1c_2\) and the sum \(c_1+c_2\) of its two conjugates. Both are rational.
-\item[Fourier coefficient] The coefficient of an exponential \(e(\Tr(rx))\) in the expansion of an automorphic form in the horizontal variable \(x\).
+\item[Fourier coefficient] The number multiplying a standard function of the vertical variables and an exponential \(e(\Tr(rx))\) in the expansion of an automorphic form. The spectral measure uses coefficients normalized to remove factors that depend on the spectral parameters.
 \item[Fundamental unit] A unit \(\eta>1\) of \(\OO\) such that every unit is \(\pm\eta^m\) for an integer \(m\). For \(\Q(\sqrt2)\) it is \(1+\sqrt2\).
 \item[Geometric-to-spectral form] A version of the sum formula in which one chooses the weight on the Kloosterman sums, and the weight on the spectrum is computed from it.
 \item[Hilbert modular group] The group \(\operatorname{SL}_2(\OO)\), acting on a product of two upper half-planes through the two real embeddings of \(K\).
 \item[Interpolation inequality] The fact that the smaller of two positive numbers is at most any weighted geometric mean of them.
 \item[Inverse different] The set of \(x\in K\) such that \(\Tr(xy)\) is an integer for every \(y\in\OO\).
-\item[\(K\)-type] A character of the rotation group \(\operatorname{SO}(2)\) occurring in a representation of \(\operatorname{SL}_2(\R)\). It is given by an integer, the weight.
 \item[Kloosterman sum] A sum of exponentials \(e((rd+r_1\bar d)/c)\) over invertible residues \(d\) modulo \(c\), where \(\bar d\) is the inverse of \(d\). Over \(K\) a trace is taken inside the exponential.
+\item[\(K\)-type] A character of the rotation group \(\operatorname{SO}(2)\) occurring in a representation of \(\operatorname{SL}_2(\R)\). It is given by an integer, the weight.
+\item[Limit of discrete series] One of two tempered representations of \(\operatorname{SL}_2(\R)\) of weight \(\pm1\). They lie at the edge of the discrete series but are not square-integrable.
 \item[Linnik conjecture] The statement that sums of \(S(m,n;c)/c\) over integers \(c\le x\) are smaller than every positive power of \(x\).
+\item[Local component] The representation at one place in the factorization of an automorphic representation as a tensor product.
 \item[Mehler--Sonine formula] A formula for \(J_\mu(x)\) as an oscillating integral of \(\sin(x\cosh\xi-\frac12\mu\pi)\cosh(\mu\xi)\).
 \item[Minkowski embedding] The map \(c\mapsto(c_1,c_2)\) from \(K\) to \(\R^2\). It sends \(\OO\) to a lattice.
 \item[Mixed form] A cusp form whose parameter is exceptional at exactly one of the two real places.
+\item[Nonexceptional parameter] A spectral parameter that is purely imaginary or belongs to the discrete series.
+\item[Odd Bessel transform] The integral transform with kernel \((J_{2\nu}+J_{-2\nu})/\cos\pi\nu\), which belongs to representations of odd parity.
 \item[Odd parity] The property that a function changes sign under the
 central element \(-1\) of \(\operatorname{SL}_2(\R)\) at a given real
 place. Forms of odd weight have it.
 \item[Oscillatory integral] An integral that converges because of sign changes, even if the integral of the absolute value diverges.
-\item[Paley--Wiener theorem] The statement that the Fourier transform of a smooth, compactly supported function extends to the complex plane, decays rapidly in horizontal strips, and grows at most exponentially in the imaginary direction.
+\item[Paley--Wiener theorem] If \(\alpha\) is smooth and supported in \([-a,a]\), its Fourier transform extends to an entire function bounded by a constant times \(e^{a|\im\tau|}(1+|\tau|)^{-A}\), for every \(A\).
 \item[Principal series] The representations of \(\operatorname{SL}_2(\R)\) induced from a unitary character of the diagonal subgroup. Their parameters are purely imaginary.
+\item[Ramanujan bound] An upper bound for the exceptional parameters of cuspidal representations. The value \(7/64\) is known for \(\operatorname{GL}_2\) over every number field.
 \item[Ramanujan--Selberg conjecture] The statement that the components of cuspidal representations of \(\operatorname{GL}_2\) are tempered. At a real place it excludes the complementary series.
 \item[Real quadratic field] A field \(\Q(\sqrt D)\) with \(D>1\) a squarefree integer. It has two embeddings into \(\R\).
 \item[Schwartz function] A smooth function on \(\R\) that decays faster than every power of \(1/|x|\), together with all its derivatives.
-\item[Sharpness] The reciprocal of the relative width over which a cutoff function falls from \(1\) to \(0\).
-\item[Spectral measure] The measure on pairs of spectral parameters that records which automorphic representations occur, weighted by products of their Fourier coefficients.
+\item[Sharpness] The reciprocal of the relative width on which a piece of the box is localized. For a cutoff function it is the reciprocal of the relative width of the transition from \(1\) to \(0\).
+\item[Signed sum] The sum of \(S(r,r_1;c)/|\Nm(c)|\) over a box, with each term multiplied by the sign of \(\Nm(c)\).
+\item[Smooth cutoff] A smooth function that approximates the indicator function of a region.
+\item[Spectral measure] The complex measure on pairs of spectral parameters that records which automorphic representations occur, weighted by products of their Fourier coefficients. It is global, unlike the Plancherel measure, which belongs to the group \(\operatorname{SL}_2(\R)\) alone.
 \item[Spectral parameter] The number \(\nu\) such that the Casimir operator acts on a representation of \(\operatorname{SL}_2(\R)\) by \(\frac14-\nu^2\).
+\item[Spectral shell] A set of spectral parameters whose absolute values lie between two consecutive powers of \(2\).
 \item[Spherical representation] A representation of \(\operatorname{SL}_2(\R)\) that contains a nonzero vector fixed by \(\operatorname{SO}(2)\).
-\item[Strong approximation] The density of \(\operatorname{SL}_2(K)\) in the finite-adelic points of \(\operatorname{SL}_2\). It allows one to pass between \(\operatorname{SL}_2(\OO)\) and the adelic group.
+\item[Strong approximation] The density of \(\operatorname{SL}_2(K)\) in \(\operatorname{SL}_2\) of the finite adeles, that is, of the adeles without the real places. It allows one to pass between \(\operatorname{SL}_2(\OO)\) and the adelic group.
 \item[Sum formula] An identity between a weighted sum of Kloosterman sums and an integral over the automorphic spectrum.
 \item[Telescoping sum] A sum of differences in which all intermediate terms cancel.
-\item[Tempered representation] A representation whose matrix coefficients decay almost fast enough to be square-integrable. For \(\operatorname{SL}_2(\R)\) these are the principal series, the discrete series, and the limits of discrete series.
-\item[Total variation] For a complex measure, the measure obtained by taking absolute values. It bounds the integral of a function in terms of its size.
+\item[Tempered representation] A unitary representation whose matrix coefficients, for vectors that are finite under rotations, lie in \(L^{2+\eps}\) modulo the center for every \(\eps>0\).
+\item[Total variation] For a complex measure \(\mu\), the positive measure \(|\mu|\) whose value on a set is the supremum of \(\sum|\mu(A_i)|\) over countable partitions of the set into measurable parts \(A_i\).
 \item[Totally positive] Having both real conjugates positive.
 \item[Unit balancing] Multiplication by a unit to make a long thin rectangle nearly square. The area does not change, because units have norm \(\pm1\).
+\item[Weighted density estimate] A bound for the total spectral measure of forms whose exceptional parameter is at least a given number.
 \item[Weil bound] The estimate \(|S(m,n;c)|\ll c^{1/2+\eps}\) for fixed nonzero \(m,n\), and its analogue over number fields.
 \end{description}
 
 \section*{Acknowledgments}
 Claude (Anthropic) found the decomposition in Section~\ref{sec:cut},
 wrote the proofs and the script, and drafted the text, following a
-research plan requested by David Joyner. The derivation of the odd-parity
-formula in Section~\ref{sec:signs} is new in Draft~3 and has not been
-refereed. ChatGPT (OpenAI) refereed
-Draft~1. It checked the quoted results against \cite{BMP03}, asked for the
-details now given in Proposition~\ref{prop:bb} and Lemma~\ref{lem:large},
-and proposed Proposition~\ref{prop:signs}. Gemini (``Carbon'') transcribed
+research plan requested by David Joyner. ChatGPT (OpenAI) refereed
+Drafts~1 and~3. It checked several quoted results against
+\cite{BMP03,BM10}, asked for the details now given in
+Proposition~\ref{prop:bb}, Lemma~\ref{lem:large},
+Proposition~\ref{prop:density}, and Appendix~\ref{app:invert}, and proposed
+Proposition~\ref{prop:signs}. The expanded proofs in Draft~4 have not been
+refereed. Gemini (``Carbon'') transcribed
 parts of \cite{BMP01} from a scan. No human referee has checked the
 arguments yet. AI review is not an independent certification of the
 results. Further details on the AI usage are in the revision log of the

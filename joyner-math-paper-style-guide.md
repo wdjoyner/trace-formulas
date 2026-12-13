@@ -1,6 +1,6 @@
 # Style guide for mathematical papers (D. Joyner)
 
-Draft 3, November 27, 2026. Compiled from instructions given to Claude and ChatGPT during the 2026 revisions.
+Draft 4, December 13, 2026. Compiled from instructions given to Claude and ChatGPT during the 2026 revisions.
 
 **How to use this file.** Paste it into the first prompt of any chat that drafts, revises or referees a paper. Instructions in the prompt override this file. Rules marked **[DECIDE]** have varied between papers and need a ruling from David. Until then, follow the stated default and say which default you used.
 
@@ -15,7 +15,7 @@ Sections 1 to 5 apply to all papers. Section 6 applies only to revisions of olde
 3. Do not hide overfull boxes with manual line breaks. Reword or reflow instead.
 4. American English spelling everywhere, including comments.
 5. Use `\label` and `\ref` for every cross-reference. Use `\cite` for every citation. Never type a reference number or citation by hand.
-6. Number theorems, propositions, lemmas and equations within sections (Theorem 4.2, equation (4.3)). Do not number subsections that do not need a number.
+6. Number theorems, propositions, lemmas and equations within sections (Theorem 4.2, equation (4.3)). By default, number all substantive sections and subsections, including literature review, notation, glossary and acknowledgments. Use unstarred `\section` and `\subsection`, and set `secnumdepth` and `tocdepth` to 2. Retain the conventional unnumbered abstract and bibliography unless instructed otherwise. In the table of contents, indent subsection numbers visibly relative to section numbers and allow sufficient width for hierarchical labels such as 10.1. Check the rendered hierarchy and wrapped titles after recompilation.
 7. Citation keys and bibliography labels are author initials plus two-digit year: `Jo99`, `KP84`, `DS18`. When keys change, update every `\cite` in the document.
 8. Declare operators with `\DeclareMathOperator` or use `\operatorname`.
 9. Keep theorem labels stable across drafts so that references do not break.
@@ -34,7 +34,15 @@ Default preamble for a new paper:
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+% AMS article: indent subsection numbers and reserve room for their labels.
+\makeatletter
+\def\l@subsection{\@tocline{2}{0pt}{2.5em}{4em}{}}
+\makeatother
 ```
+
+For `article`, the standard table-of-contents layout normally indents subsections adequately; omit the AMS-specific `\@tocline` definition in that class. Where appropriate, use class-compatible formatting to adjust indentation. Do not manually number headings or add duplicate contents entries. Run pdfLaTeX until cross-references and contents stabilize.
 
 ## 2. Structure (mandatory unless the prompt says otherwise)
 
@@ -157,7 +165,7 @@ These apply only to the named project.
 
 ## Provenance of this draft
 
-Most rules appear in the recollections of both Claude and ChatGPT. Draft 2 adds David's own changes of November 11, 2026. Draft 3 adds Section 3.1, implementing David's November 27, 2026 instructions on visual whitespace, displayed mathematics and simpler prose.
+Most rules appear in the recollections of both Claude and ChatGPT. Draft 2 adds David's own changes of November 11, 2026. Draft 3 adds Section 3.1, implementing David's November 27, 2026 instructions on visual whitespace, displayed mathematics and simpler prose. Draft 4 implements David's December 13, 2026 instruction to default to numbered subsections and properly indented contents entries in mathematical papers.
 
 The following come only from ChatGPT's recollection and were not found in the Claude chats searched: the `amsart` class, the citation-key examples `KP84` and `DS18`, the three verification levels in Section 7, and the ZIP archive.
 

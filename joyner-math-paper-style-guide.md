@@ -1,6 +1,6 @@
 # Style guide for mathematical papers (D. Joyner)
 
-Draft 4, December 13, 2026. Compiled from instructions given to Claude and ChatGPT during the 2026 revisions.
+Draft 5, December 20, 2026. Compiled from instructions given to Claude and ChatGPT during the 2026 revisions.
 
 **How to use this file.** Paste it into the first prompt of any chat that drafts, revises or referees a paper. Instructions in the prompt override this file. Rules marked **[DECIDE]** have varied between papers and need a ruling from David. Until then, follow the stated default and say which default you used.
 
@@ -19,6 +19,14 @@ Sections 1 to 5 apply to all papers. Section 6 applies only to revisions of olde
 7. Citation keys and bibliography labels are author initials plus two-digit year: `Jo99`, `KP84`, `DS18`. When keys change, update every `\cite` in the document.
 8. Declare operators with `\DeclareMathOperator` or use `\operatorname`.
 9. Keep theorem labels stable across drafts so that references do not break.
+10. A subtitle is never set larger than the title. The `amsart` class sets the title in bold capitals at normal text size, so a size command such as `\large` in front of the subtitle makes it larger than the title. Put the subtitle on a second line and set it smaller and in medium weight:
+
+    ```latex
+    \title[Short running title]{Main title\\
+    {\normalfont\small Subtitle}}
+    ```
+
+    This applies to papers and to revision logs. In the `article` class the title is already large, so the subtitle takes `\large` or `\normalsize` there. Either way, check the title block in the compiled PDF.
 
 **[DECIDE] Document class.** ChatGPT's revisions used `amsart`. Several of Claude's used `article`. Default: keep the class of the existing file, and use `amsart` for a new paper.
 
@@ -125,7 +133,7 @@ The displayed identity is easier to locate, read and reference. The surrounding 
 ## 6. Revisions of older papers
 
 1. Preserve the mathematical content, the approach and, where possible, the wording and structure of the original. Correct errors. Do not replace the central argument with a different paper. Never leave an incorrect statement standing.
-2. Keep the original title. Add a subtitle "Draft <number>". Also add to the subtitle: "Corrected and expanded version". Add to the date line: "Original draft: <year of publication>. Corrected and expanded draft: 2026".
+2. Keep the original title. Add a subtitle "Draft <number>". Set the subtitle as in rule 1.10. Also add to the subtitle: "Corrected and expanded version". Add to the date line: "Original draft: <year of publication>. Corrected and expanded draft: 2026".
 3. Identify the original publication or manuscript and the date of the revision on the title page. Put the note about the original in a `\thanks` footnote.
 4. Keep revision history out of the body. Referee responses and comparisons between drafts go in the revision log (Section 8).
 5. In the revision log file, separate the original results from results newly established in the revision.
@@ -165,7 +173,7 @@ These apply only to the named project.
 
 ## Provenance of this draft
 
-Most rules appear in the recollections of both Claude and ChatGPT. Draft 2 adds David's own changes of November 11, 2026. Draft 3 adds Section 3.1, implementing David's November 27, 2026 instructions on visual whitespace, displayed mathematics and simpler prose. Draft 4 implements David's December 13, 2026 instruction to default to numbered subsections and properly indented contents entries in mathematical papers.
+Most rules appear in the recollections of both Claude and ChatGPT. Draft 2 adds David's own changes of November 11, 2026. Draft 3 adds Section 3.1, implementing David's November 27, 2026 instructions on visual whitespace, displayed mathematics and simpler prose. Draft 4 implements David's December 13, 2026 instruction to default to numbered subsections and properly indented contents entries in mathematical papers. Draft 5 adds rule 1.10, implementing David's December 20, 2026 instruction that a subtitle not be larger than the title (it arose from a `\large` subtitle in an `amsart` paper).
 
 The following come only from ChatGPT's recollection and were not found in the Claude chats searched: the `amsart` class, the citation-key examples `KP84` and `DS18`, the three verification levels in Section 7, and the ZIP archive.
 

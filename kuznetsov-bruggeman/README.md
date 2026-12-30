@@ -1,11 +1,11 @@
 # On the Kuznetsov–Bruggeman formula for a Hilbert modular surface, revisited
 
-- [Manuscript (Draft 14)](kuznetsov-bruggeman.tex)
+- [Manuscript (Draft 15)](kuznetsov-bruggeman.tex)
 - [Detailed revision log](revision_log.tex)
 - [Revision workflow and status](revision_log.md)
 - [Independent referee assessments](referee-assessment.md)
 - Scripts: [kloosterman_check.py](kloosterman_check.py) (exact check of Example 2.6), [local_bessel_numerics.py](local_bessel_numerics.py) (numerical check of Theorem 7.4 and Example 7.5; needs numpy, scipy, mpmath)
-- Exponent 1/6: [research plan](plan-exponent-1-6.md) with [exponent_bookkeeping.py](exponent_bookkeeping.py), and the [companion paper with the conditional theorem (Draft 6; ChatGPT refereed Drafts 1 and 3 and performed the Draft 6 style review)](conditional-exponent-1-6.tex) ([PDF](conditional-exponent-1-6.pdf)) with [box_sums_check.py](box_sums_check.py) (numerical illustration; needs numpy)
+- Exponent 1/6: [research plan](plan-exponent-1-6.md) with [exponent_bookkeeping.py](exponent_bookkeeping.py), and the [companion paper with the conditional theorem (Draft 7; ChatGPT refereed Drafts 1 and 3 and performed the Draft 6 style review)](conditional-exponent-1-6.tex) ([PDF](conditional-exponent-1-6.pdf)) with [box_sums_check.py](box_sums_check.py) (numerical illustration; needs numpy)
 - [Historical transcription and Carbon report](historical/)
 
 Draft 3 preserves Draft 2's mathematics, fixes the undefined math-script command, and applies the supplied mathematical-paper style guide. The new source uses pdfLaTeX, newtx Times fonts (mathptmx fallback), section-based equation numbers, and a separate revision log. To compile both files locally, run `latexmk -pdf -halt-on-error kuznetsov-bruggeman.tex conditional-exponent-1-6.tex revision_log.tex` in this directory. The repository build workflow builds all three PDFs. The broader admissible test class, comparison with Bruggeman–Miatello, and historical asymptotic estimates remain open.
@@ -25,3 +25,5 @@ Draft 9 restates the two estimates of the 1990 article (the mean-square estimate
 Draft 10 gives Section 8 a role: for convolution-product test functions, the relative coefficient is an inner product of two Poincaré series, and Parseval's identity proves the spectral expansion (Lemma 8.1, Proposition 8.2). For those tests the main theorem then rests on the L² spectral decomposition alone. The former Section 9 is split into Section 9 (exceptional eigenvalues) and Section 10 (the estimates of the 1990 article), and the classification of spherical unitary representations moved to Background (Section 2.3).
 
 Draft 11 says plainly what the conjectures would change. The Ramanujan–Selberg conjecture at the real places, which follows from GRH for the finite Rankin–Selberg L-functions, would remove all exceptional terms from Theorem 1.1 and reduce the 1990 Kloosterman-sum estimate to the conditional form (T₁T₂)^{1/6+ε}, though proving that still needs cancellation along boundary strips. The Ramanujan–Petersson conjecture would improve Proposition 10.3 to N(ν)^ε; the Blomer–Brumley bound already gives N(ν)^{7/64+ε}. A Hecke amplifier does not improve Proposition 10.3.
+
+Draft 15 (and companion Draft 7) add a dated remark: a December 2026 repository claims proofs of the Ramanujan, Selberg and grand Riemann statements for GL(n) over number fields. It is under verification, so every conditional result here stays conditional.
